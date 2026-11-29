@@ -35,7 +35,7 @@ public class UseItemAnimControllerPro extends AbstractAnimStateControllerDP {
 
     @Override
     public @Nullable AnimationHolder getAnimation(PlayerEntity player, AnimSystem.AnimSystemData data) {
-        if (player.isSneaking()) {
+        if (player.isInSneakingPose()) {
             return data.IsWalking ? animationHolder4 : animationHolder3;
         } else {
             return data.IsWalking ? animationHolder2 : animationHolder1;
