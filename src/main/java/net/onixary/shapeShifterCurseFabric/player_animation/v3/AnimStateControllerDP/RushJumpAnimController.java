@@ -35,13 +35,13 @@ public class RushJumpAnimController extends AbstractAnimStateControllerDP {
     @Override
     public @Nullable AnimationHolder getAnimation(PlayerEntity player, AnimSystem.AnimSystemData data) {
         if (Math.abs(player.getVelocity().z) > 0.15 || Math.abs(player.getVelocity().x) > 0.15) {
-            if (player.isSneaking()) {
+            if (player.isInSneakingPose()) {
                 return sneakRushJumpAnimationHolder;
             } else {
                 return rushJumpAnimationHolder;
             }
         } else {
-            if (player.isSneaking()) {
+            if (player.isInSneakingPose()) {
                 return sneakAnimationHolder;
             } else {
                 return animationHolder;

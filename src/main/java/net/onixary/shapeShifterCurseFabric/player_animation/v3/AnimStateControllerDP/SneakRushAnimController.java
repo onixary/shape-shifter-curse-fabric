@@ -32,7 +32,7 @@ public class SneakRushAnimController extends AbstractAnimStateControllerDP {
 
     @Override
     public @Nullable AnimationHolder getAnimation(PlayerEntity player, AnimSystem.AnimSystemData data) {
-        if (player.isSneaking()) {
+        if (player.isInSneakingPose()) {
             if (player.getHungerManager().getFoodLevel() >= 6) {
                 return sneakRushAnimationHolder;
             } else {

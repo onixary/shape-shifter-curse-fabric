@@ -28,7 +28,7 @@ public class WithSneakAnimController extends AbstractAnimStateControllerDP {
 
     @Override
     public @Nullable AnimationHolder getAnimation(PlayerEntity player, AnimSystem.AnimSystemData data) {
-        if (player.isSneaking()) {
+        if (player.isInSneakingPose()) {
             return sneakAnimationHolder;
         } else {
             return animationHolder;
