@@ -105,6 +105,8 @@ public class TransformManager {
         data.transformStartForm = FormUtils.getPlayerForm(player);
         data.transformEndForm = form;
         data.onTransformComplete = null;
+        ModPacketsS2CServer.sendTransformState(serverPlayerEntity, false, data.transformStartForm.getFormID(), data.transformEndForm.getFormID());
+        InstinctUtils.playerInstinctLock.put(player.getUuid(), false);
         ShapeShifterCurseFabric.ON_TRANSFORM_FORM.trigger(serverPlayerEntity, form);
         setForm(player);
         return true;
