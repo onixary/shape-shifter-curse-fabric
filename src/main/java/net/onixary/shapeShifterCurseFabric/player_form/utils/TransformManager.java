@@ -57,11 +57,6 @@ public class TransformManager {
         return data;
     }
 
-    public static boolean isTransforming(ServerPlayerEntity player) {
-        PlayerTransformData data = playerData.get(player.getUuid());
-        return data != null && data.transformTimer >= 0;
-    }
-
     public static boolean startTransform(PlayerEntity player, IForm form, @Nullable Consumer<PlayerTransformData> onTransformComplete) {
         if (form.isPlayerForm(player) || !(player instanceof ServerPlayerEntity serverPlayerEntity)) {
             return true;
@@ -110,6 +105,8 @@ public class TransformManager {
         data.transformStartForm = FormUtils.getPlayerForm(player);
         data.transformEndForm = form;
         data.onTransformComplete = null;
+        ModPacketsS2CServer.sendTransformState(serverPlayerEntity, false, data.transformStartForm.getFormID(), data.transformEndForm.getFormID());
+        InstinctUtils.playerInstinctLock.put(player.getUuid(), false);
         ShapeShifterCurseFabric.ON_TRANSFORM_FORM.trigger(serverPlayerEntity, form);
         setForm(player);
         return true;

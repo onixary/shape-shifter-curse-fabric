@@ -5,8 +5,12 @@
       "item": "shape-shifter-curse:amulet_bracelet"
     }
   ],
-  "copy_enchantments_from": {
-    "item": "shape-shifter-curse:amulet_bracelet"
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": [
+      "Enchantments"
+    ]
   },
   "result": {
     "item": "shape-shifter-curse:amulet_bracelet_plus",

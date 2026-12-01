@@ -1,0 +1,21 @@
+{
+  "type": "shape-shifter-curse:altar_shapeless",
+  "ingredients": [
+    { "item": "shape-shifter-curse:amulet_bracelet" },
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:glowstone_dust" },
+    { "item": "minecraft:copper_ingot" }
+  ],
+  "catalyst": { "item": "shape-shifter-curse:foxfire_catalyst_core" },
+  "require_advancement": "shape-shifter-curse:on_transform_familiar_fox_3",
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": true
+  },
+  "result": {
+    "item": "shape-shifter-curse:amulet_bracelet_plus",
+    "count": 1
+  },
+  "time": 400,
+  "fuel_cost": 16
+}
