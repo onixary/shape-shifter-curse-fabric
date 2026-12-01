@@ -1,0 +1,27 @@
+{
+  "type": "shape-shifter-curse:altar_shaped",
+  "pattern": [
+    "GCG",
+    "CMC",
+    "GCG"
+  ],
+  "key": {
+    "M": { "item": "shape-shifter-curse:moondust_crystal_shard" },
+    "C": { "item": "minecraft:copper_ingot" },
+    "G": { "item": "minecraft:glowstone_dust" }
+  },
+  "catalyst": { "item": "shape-shifter-curse:foxfire_catalyst_core" },
+  "require_advancement": "shape-shifter-curse:on_transform_familiar_fox_3",
+  "transfer_nbt": {
+    "pattern": "C",
+    "index": 2,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": ["Enchantments", "Damage"]
+  },
+  "result": {
+    "item": "shape-shifter-curse:amulet_bracelet",
+    "count": 1
+  },
+  "time": 200,
+  "fuel_cost": 8
+}

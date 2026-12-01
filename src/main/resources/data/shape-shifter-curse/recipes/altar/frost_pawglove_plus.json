@@ -5,8 +5,12 @@
       "item": "shape-shifter-curse:frost_pawglove"
     }
   ],
-  "copy_enchantments_from": {
-    "item": "shape-shifter-curse:frost_pawglove"
+  "transfer_nbt": {
+    "index": 0,
+    "transfer_all_nbt": false,
+    "transfer_nbt_keys": [
+      "Enchantments"
+    ]
   },
   "result": {
     "item": "shape-shifter-curse:frost_pawglove_plus",

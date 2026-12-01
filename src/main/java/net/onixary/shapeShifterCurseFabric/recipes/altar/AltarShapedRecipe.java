@@ -25,6 +25,8 @@ import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.recipes.RecipeSerializerRegister;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -41,14 +43,14 @@ public class AltarShapedRecipe extends AltarRecipe {
     public final int fuelCostPerTick;
 
     public final @Nullable Identifier requireAdvancement;
-    public final Ingredient copyEnchantmentsFrom;
+    public final TransferNbtSetting transferNbtSetting;
 
     public AltarShapedRecipe(Identifier id, int width, int height, DefaultedList<Ingredient> input, Ingredient catalyst, ItemStack output, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement) {
-        this(id, width, height, input, catalyst, output, recipeTime, fuelCostPerTick, requireAdvancement, Ingredient.EMPTY);
+        this(id, width, height, input, catalyst, output, recipeTime, fuelCostPerTick, requireAdvancement, NO_TRANSFER_NBT);
     }
 
-    public AltarShapedRecipe(Identifier id, int width, int height, DefaultedList<Ingredient> input, Ingredient catalyst, ItemStack output, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement, Ingredient copyEnchantmentsFrom) {
-        this.copyEnchantmentsFrom = copyEnchantmentsFrom;
+    public AltarShapedRecipe(Identifier id, int width, int height, DefaultedList<Ingredient> input, Ingredient catalyst, ItemStack output, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement, TransferNbtSetting transferNbtSetting) {
+        this.transferNbtSetting = transferNbtSetting;
         this.id = id;
         this.width = width;
         this.height = height;
@@ -146,7 +148,22 @@ public class AltarShapedRecipe extends AltarRecipe {
 
     @Override
     public ItemStack craft(SidedInventory inventory, DynamicRegistryManager registryManager) {
-        return copyEnchantments(inventory, this.getOutput(registryManager), this.copyEnchantmentsFrom);
+        ItemStack result = this.getOutput(registryManager).copy();
+        if (this.transferNbtSetting == null || this.transferNbtSetting.index() < 0) {
+            return result;
+        }
+        int slot = this.resolveInputSlot(inventory, this.transferNbtSetting.index());
+        if (slot < 0 || slot >= inventory.size()) {
+            return result;
+        }
+        ItemStack source = inventory.getStack(slot);
+        if (source.isEmpty()) {
+            return result;
+        }
+        AltarRecipe.transferNbt(source, result,
+                this.transferNbtSetting.transferAllNbt(),
+                this.transferNbtSetting.transferNbtKeys());
+        return result;
     }
 
     @Override
@@ -283,10 +300,56 @@ public class AltarShapedRecipe extends AltarRecipe {
         }
     }
 
+    public static int findSymbolIndex(String[] pattern, char symbol, int occurrence) {
+        if (pattern.length == 0 || occurrence < 0) {
+            return -1;
+        }
+        int width = pattern[0].length();
+        int seen = 0;
+        for (int y = 0; y < pattern.length; y++) {
+            String row = pattern[y];
+            for (int x = 0; x < width; x++) {
+                if (row.charAt(x) == symbol) {
+                    if (seen == occurrence) {
+                        return x + width * y;
+                    }
+                    seen++;
+                }
+            }
+        }
+        return -1;
+    }
+
+    public static int findSymbolIndex(String[] pattern, char symbol) {
+        return findSymbolIndex(pattern, symbol, 0);
+    }
+
+    private int resolveInputSlot(SidedInventory inv, int inputIndex) {
+        if (inputIndex < 0 || inputIndex >= this.width * this.height) {
+            return -1;
+        }
+        int cx = inputIndex % this.width;
+        int cy = inputIndex / this.width;
+
+        for (int ox = 0; ox <= 3 - this.width; ox++) {
+            for (int oy = 0; oy <= 3 - this.height; oy++) {
+                if (this.matchesPattern(inv, ox, oy, true)) {
+                    int gx = (this.width - 1 - cx) + ox;
+                    int gy = cy + oy;
+                    return gx + gy * 3;
+                }
+                if (this.matchesPattern(inv, ox, oy, false)) {
+                    int gx = cx + ox;
+                    int gy = cy + oy;
+                    return gx + gy * 3;
+                }
+            }
+        }
+        return -1;
+    }
+
     public static class Serializer implements RecipeSerializer<AltarShapedRecipe> {
         public AltarShapedRecipe read(Identifier identifier, JsonObject jsonObject) {
-            Ingredient copyEnchantmentsFrom = jsonObject.has("copy_enchantments_from")
-                    ? Ingredient.fromJson(jsonObject.get("copy_enchantments_from"), false) : Ingredient.EMPTY;
             int time = JsonHelper.getInt(jsonObject, "time", 200);
             Ingredient catalyst = null;
             if (jsonObject.has("catalyst")) {
@@ -302,11 +365,45 @@ public class AltarShapedRecipe extends AltarRecipe {
             }
             Map<String, Ingredient> map = readSymbols(JsonHelper.getObject(jsonObject, "key"));
             String[] strings = removePadding(getPattern(JsonHelper.getArray(jsonObject, "pattern")));
+            if (strings.length == 0 || strings[0].isEmpty()) {
+                throw new JsonSyntaxException("Invalid pattern: pattern is empty after padding removal");
+            }
             int i = strings[0].length();
             int j = strings.length;
+            int transferInputIndex = -1;
+            boolean transferAllNbt = true;
+            List<String> transferNbtKeys = null;
+            if (jsonObject.has("transfer_nbt")) {
+                JsonObject tn = JsonHelper.getObject(jsonObject, "transfer_nbt");
+                String symbol = JsonHelper.getString(tn, "pattern", "");
+                if (!symbol.isEmpty()) {
+                    if (symbol.length() != 1) {
+                        throw new JsonSyntaxException("transfer_nbt.pattern must be exactly 1 character");
+                    }
+                    int index = JsonHelper.getInt(tn, "index", 0);
+                    if (index < 0) {
+                        throw new JsonSyntaxException("transfer_nbt.index must be >= 0");
+                    }
+                    int found = findSymbolIndex(strings, symbol.charAt(0), index);
+                    if (found < 0) {
+                        throw new JsonSyntaxException(
+                                "transfer_nbt.pattern '" + symbol + "' not found at index " + index);
+                    }
+                    transferInputIndex = found;
+
+                    transferAllNbt = JsonHelper.getBoolean(tn, "transfer_all_nbt", true);
+                    if (tn.has("transfer_nbt_keys")) {
+                        JsonArray arr = JsonHelper.getArray(tn, "transfer_nbt_keys");
+                        transferNbtKeys = new ArrayList<>(arr.size());
+                        for (JsonElement e : arr) {
+                            transferNbtKeys.add(JsonHelper.asString(e, "transfer_nbt_keys"));
+                        }
+                    }
+                }
+            }
             DefaultedList<Ingredient> defaultedList = createPatternMatrix(strings, map, i, j);
             ItemStack itemStack = ShapedRecipe.outputFromJson(JsonHelper.getObject(jsonObject, "result"));
-            AltarShapedRecipe recipe = new AltarShapedRecipe(identifier, i, j, defaultedList, catalyst, itemStack, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
+            AltarShapedRecipe recipe = new AltarShapedRecipe(identifier, i, j, defaultedList, catalyst, itemStack, time, fuelCost, requireAdvancement, new TransferNbtSetting(transferInputIndex, transferAllNbt, transferNbtKeys));
             return recipe;
         }
 
@@ -328,8 +425,17 @@ public class AltarShapedRecipe extends AltarRecipe {
             ItemStack itemStack = packetByteBuf.readItemStack();
             int time = packetByteBuf.readVarInt();
             int fuelCost = packetByteBuf.readVarInt();
-            Ingredient copyEnchantmentsFrom = Ingredient.fromPacket(packetByteBuf);
-            return new AltarShapedRecipe(identifier, i, j, defaultedList, catalyst, itemStack, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
+            int transferInputIndex = packetByteBuf.readInt();
+            boolean transferAllNbt = packetByteBuf.readBoolean();
+            List<String> transferNbtKeys = null;
+            int size = packetByteBuf.readInt();
+            if (size > 0) {
+                transferNbtKeys = new ArrayList<>(size);
+                for (int l = 0; l < size; ++l) {
+                    transferNbtKeys.add(packetByteBuf.readString(32767));
+                }
+            }
+            return new AltarShapedRecipe(identifier, i, j, defaultedList, catalyst, itemStack, time, fuelCost, requireAdvancement, new TransferNbtSetting(transferInputIndex, transferAllNbt, transferNbtKeys));
         }
 
         public void write(PacketByteBuf packetByteBuf, AltarShapedRecipe altarRecipe) {
@@ -353,7 +459,16 @@ public class AltarShapedRecipe extends AltarRecipe {
             packetByteBuf.writeItemStack(altarRecipe.output);
             packetByteBuf.writeVarInt(altarRecipe.recipeTime);
             packetByteBuf.writeVarInt(altarRecipe.fuelCostPerTick);
-            altarRecipe.copyEnchantmentsFrom.write(packetByteBuf);
+            packetByteBuf.writeInt(altarRecipe.transferNbtSetting.index());
+            packetByteBuf.writeBoolean(altarRecipe.transferNbtSetting.transferAllNbt());
+            if (altarRecipe.transferNbtSetting.transferNbtKeys() != null) {
+                packetByteBuf.writeInt(altarRecipe.transferNbtSetting.transferNbtKeys().size());
+                for (String s : altarRecipe.transferNbtSetting.transferNbtKeys()) {
+                    packetByteBuf.writeString(s);
+                }
+            } else {
+                packetByteBuf.writeInt(0);
+            }
         }
     }
 }

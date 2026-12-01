@@ -1,9 +1,6 @@
 package net.onixary.shapeShifterCurseFabric.recipes.altar;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonSyntaxException;
+import com.google.gson.*;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.advancement.Advancement;
 import net.minecraft.advancement.AdvancementProgress;
@@ -22,6 +19,9 @@ import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.recipes.RecipeSerializerRegister;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AltarShapelessRecipe extends AltarRecipe {
     public final Identifier id;
     public final ItemStack output;
@@ -31,14 +31,14 @@ public class AltarShapelessRecipe extends AltarRecipe {
     public final int fuelCostPerTick;
 
     public final @Nullable Identifier requireAdvancement;
-    public final Ingredient copyEnchantmentsFrom;
+    public final TransferNbtSetting transferNbtSetting;
 
     public AltarShapelessRecipe(Identifier id, ItemStack output, DefaultedList<Ingredient> input, Ingredient catalyst, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement) {
-        this(id, output, input, catalyst, recipeTime, fuelCostPerTick, requireAdvancement, Ingredient.EMPTY);
+        this(id, output, input, catalyst, recipeTime, fuelCostPerTick, requireAdvancement, NO_TRANSFER_NBT);
     }
 
-    public AltarShapelessRecipe(Identifier id, ItemStack output, DefaultedList<Ingredient> input, Ingredient catalyst, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement, Ingredient copyEnchantmentsFrom) {
-        this.copyEnchantmentsFrom = copyEnchantmentsFrom;
+    public AltarShapelessRecipe(Identifier id, ItemStack output, DefaultedList<Ingredient> input, Ingredient catalyst, int recipeTime, int fuelCostPerTick, Identifier requireAdvancement, TransferNbtSetting transferNbtSetting) {
+        this.transferNbtSetting = transferNbtSetting;
         this.id = id;
         this.output = output;
         this.input = input;
@@ -110,7 +110,68 @@ public class AltarShapelessRecipe extends AltarRecipe {
 
     @Override
     public ItemStack craft(SidedInventory inventory, DynamicRegistryManager registryManager) {
-        return copyEnchantments(inventory, this.output, this.copyEnchantmentsFrom);
+        ItemStack result = this.getOutput(registryManager).copy();
+        if (this.transferNbtSetting == null || this.transferNbtSetting.index() < 0) {
+            return result;
+        }
+        int slot = this.resolveInputSlot(inventory, this.transferNbtSetting.index());
+        if (slot < 0 || slot >= inventory.size()) {
+            return result;
+        }
+        ItemStack source = inventory.getStack(slot);
+        if (source.isEmpty()) {
+            return result;
+        }
+        AltarRecipe.transferNbt(source, result,
+                this.transferNbtSetting.transferAllNbt(),
+                this.transferNbtSetting.transferNbtKeys());
+        return result;
+    }
+
+    private int resolveInputSlot(SidedInventory inventory, int ingredientIndex) {
+        if (ingredientIndex < 0 || ingredientIndex >= this.input.size()) {
+            return -1;
+        }
+        List<Integer> slots = new ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            if (!inventory.getStack(i).isEmpty()) {
+                slots.add(i);
+            }
+        }
+        if (slots.size() != this.input.size()) {
+            return -1;
+        }
+        int[] assignment = new int[this.input.size()];
+        java.util.Arrays.fill(assignment, -1);
+        boolean[] used = new boolean[slots.size()];
+        if (!assign(0, inventory, slots, used, assignment)) {
+            return -1;
+        }
+        int assigned = assignment[ingredientIndex];
+        return assigned < 0 ? -1 : slots.get(assigned);
+    }
+
+    private boolean assign(int ingredientIdx, SidedInventory inventory, List<Integer> slots, boolean[] used, int[] assignment) {
+        if (ingredientIdx == this.input.size()) {
+            return true;
+        }
+        Ingredient ingredient = this.input.get(ingredientIdx);
+        for (int s = 0; s < slots.size(); s++) {
+            if (used[s]) {
+                continue;
+            }
+            if (!ingredient.test(inventory.getStack(slots.get(s)))) {
+                continue;
+            }
+            used[s] = true;
+            assignment[ingredientIdx] = s;
+            if (assign(ingredientIdx + 1, inventory, slots, used, assignment)) {
+                return true;
+            }
+            used[s] = false;
+            assignment[ingredientIdx] = -1;
+        }
+        return false;
     }
 
     @Override
@@ -135,8 +196,6 @@ public class AltarShapelessRecipe extends AltarRecipe {
 
     public static class Serializer implements RecipeSerializer<AltarShapelessRecipe> {
         public AltarShapelessRecipe read(Identifier identifier, JsonObject jsonObject) {
-            Ingredient copyEnchantmentsFrom = jsonObject.has("copy_enchantments_from")
-                    ? Ingredient.fromJson(jsonObject.get("copy_enchantments_from"), false) : Ingredient.EMPTY;
             int time = JsonHelper.getInt(jsonObject, "time", 200);
             DefaultedList<Ingredient> defaultedList = getIngredients(JsonHelper.getArray(jsonObject, "ingredients"));
             Ingredient catalyst = null;
@@ -157,8 +216,31 @@ public class AltarShapelessRecipe extends AltarRecipe {
                 throw new JsonParseException("Too many ingredients for altar shapeless recipe");
             } else {
                 ItemStack itemStack = ShapedRecipe.outputFromJson(JsonHelper.getObject(jsonObject, "result"));
-                return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
+                TransferNbtSetting transferNbtSetting = readTransferNbt(jsonObject, defaultedList.size());
+                return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, transferNbtSetting);
             }
+        }
+
+        private static TransferNbtSetting readTransferNbt(JsonObject json, int ingredientCount) {
+            if (!json.has("transfer_nbt")) {
+                return NO_TRANSFER_NBT;
+            }
+            JsonObject tn = JsonHelper.getObject(json, "transfer_nbt");
+            int index = JsonHelper.getInt(tn, "index", 0);
+            if (index < 0 || index >= ingredientCount) {
+                throw new JsonSyntaxException(
+                        "transfer_nbt.index " + index + " is out of range [0, " + ingredientCount + ")");
+            }
+            boolean transferAllNbt = JsonHelper.getBoolean(tn, "transfer_all_nbt", true);
+            List<String> transferNbtKeys = null;
+            if (tn.has("transfer_nbt_keys")) {
+                JsonArray arr = JsonHelper.getArray(tn, "transfer_nbt_keys");
+                transferNbtKeys = new ArrayList<>(arr.size());
+                for (JsonElement e : arr) {
+                    transferNbtKeys.add(JsonHelper.asString(e, "transfer_nbt_keys"));
+                }
+            }
+            return new TransferNbtSetting(index, transferAllNbt, transferNbtKeys);
         }
 
         private static DefaultedList<Ingredient> getIngredients(JsonArray json) {
@@ -189,8 +271,18 @@ public class AltarShapelessRecipe extends AltarRecipe {
             ItemStack itemStack = packetByteBuf.readItemStack();
             int time = packetByteBuf.readVarInt();
             int fuelCost = packetByteBuf.readVarInt();
-            Ingredient copyEnchantmentsFrom = Ingredient.fromPacket(packetByteBuf);
-            return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, copyEnchantmentsFrom);
+            int transferInputIndex = packetByteBuf.readInt();
+            boolean transferAllNbt = packetByteBuf.readBoolean();
+            List<String> transferNbtKeys = null;
+            int size = packetByteBuf.readInt();
+            if (size > 0) {
+                transferNbtKeys = new ArrayList<>(size);
+                for (int l = 0; l < size; ++l) {
+                    transferNbtKeys.add(packetByteBuf.readString(32767));
+                }
+            }
+            TransferNbtSetting transferNbtSetting = new TransferNbtSetting(transferInputIndex, transferAllNbt, transferNbtKeys);
+            return new AltarShapelessRecipe(identifier, itemStack, defaultedList, catalyst, time, fuelCost, requireAdvancement, transferNbtSetting);
         }
 
         public void write(PacketByteBuf packetByteBuf, AltarShapelessRecipe shapelessRecipe) {
@@ -213,7 +305,17 @@ public class AltarShapelessRecipe extends AltarRecipe {
             packetByteBuf.writeItemStack(shapelessRecipe.output);
             packetByteBuf.writeVarInt(shapelessRecipe.recipeTime);
             packetByteBuf.writeVarInt(shapelessRecipe.fuelCostPerTick);
-            shapelessRecipe.copyEnchantmentsFrom.write(packetByteBuf);
+            packetByteBuf.writeInt(shapelessRecipe.transferNbtSetting.index());
+            packetByteBuf.writeBoolean(shapelessRecipe.transferNbtSetting.transferAllNbt());
+            List<String> keys = shapelessRecipe.transferNbtSetting.transferNbtKeys();
+            if (keys != null) {
+                packetByteBuf.writeInt(keys.size());
+                for (String s : keys) {
+                    packetByteBuf.writeString(s);
+                }
+            } else {
+                packetByteBuf.writeInt(0);
+            }
         }
     }
 }
