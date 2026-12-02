@@ -17,8 +17,6 @@ import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 
 import java.util.List;
-import java.util.function.BiConsumer;
-import java.util.function.Predicate;
 
 public class SelfTargetScanPower extends Power {
     public final ConditionFactory<LivingEntity>.Instance entityPredicate;

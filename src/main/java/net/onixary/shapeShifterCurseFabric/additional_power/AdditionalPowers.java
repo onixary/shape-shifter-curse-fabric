@@ -19,8 +19,6 @@ public class AdditionalPowers {
     public static final PowerType<?> HOSTILE_IRON_GOLEM = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("hostile_iron_golem"));
     public static final PowerType<?> CAT_FRIENDLY = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("cat_friendly"));
     public static final PowerType<?> TOGGLE_CLIP_AT_LEDGE = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("toggle_clip_at_ledge"));
-    public static final PowerType<?> HOSTILE_WOLF = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("hostile_wolf"));
-    public static final PowerType<?> HOSTILE_POLAR_BERA  = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("hostile_polar_bear"));
 
 
     public static void register() {
@@ -111,6 +109,8 @@ public class AdditionalPowers {
         register(SurfaceGrapplePower.createFactory());
         register(WaterExplosionSkillPower.createFactory());
         register(SelfTargetScanPower.createFactory());
+        register(HostilePolarBearPower.createFactory());
+        register(HostileWolfPower.createFactory());
     }
 
     public static PowerFactory<?> register(PowerFactory<?> powerFactory) {

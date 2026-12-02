@@ -1,3 +1,4 @@
 {
-  "type": "apoli:simple"
+  "type": "shape-shifter-curse:hostile_wolf",
+  "range": 16
 }

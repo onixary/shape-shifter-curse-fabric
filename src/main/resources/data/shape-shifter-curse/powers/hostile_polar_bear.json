@@ -1,3 +1,4 @@
 {
-  "type": "apoli:simple"
+  "type": "shape-shifter-curse:hostile_polar_bear",
+  "range": 16
 }
