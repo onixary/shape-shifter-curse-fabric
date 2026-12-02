@@ -110,6 +110,7 @@ public class AdditionalPowers {
         register(CocoonLootChancePower.createFactory());
         register(SurfaceGrapplePower.createFactory());
         register(WaterExplosionSkillPower.createFactory());
+        register(SelfTargetScanPower.createFactory());
     }
 
     public static PowerFactory<?> register(PowerFactory<?> powerFactory) {
