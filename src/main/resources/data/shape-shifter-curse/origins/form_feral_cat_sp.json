@@ -19,7 +19,9 @@
         "shape-shifter-curse:cat_friendly",
         "shape-shifter-curse:form_feral_cat_vf_health",
         "shape-shifter-curse:form_feral_cat_vf_jump_boost",
-        "shape-shifter-curse:form_feral_cat_vf_speed_up"
+        "shape-shifter-curse:form_feral_cat_vf_speed_up",
+        "shape-shifter-curse:hostile_wolf",
+        "shape-shifter-curse:hostile_polar_bear"
     ],
     "icon": {
         "item": "minecraft:player_head"

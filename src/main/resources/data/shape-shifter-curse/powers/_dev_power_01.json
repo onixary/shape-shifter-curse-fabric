@@ -1,0 +1,20 @@
+{
+  "type": "apoli:action_on_block_use",
+  "block_condition": {
+    "type": "apoli:in_tag",
+    "tag": "minecraft:flowers"
+  },
+  "entity_action": {
+    "type": "apoli:feed",
+    "food": 4,
+    "saturation": 0.4
+  },
+  "block_action": {
+    "type": "apoli:set_block",
+    "block": "minecraft:air"
+  },
+  "item_condition": {
+    "type": "apoli:empty"
+  },
+  "priority": 10
+}
