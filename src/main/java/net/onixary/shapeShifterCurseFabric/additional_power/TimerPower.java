@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class TimerPower extends Power {
-    public final Identifier timerID;
+    public final @Nullable Identifier timerID;
     public final int defaultTime;
     public final int timeAddPerTick;
     public final int maxTime;
@@ -31,7 +31,7 @@ public class TimerPower extends Power {
 
     public int time = 0;
 
-    public TimerPower(PowerType<?> type, LivingEntity entity, Identifier timerID, int defaultTime, int timeAddPerTick, int maxTime, @Nullable ConditionFactory<Entity>.Instance tickCondition, @Nullable ConditionFactory<Entity>.Instance resetCondition) {
+    public TimerPower(PowerType<?> type, LivingEntity entity, @Nullable Identifier timerID, int defaultTime, int timeAddPerTick, int maxTime, @Nullable ConditionFactory<Entity>.Instance tickCondition, @Nullable ConditionFactory<Entity>.Instance resetCondition) {
         super(type, entity);
         this.timerID = timerID;
         this.defaultTime = defaultTime;
@@ -47,7 +47,7 @@ public class TimerPower extends Power {
     public void tick() {
         if (entity.getWorld().isClient()) return;
         boolean tickNow = tickCondition == null || tickCondition.test(entity);
-        boolean shouldReset = false;
+        boolean shouldReset;
         if (resetCondition != null) {
             shouldReset = resetCondition.test(entity);
         } else {
@@ -90,11 +90,11 @@ public class TimerPower extends Power {
         }
     }
 
-    @Nullable
-    public static TimerPower getTimerPower(LivingEntity entity, Identifier timerID) {
+    public static @Nullable TimerPower getTimerPower(LivingEntity entity, Identifier timerID) {
+        if (timerID == null) return null;
         List<TimerPower> powers = PowerHolderComponent.getPowers(entity, TimerPower.class);
         for (TimerPower p : powers) {
-            if (p.timerID.equals(timerID)) return p;
+            if (timerID.equals(p.timerID)) return p;
         }
         return null;
     }
@@ -104,11 +104,22 @@ public class TimerPower extends Power {
         return p == null ? -1 : p.getTime();
     }
 
+    public static @Nullable TimerPower getTimerPower(Entity entity, SerializableData.Instance data) {
+        if (!(entity instanceof LivingEntity living)) return null;
+        PowerType<?> power = data.get("power");
+        if (power != null) {
+            Power timerPower = power.get(living);
+            if (timerPower instanceof TimerPower timer) return timer;
+            return null;
+        }
+        return getTimerPower(living, data.getId("timer_id"));
+    }
+
     public static PowerFactory<?> createFactory() {
         return new PowerFactory<>(
                 ShapeShifterCurseFabric.identifier("timer"),
                 new SerializableData()
-                        .add("timer_id", SerializableDataTypes.IDENTIFIER)
+                        .add("timer_id", SerializableDataTypes.IDENTIFIER, null)
                         .add("default_time", SerializableDataTypes.INT, 0)
                         .add("time_add_per_tick", SerializableDataTypes.INT, 1)
                         .add("max_time", SerializableDataTypes.INT, 100)
@@ -132,16 +143,16 @@ public class TimerPower extends Power {
                 new ConditionFactory<>(
                         ShapeShifterCurseFabric.identifier("timer_comparison"),
                         new SerializableData()
-                                .add("timer_id", SerializableDataTypes.IDENTIFIER)
+                                .add("timer_id", SerializableDataTypes.IDENTIFIER, null)
+                                .add("power", ApoliDataTypes.POWER_TYPE, null)
                                 .add("comparison", ApoliDataTypes.COMPARISON, null)
                                 .add("compare_to", SerializableDataTypes.INT, 0),
                         (data, entity) -> {
                             Comparison comparison = data.get("comparison");
                             if (comparison == null) return false;
-                            if (!(entity instanceof LivingEntity living)) return false;
-                            int time = TimerPower.getTime(living, data.getId("timer_id"));
-                            if (time < 0) return false;
-                            return comparison.compare(time, data.getInt("compare_to"));
+                            TimerPower p = getTimerPower(entity, data);
+                            if (p == null) return false;
+                            return comparison.compare(p.getTime(), data.getInt("compare_to"));
                         }
                 )
         );
@@ -152,10 +163,10 @@ public class TimerPower extends Power {
                 new ActionFactory<>(
                         ShapeShifterCurseFabric.identifier("timer_reset"),
                         new SerializableData()
-                                .add("timer_id", SerializableDataTypes.IDENTIFIER),
+                                .add("timer_id", SerializableDataTypes.IDENTIFIER, null)
+                                .add("power", ApoliDataTypes.POWER_TYPE, null),
                         (data, entity) -> {
-                            if (!(entity instanceof LivingEntity living)) return;
-                            TimerPower p = TimerPower.getTimerPower(living, data.getId("timer_id"));
+                            TimerPower p = getTimerPower(entity, data);
                             if (p != null) p.resetTime();
                         }
                 )
@@ -164,11 +175,11 @@ public class TimerPower extends Power {
                 new ActionFactory<>(
                         ShapeShifterCurseFabric.identifier("timer_set"),
                         new SerializableData()
-                                .add("timer_id", SerializableDataTypes.IDENTIFIER)
+                                .add("timer_id", SerializableDataTypes.IDENTIFIER, null)
+                                .add("power", ApoliDataTypes.POWER_TYPE, null)
                                 .add("value", SerializableDataTypes.INT),
                         (data, entity) -> {
-                            if (!(entity instanceof LivingEntity living)) return;
-                            TimerPower p = TimerPower.getTimerPower(living, data.getId("timer_id"));
+                            TimerPower p = getTimerPower(entity, data);
                             if (p != null) p.setTime(data.getInt("value"));
                         }
                 )
