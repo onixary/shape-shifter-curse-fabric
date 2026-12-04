@@ -1,0 +1,16 @@
+{
+  "type": "shape-shifter-curse:self_target_scan",
+  "scan_range": 16,
+  "scan_interval": 60,
+  "if_is_target": {
+    "type": "apoli:actor_action",
+    "action": {
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:weakness",
+        "duration": 100,
+        "amplifier": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "shape-shifter-curse:projectile_divergence_modify",
+  "modifier": {
+    "name": "NoAcc",
+    "operation": "multiply_base_multiplicative",
+    "value": 10.0
+  }
+}
