@@ -31,6 +31,7 @@ import net.onixary.shapeShifterCurseFabric.data.StaticParams;
 import net.onixary.shapeShifterCurseFabric.entity.RegCustomEntityRenderer;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.axolotl.TAxolotlEntityRenderer;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.bat.BatEntityRenderer;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntityRenderer;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ocelot.TOcelotEntityRenderer;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.spider.TSpiderEntityRenderer;
 import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
@@ -117,6 +118,7 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 		EntityRendererRegistry.register(T_OCELOT, TOcelotEntityRenderer::new);
 		EntityRendererRegistry.register(T_WOLF, AnubisWolfMinionEntityRenderer::new);
 		EntityRendererRegistry.register(T_SPIDER, TSpiderEntityRenderer::new);
+		EntityRendererRegistry.register(T_DEER, TransformativeDeerEntityRenderer::new);
 
 		MinionRegisterClient.registerClient();
 	}

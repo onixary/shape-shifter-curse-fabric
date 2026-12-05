@@ -4,9 +4,9 @@ import net.minecraft.util.Identifier;
 import software.bernie.geckolib.model.GeoModel;
 
 public class TransformativeDeerModel extends GeoModel<TransformativeDeerEntity> {
-    public static final Identifier MODEL = new Identifier("shape_shifter_curse_fabric", "geo/deer.geo.json");
-    public static final Identifier TEXTURE = new Identifier("shape_shifter_curse_fabric", "textures/entity/deer/deer.png");
-    public static final Identifier ANIMATION = new Identifier("shape_shifter_curse_fabric", "animations/deer.json");
+    public static final Identifier MODEL = new Identifier("shape-shifter-curse", "geo/entity/test_tmob.geo.json");
+    public static final Identifier TEXTURE = new Identifier("shape-shifter-curse", "textures/entity/mob/test_tmob.png");
+    public static final Identifier ANIMATION = new Identifier("shape-shifter-curse", "animations/test_tmob.json");
 
     @Override
     public Identifier getModelResource(TransformativeDeerEntity animatable) {

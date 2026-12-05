@@ -3,6 +3,7 @@ package net.onixary.shapeShifterCurseFabric.form_giving_custom_entity;
 import net.minecraft.entity.EntityType;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.axolotl.TransformativeAxolotlEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.bat.TransformativeBatEntity;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ocelot.TransformativeOcelotEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.spider.TransformativeSpiderEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.wolf.TransformativeWolfEntity;
@@ -42,6 +43,8 @@ public class RegTransformativeEntity {
         EntityAttributeRegister.register(T_WOLF, TransformativeWolfEntity::createAttributes);
 
         EntityAttributeRegister.register(T_SPIDER, TransformativeSpiderEntity::createAttributes);
+
+        EntityAttributeRegister.register(T_DEER, TransformativeDeerEntity::createAttributes);
 
         // obsolete, use vanilla spawning logic
         // handle entity spawn
