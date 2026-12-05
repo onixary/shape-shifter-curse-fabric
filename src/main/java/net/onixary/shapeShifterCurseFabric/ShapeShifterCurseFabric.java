@@ -46,6 +46,7 @@ import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.RegTransfor
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.TransformativeEntitySpawning;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.axolotl.TransformativeAxolotlEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.bat.TransformativeBatEntity;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ocelot.TransformativeOcelotEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.spider.TransformativeSpiderEntity;
 import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.wolf.TransformativeWolfEntity;
@@ -167,6 +168,14 @@ public class ShapeShifterCurseFabric implements ModInitializer {
             new Identifier(ShapeShifterCurseFabric.MOD_ID, "t_spider"),
             FabricEntityTypeBuilder.create(SpawnGroup.MONSTER, TransformativeSpiderEntity::new)
                     .dimensions(EntityDimensions.fixed(0.7f, 0.45f))
+                    .build()
+    );
+
+    public static final EntityType<TransformativeDeerEntity> T_DEER = Registry.register(
+            Registries.ENTITY_TYPE,
+            new Identifier(ShapeShifterCurseFabric.MOD_ID, "t_deer"),
+            FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, TransformativeDeerEntity::new)
+                    .dimensions(EntityDimensions.fixed(0.7f, 1.4f))
                     .build()
     );
 

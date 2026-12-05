@@ -27,6 +27,7 @@ public class AdditionalEntityActions {
         ItemCooldownCA.registerAction(AdditionalEntityActions::registerAction, AdditionalEntityActions::registerBIAction);
         registerAction(TANAddThirstAction.createFactory());
         SomeRandomACS.registerAction(AdditionalEntityActions::registerAction, AdditionalEntityActions::registerBIAction);
+        TimerPower.registerActions(AdditionalEntityActions::registerAction);
     }
 
     public static ActionFactory<Entity> registerAction(ActionFactory<Entity> actionFactory) {

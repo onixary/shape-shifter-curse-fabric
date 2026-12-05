@@ -113,6 +113,7 @@ public class AdditionalPowers {
         register(HostilePolarBearPower.createFactory());
         register(HostileWolfPower.createFactory());
         register(ProjectileDivergenceModifyPower.createFactory());
+        register(TimerPower.createFactory());
     }
 
     public static PowerFactory<?> register(PowerFactory<?> powerFactory) {
