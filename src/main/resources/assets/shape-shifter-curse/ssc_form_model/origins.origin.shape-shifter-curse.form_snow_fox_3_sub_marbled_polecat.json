@@ -63,6 +63,26 @@
       "eye": "eyeRoot",
       "open_scale": 1.0,
       "close_scale": 0.01
+    },
+    "parrot_pos": {
+      "l": {
+        "bind": "ik_head",
+        "offset": {
+          "pos_x": -2.0,
+          "pos_y": 32.0,
+          "pos_z": 0.0
+        },
+        "should_follow_head_rot": false
+      },
+      "r": {
+        "bind": "ik_head",
+        "offset": {
+          "pos_x": 2.0,
+          "pos_y": 32.0,
+          "pos_z": 0.0
+        },
+        "should_follow_head_rot": false
+      }
     }
   }
 }

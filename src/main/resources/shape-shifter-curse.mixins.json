@@ -131,7 +131,8 @@
     "SU_ClientPlayerEntityMixin",
     "PlayerListHudMixin",
     "integration.CarryOnIntegrationMixin",
-    "MouseMixin"
+    "MouseMixin",
+    "render.ShoulderParrotFeatureRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

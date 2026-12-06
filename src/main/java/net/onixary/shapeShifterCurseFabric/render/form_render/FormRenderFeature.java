@@ -17,6 +17,7 @@ import net.minecraft.client.render.entity.PlayerModelPart;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;
 import net.minecraft.client.render.entity.model.BipedEntityModel;
+import net.minecraft.client.render.entity.model.ParrotEntityModel;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.player.PlayerEntity;
@@ -25,6 +26,7 @@ import net.minecraft.util.math.MathHelper;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 
@@ -302,6 +304,23 @@ public class FormRenderFeature <T extends PlayerEntity, M extends BipedEntityMod
             }
             formModel.AnimationSystem.afterRenderFirstPerson(geoBone, formRenderer, formModel, playerEntityRenderer, player, arm, sleeve);
             formRenderer.clearPlayer();
+        }
+    }
+
+    public static void rSPF(ParrotEntityModel parrotEntityModel, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, PlayerEntity playerEntity, float limbAngle, float limbDistance, float headYaw, float headPitch, boolean leftShoulder, CallbackInfo ci) {
+        if (!(playerEntity instanceof AbstractClientPlayerEntity player)) {
+            return;
+        }
+        PlayerEntityRenderer playerEntityRenderer = (PlayerEntityRenderer) MinecraftClient.getInstance().getEntityRenderDispatcher().getRenderer(player);
+        FormRenderer renderer = FormRenderUtils.searchFirstRenderer(player, formRenderer -> {
+            if (formRenderer.realModel == null) {
+                return false;
+            }
+            return formRenderer.realModel.AnimationSystem.shouldModifyParrotRenderer(formRenderer, formRenderer.realModel, playerEntityRenderer, player, leftShoulder);
+        });
+        if (renderer != null) {
+            renderer.realModel.AnimationSystem.rendererParrot(renderer, renderer.realModel, playerEntityRenderer, player, parrotEntityModel, matrices, vertexConsumers, light, limbAngle, limbDistance, headYaw, headPitch, leftShoulder);
+            ci.cancel();
         }
     }
 }
