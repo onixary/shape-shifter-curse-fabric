@@ -41,6 +41,10 @@ public class RegTransformativeEntitySpawnEgg {
             ShapeShifterCurseFabric.T_SPIDER,  0x8B8B8B,0xff9060, new FabricItemSettings()
     ));
 
+    public static final Item T_DEER_SPAWN_EGG = register("custom_deer_spawn_egg", new SpawnEggItem(
+            ShapeShifterCurseFabric.T_DEER,  0x8B8B8B,0xff9060, new FabricItemSettings()
+    ));
+
     public static <T extends Item> T register(String path, T item) {
         return Registry.register(Registries.ITEM, new Identifier(ShapeShifterCurseFabric.MOD_ID, path), item);
     }
@@ -53,6 +57,7 @@ public class RegTransformativeEntitySpawnEgg {
             content.add(T_OCELOT_SPAWN_EGG);
             content.add(T_WOLF_SPAWN_EGG);
             content.add(T_SPIDER_SPAWN_EGG);
+            content.add(T_DEER_SPAWN_EGG);
         });
     }
 }

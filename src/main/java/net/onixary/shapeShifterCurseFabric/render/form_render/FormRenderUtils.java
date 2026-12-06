@@ -1,6 +1,7 @@
 package net.onixary.shapeShifterCurseFabric.render.form_render;
 
 import com.google.gson.JsonObject;
+import dev.kosmx.playerAnim.core.util.Vec3f;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.client.MinecraftClient;
@@ -193,6 +194,42 @@ public class FormRenderUtils {
             matrices.multiply(RotationAxis.POSITIVE_X.rotation(b.getRotX()));
             matrices.scale(b.getScaleX(), b.getScaleY(), b.getScaleZ());
             if (i < chain.size() - 1) {
+                matrices.translate(-b.getPivotX(), -b.getPivotY(), -b.getPivotZ());
+            }
+        }
+        return matrices;
+    }
+
+    @SuppressWarnings("removal")
+    public static MatrixStack computeModelMatrixStack(GeoBone bone, DefaultModelAnimationSystem.partTransform transform) {
+        MatrixStack matrices = new MatrixStack();
+        if (bone == null) return matrices;
+        List<GeoBone> chain = new ArrayList<>();
+        for (GeoBone b = bone; b != null; b = b.getParent()) {
+            chain.add(b);
+        }
+        Collections.reverse(chain);
+        // matrices.translate(0.5F, 0.51F, 0.5F);
+        // 这玩意我还是不太懂究竟是怎么算的 还是让它能跑就行吧
+        for (int i = 0; i < chain.size(); i++) {
+            GeoBone b = chain.get(i);
+            if (i == chain.size() - 1) {
+                Vec3f pos = new Vec3f(b.getPosX() + transform.pos.getX(), b.getPosY() + transform.pos.getY(), b.getPosZ() + transform.pos.getZ());
+                Vec3f rot = new Vec3f(b.getRotX() + transform.rot.getX(), b.getRotY() + transform.rot.getY(), b.getRotZ() + transform.rot.getZ());
+                Vec3f pivot = new Vec3f(b.getPivotX() + transform.pivot.getX(), b.getPivotY() + transform.pivot.getY(), b.getPivotZ() + transform.pivot.getZ());
+                matrices.translate(-pos.getX(), pos.getY(), pos.getZ());
+                matrices.translate(pivot.getX(), pivot.getY(), pivot.getZ());
+                matrices.multiply(RotationAxis.POSITIVE_Z.rotation(rot.getZ()));
+                matrices.multiply(RotationAxis.POSITIVE_Y.rotation(rot.getY()));
+                matrices.multiply(RotationAxis.POSITIVE_X.rotation(rot.getX()));
+                matrices.scale(b.getScaleX(), b.getScaleY(), b.getScaleZ());
+            } else {
+                matrices.translate(-b.getPosX(), b.getPosY(), b.getPosZ());
+                matrices.translate(b.getPivotX(), b.getPivotY(), b.getPivotZ());
+                matrices.multiply(RotationAxis.POSITIVE_Z.rotation(b.getRotZ()));
+                matrices.multiply(RotationAxis.POSITIVE_Y.rotation(b.getRotY()));
+                matrices.multiply(RotationAxis.POSITIVE_X.rotation(b.getRotX()));
+                matrices.scale(b.getScaleX(), b.getScaleY(), b.getScaleZ());
                 matrices.translate(-b.getPivotX(), -b.getPivotY(), -b.getPivotZ());
             }
         }
