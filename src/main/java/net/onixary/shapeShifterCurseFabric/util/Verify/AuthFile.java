@@ -11,6 +11,7 @@ import java.util.Arrays;
 
 // 现在AuthFile只负责验证密钥组是否被正确签名 这密钥过不过期由数据段处理
 
+/*
 public final class AuthFile {
     // Const
     private final int MAGIC_NUMBER_LENGTH = 8;
@@ -94,3 +95,4 @@ public final class AuthFile {
         return obj instanceof AuthFile && Arrays.equals(((AuthFile) obj).raw, this.raw);
     }
 }
+*/

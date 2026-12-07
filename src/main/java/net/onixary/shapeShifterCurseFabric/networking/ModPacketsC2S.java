@@ -27,8 +27,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.skin.RegPlayerSkinCompone
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
-import net.onixary.shapeShifterCurseFabric.util.Verify.AuthServer;
-import net.onixary.shapeShifterCurseFabric.util.Verify.AuthUtils;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
@@ -119,12 +117,12 @@ public class ModPacketsC2S {
                 REQUEST_POWER_ANIM_DATA,
                 ModPacketsC2S::onRequestPowerAnimationData
         );
-
+/*
         ServerPlayNetworking.registerGlobalReceiver(
                 UPLOAD_PATRON_AUTH_FILE,
                 ModPacketsC2S::receivePatronAuthFile
         );
-
+*/
         ServerPlayNetworking.registerGlobalReceiver(
                 ADD_PERK,
                 ModPacketsC2S::receiveAddPerk
@@ -324,6 +322,7 @@ public class ModPacketsC2S {
         return;
     }
 
+/*
     private static void receivePatronAuthFile(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
         byte[] data = packetByteBuf.readByteArray(AuthUtils.MAX_AUTH_FILE_BYTES);
         if (data != null) {
@@ -332,6 +331,7 @@ public class ModPacketsC2S {
             });
         }
     }
+ */
 
     private static void receiveAddPerk(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
         Identifier perkTreeId = packetByteBuf.readIdentifier();

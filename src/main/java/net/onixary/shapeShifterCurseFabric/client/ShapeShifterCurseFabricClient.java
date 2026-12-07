@@ -47,7 +47,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.render.form_render.FormRenderUtils;
 import net.onixary.shapeShifterCurseFabric.screen_effect.TransformFX_V2;
 import net.onixary.shapeShifterCurseFabric.util.*;
-import net.onixary.shapeShifterCurseFabric.util.Verify.AuthClient;
 import net.onixary.shapeShifterCurseFabric.util.test.NetWorkTest;
 import org.lwjgl.glfw.GLFW;
 
@@ -354,7 +353,6 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 		RegCustomBlock.ClientInit();
 		RegCustomItem.registerModelPredicates();
 		PatronUtils.OnClientInit();
-		AuthClient.init();
 		RegMenuScreen.init();
 
 		BlockEntityRendererFactories.register(RegCustomBlock.FORM_ATTUNER_BLOCK_ENTITY, FormAttunerBeamRenderer::new);
