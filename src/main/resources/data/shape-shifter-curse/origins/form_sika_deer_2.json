@@ -1,0 +1,14 @@
+{
+    "powers": [
+        "shape-shifter-curse:no_render_arm_when_sneaking",
+        "shape-shifter-curse:form_disable_leg_armor",
+        "shape-shifter-curse:form_disable_feet_armor"
+    ],
+    "icon": {
+        "item": "minecraft:player_head"
+    },
+    "order": 0,
+    "unchoosable": true,
+    "impact": 0,
+    "loading_priority": 0
+}

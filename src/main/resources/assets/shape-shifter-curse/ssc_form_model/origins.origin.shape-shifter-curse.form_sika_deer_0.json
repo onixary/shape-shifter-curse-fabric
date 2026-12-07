@@ -1,0 +1,31 @@
+{
+  "load_priority": 0,
+
+  "name": "shape-shifter-curse.form_sika_deer_0.model_name",
+  "layer": "origins:origin",
+  "form": "shape-shifter-curse:form_sika_deer_0",
+
+  "wide_only": true,
+
+  "model": "shape-shifter-curse:geo/form/form_sika_deer_0.geo.json",
+  "texture": "shape-shifter-curse:textures/form/form_sika_deer_0/form_sika_deer_0.png",
+  "texture_mask": "shape-shifter-curse:textures/form/form_sika_deer_0/form_sika_deer_0_colormask.png",
+  "hidden": [
+
+  ],
+
+  "animation_system": "shape-shifter-curse:default",
+  "animation_system_config": {
+    "tail": {
+      "chain": {
+        "tail": [0, 1]
+      }
+    },
+    "head_tail": {
+      "chain": {
+        "ear_a": [0],
+        "ear_b": [0]
+      }
+    }
+  }
+}

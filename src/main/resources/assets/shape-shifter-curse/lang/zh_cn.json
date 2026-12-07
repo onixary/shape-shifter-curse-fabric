@@ -1110,5 +1110,15 @@
   "command.shape_shifter_curse.error_apply_color": "从字符串应用颜色设置时出错",
   "command.shape_shifter_curse.set_su_level": "已将 SU 等级设置为 %s",
   "command.shape_shifter_curse.error_set_su_level": "设置 SU 等级时出错",
-  "command.shape_shifter_curse.error_request_auth_file": "请求授权文件时出错"
+  "command.shape_shifter_curse.error_request_auth_file": "请求授权文件时出错",
+  "codex.form.shape-shifter-curse.sika_deer_0.name": "梅花鹿形态(初始阶段)",
+  "codex.form.shape-shifter-curse.sika_deer_1.name": "梅花鹿形态(第一阶段)",
+  "codex.form.shape-shifter-curse.sika_deer_2.name": "梅花鹿形态(第二阶段)",
+  "codex.form.shape-shifter-curse.sika_deer_3.name": "梅花鹿形态(永久阶段)",
+  "effect.shape-shifter-curse.to_sika_deer_0_effect": "梅花鹿诅咒",
+  "effect.shape-shifter-curse.to_sika_deer_0_potion": "梅花鹿诅咒",
+  "item.minecraft.potion.effect.to_sika_deer_0_potion": "梅花鹿咒文药水",
+  "item.minecraft.splash_potion.effect.to_sika_deer_0_potion": "喷溅型梅花鹿咒文药水",
+  "item.minecraft.lingering_potion.effect.to_sika_deer_0_potion": "滞留型梅花鹿咒文药水",
+  "item.minecraft.tipped_arrow.effect.to_sika_deer_0_potion": "梅花鹿咒文之箭"
 }

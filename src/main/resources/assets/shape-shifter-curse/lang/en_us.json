@@ -1110,5 +1110,15 @@
   "command.shape_shifter_curse.error_apply_color": "Error to apply color setting from string",
   "command.shape_shifter_curse.set_su_level": "Set SU level to %s",
   "command.shape_shifter_curse.error_set_su_level": "Error to set SU level",
-  "command.shape_shifter_curse.error_request_auth_file": "Error to request auth file"
+  "command.shape_shifter_curse.error_request_auth_file": "Error to request auth file",
+  "codex.form.shape-shifter-curse.sika_deer_0.name": "Sika Deer Form (Phase Initial)",
+  "codex.form.shape-shifter-curse.sika_deer_1.name": "Sika Deer Form (Phase 1)",
+  "codex.form.shape-shifter-curse.sika_deer_2.name": "Sika Deer Form (Phase 2)",
+  "codex.form.shape-shifter-curse.sika_deer_3.name": "Sika Deer Form (Phase Permanent)",
+  "effect.shape-shifter-curse.to_sika_deer_0_effect": "Sika Deer Curse",
+  "effect.shape-shifter-curse.to_sika_deer_0_potion": "Sika Deer Curse",
+  "item.minecraft.potion.effect.to_sika_deer_0_potion": "Sika Deer Curse Potion",
+  "item.minecraft.splash_potion.effect.to_sika_deer_0_potion": "Splash Sika Deer Curse Potion",
+  "item.minecraft.lingering_potion.effect.to_sika_deer_0_potion": "Lingering Sika Deer Curse Potion",
+  "item.minecraft.tipped_arrow.effect.to_sika_deer_0_potion": "Arrow of Sika Deer Curse"
 }

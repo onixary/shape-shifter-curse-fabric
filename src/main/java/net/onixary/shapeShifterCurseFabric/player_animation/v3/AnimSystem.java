@@ -29,6 +29,7 @@ public class AnimSystem {
     public static class AnimSystemData {
         public IForm playerForm;
         public boolean IsOnGround = true;
+        public boolean sprintingAtTakeoff;
         public Vec3d LastPosition;
         public long ContinueSwingAnimCounter = 0;  // 持续增长使用long防止溢出 顺便可以不用做最大值判断
         public boolean IsWalking = false;
@@ -116,7 +117,11 @@ public class AnimSystem {
         else {
             this.data.ContinueSwingAnimCounter = 0;
         }
+        boolean wasOnGround = this.data.IsOnGround;
         this.data.IsOnGround = checkOnGroundSuper(this.player);
+        if (wasOnGround && !this.data.IsOnGround) {
+            this.data.sprintingAtTakeoff = this.player.isSprinting();
+        }
         if (this.data.IsOnGround) {
             this.data.fallDistanceTemp = nowPos.y;
         } else {
