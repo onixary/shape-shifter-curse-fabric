@@ -23,9 +23,6 @@ public class DebuggerUtils {
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             maxLevel = 3;
         }
-        if (player != null) {
-            maxLevel = Math.max(maxLevel, DebuggerDataSegment.getLevel(player));
-        }
         return maxLevel;
     }
 
