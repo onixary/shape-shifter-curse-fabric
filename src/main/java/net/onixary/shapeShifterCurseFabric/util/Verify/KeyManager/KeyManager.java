@@ -1,12 +1,11 @@
 package net.onixary.shapeShifterCurseFabric.util.Verify.KeyManager;
 
 import net.minecraft.entity.player.PlayerEntity;
-import net.onixary.shapeShifterCurseFabric.util.Verify.KeySegment;
-import net.onixary.shapeShifterCurseFabric.util.Verify.VerifyEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 
+/*
 public abstract class KeyManager {
     // HashMap<KeyType, Key>
     protected HashMap<Integer, KeySegment> keySegments = new HashMap<>();
@@ -40,3 +39,4 @@ public abstract class KeyManager {
         return oldKeySegment == null || keySegment.getVersion() >= oldKeySegment.getVersion();
     }
 }
+*/

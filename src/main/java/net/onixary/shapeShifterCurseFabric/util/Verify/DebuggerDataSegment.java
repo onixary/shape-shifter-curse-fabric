@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashMap;
 import java.util.UUID;
 
+/*
 public final class DebuggerDataSegment implements IDataSegment {
     private static final HashMap<UUID, DebuggerDataSegment> DEBUGGER_AUTH_DATA = new HashMap<>();
     private final int type;
@@ -72,3 +73,4 @@ public final class DebuggerDataSegment implements IDataSegment {
         return IDataSegment.super.isSameSlot(newDataSegment) && this.uuid.equals(((DebuggerDataSegment) newDataSegment).uuid);
     }
 }
+*/

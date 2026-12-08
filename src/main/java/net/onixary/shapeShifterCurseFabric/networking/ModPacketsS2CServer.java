@@ -20,7 +20,6 @@ import net.onixary.shapeShifterCurseFabric.perk.RegPerks;
 import net.onixary.shapeShifterCurseFabric.player_form.DynamicForm;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
-import net.onixary.shapeShifterCurseFabric.util.Verify.KeySegment;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
@@ -326,6 +325,7 @@ public class ModPacketsS2CServer {
         ServerPlayNetworking.send(player, ModPackets.REQUEST_PATRON_AUTH_FILE, buf);
     }
 
+/*
     public static void sendNewSubKey(ServerPlayerEntity player, KeySegment newKey) {
         if (newKey == null) {
             ShapeShifterCurseFabric.LOGGER.error("newKey is null");
@@ -335,6 +335,7 @@ public class ModPacketsS2CServer {
         buf.writeByteArray(newKey.getRaw());
         ServerPlayNetworking.send(player, ModPackets.MELT_AUTH_SUB_KEY, buf);
     }
+*/
 
     public static void sendSetSuperUserLevel(ServerPlayerEntity player, int level) {
         PacketByteBuf buf = PacketByteBufs.create();

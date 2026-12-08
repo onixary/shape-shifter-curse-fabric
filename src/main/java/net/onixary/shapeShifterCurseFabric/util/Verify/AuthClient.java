@@ -38,6 +38,7 @@ import java.util.UUID;
 //      收到服务器密钥段:
 //          检查是否需要熔断当前密钥 如果需要 触发更新 [√]
 
+/*
 @Environment(EnvType.CLIENT)
 public final class AuthClient {
     // private static final long UPDATE_INTERVAL = 60 * 60 * 24; // 1 days in Second
@@ -268,3 +269,4 @@ public final class AuthClient {
         AuthUtils.init();
     }
 }
+*/

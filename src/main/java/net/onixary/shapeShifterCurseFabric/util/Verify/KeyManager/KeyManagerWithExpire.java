@@ -2,13 +2,11 @@ package net.onixary.shapeShifterCurseFabric.util.Verify.KeyManager;
 
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.server.MinecraftServer;
-import net.onixary.shapeShifterCurseFabric.util.Verify.AuthUtils;
-import net.onixary.shapeShifterCurseFabric.util.Verify.KeySegment;
-import net.onixary.shapeShifterCurseFabric.util.Verify.VerifyEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 
+/*
 public class KeyManagerWithExpire extends KeyManager {
     private final long ExpireTime;
     private final HashMap<Integer, HashMap<Integer, Long>> keyExpireMap = new HashMap<>();
@@ -53,3 +51,4 @@ public class KeyManagerWithExpire extends KeyManager {
         keyExpireMap.clear();
     }
 }
+*/
