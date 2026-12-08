@@ -1,6 +1,7 @@
 package net.onixary.shapeShifterCurseFabric.networking;
 
 import io.github.apace100.apoli.component.PowerHolderComponent;
+import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -26,6 +27,8 @@ import net.onixary.shapeShifterCurseFabric.player_form.skin.RegPlayerSkinCompone
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
+import net.onixary.shapeShifterCurseFabric.util.Verify.AuthServer;
+import net.onixary.shapeShifterCurseFabric.util.Verify.AuthUtils;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
@@ -115,6 +118,11 @@ public class ModPacketsC2S {
         ServerPlayNetworking.registerGlobalReceiver(
                 REQUEST_POWER_ANIM_DATA,
                 ModPacketsC2S::onRequestPowerAnimationData
+        );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                UPLOAD_PATRON_AUTH_FILE,
+                ModPacketsC2S::receivePatronAuthFile
         );
 
         ServerPlayNetworking.registerGlobalReceiver(
@@ -314,6 +322,15 @@ public class ModPacketsC2S {
             ShapeShifterCurseFabric.LOGGER.warn("Player {} tried to use form {} but it does not exist", playerEntity.getDisplayName().getString(), formId.toString());
         }
         return;
+    }
+
+    private static void receivePatronAuthFile(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
+        byte[] data = packetByteBuf.readByteArray(AuthUtils.MAX_AUTH_FILE_BYTES);
+        if (data != null) {
+            minecraftServer.execute(() -> {
+                AuthServer.loadAuthFile(playerEntity, new PacketByteBuf(Unpooled.wrappedBuffer(data)));
+            });
+        }
     }
 
     private static void receiveAddPerk(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {

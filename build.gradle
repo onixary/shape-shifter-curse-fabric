@@ -286,9 +286,6 @@ dependencies {
     modCompileOnly "maven.modrinth:jtmvUHXj:mee7rWXz"
 }
 
-// 源码包只收录源码和资源，不附带本地放在 Java 源码目录中的旧模组 JAR。
-sourceSets.main.java.exclude '**/*.jar'
-
 processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
