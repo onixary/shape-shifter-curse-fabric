@@ -17,7 +17,7 @@ public class RegTStatusPotionEffect {
     public static final StatusEffect TO_SNOW_FOX_0_POTION = register("to_snow_fox_0_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_SNOW_FOX_0_EFFECT));
     public static final StatusEffect TO_ANUBIS_WOLF_0_POTION = register("to_anubis_wolf_0_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_ANUBIS_WOLF_0_EFFECT));
     public static final StatusEffect TO_SPIDER_0_POTION = register("to_spider_0_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_SPIDER_0_EFFECT));
-    public static final StatusEffect TO_SIKA_DEER_0_POTION = register("to_sika_deer_0_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_SIKA_DEER_0_EFFECT));
+    // public static final StatusEffect TO_SIKA_DEER_0_POTION = register("to_sika_deer_0_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_SIKA_DEER_0_EFFECT));
     public static final StatusEffect TO_ALLAY_SP_POTION = register("to_allay_sp_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_ALLAY_SP_EFFECT));
     public static final StatusEffect TO_FERAL_CAT_SP_POTION = register("to_feral_cat_sp_potion", new TransformativeStatusPotion(RegTStatusEffect.TO_FERAL_CAT_SP_EFFECT));
 
