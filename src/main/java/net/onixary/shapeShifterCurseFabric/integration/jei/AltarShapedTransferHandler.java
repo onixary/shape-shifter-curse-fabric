@@ -1,9 +1,12 @@
 package net.onixary.shapeShifterCurseFabric.integration.jei;
 
+import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
+import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
@@ -12,6 +15,7 @@ import net.minecraft.recipe.Ingredient;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.text.Text;
 import net.onixary.shapeShifterCurseFabric.custom_ui.AltarCraftUIHandler;
 import net.onixary.shapeShifterCurseFabric.custom_ui.RegMenuType;
 import net.onixary.shapeShifterCurseFabric.recipes.altar.AltarShapedRecipe;
@@ -23,6 +27,12 @@ import java.util.List;
 import java.util.Optional;
 
 public class AltarShapedTransferHandler implements IRecipeTransferHandler<AltarCraftUIHandler, AltarShapedRecipe> {
+
+    private final IRecipeTransferHandlerHelper transferHelper;
+
+    public AltarShapedTransferHandler(IRecipeTransferHandlerHelper transferHelper) {
+        this.transferHelper = transferHelper;
+    }
 
     @Override
     public @NotNull Class<? extends AltarCraftUIHandler> getContainerClass() {
@@ -48,26 +58,48 @@ public class AltarShapedTransferHandler implements IRecipeTransferHandler<AltarC
             boolean maxTransfer,
             boolean doTransfer) {
 
+        List<Ingredient> ingredients = new ArrayList<>();
+        for (int row = 0; row < recipe.height; row++) {
+            for (int col = 0; col < recipe.width; col++) {
+                ingredients.add(recipe.input.get(col + row * recipe.width));
+            }
+        }
+
         if (!doTransfer) {
+            List<IRecipeSlotView> inputSlotViews = recipeSlots.getSlotViews(RecipeIngredientRole.INPUT);
+            List<IRecipeSlotView> missingSlots = new ArrayList<>();
+            for (int i = 0; i < ingredients.size(); i++) {
+                Ingredient ing = ingredients.get(i);
+                if (!ing.isEmpty() && countInPlayer(container, ing) <= 0 && i < inputSlotViews.size()) {
+                    missingSlots.add(inputSlotViews.get(i));
+                }
+            }
+            if (recipe.catalyst != null && !recipe.catalyst.isEmpty() && countInPlayer(container, recipe.catalyst) <= 0 && 9 < inputSlotViews.size()) {
+                missingSlots.add(inputSlotViews.get(9));
+            }
+            if (!missingSlots.isEmpty()) {
+                // 坏消息 EMI的JEI兼容的SlotView中的位置固定为0,0 挺抽象的Bug 修复的Mod在1.20.1Fabric环境下没有 在SSC里给EMI修Bug感觉有点多管闲事 还是这么写吧
+                if (JEI_Utils.isEMILoaded) {
+                    return transferHelper.createUserErrorForMissingSlots(Text.translatable("jei.tooltip.error.recipe.transfer.missing"), new ArrayList<>());
+                }
+                return transferHelper.createUserErrorForMissingSlots(Text.translatable("jei.tooltip.error.recipe.transfer.missing"), missingSlots);
+            }
             return null;
         }
 
         MinecraftClient client = MinecraftClient.getInstance();
         ClientPlayerInteractionManager im = client.interactionManager;
         if (im == null) {
-            return null;
+            return transferHelper.createInternalError();
         }
 
         int syncId = container.syncId;
-
         clearAltarSlots(container, im, player, syncId);
 
         List<Integer> targetSlots = new ArrayList<>();
-        List<Ingredient> ingredients = new ArrayList<>();
         for (int row = 0; row < recipe.height; row++) {
             for (int col = 0; col < recipe.width; col++) {
                 targetSlots.add(col + row * 3);
-                ingredients.add(recipe.input.get(col + row * recipe.width));
             }
         }
 

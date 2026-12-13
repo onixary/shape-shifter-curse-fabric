@@ -1,9 +1,12 @@
 package net.onixary.shapeShifterCurseFabric.integration.jei;
 
+import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
+import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
 import net.minecraft.entity.player.PlayerEntity;
@@ -12,6 +15,7 @@ import net.minecraft.recipe.Ingredient;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.text.Text;
 import net.onixary.shapeShifterCurseFabric.custom_ui.AltarCraftUIHandler;
 import net.onixary.shapeShifterCurseFabric.custom_ui.RegMenuType;
 import net.onixary.shapeShifterCurseFabric.recipes.altar.AltarShapelessRecipe;
@@ -23,6 +27,12 @@ import java.util.List;
 import java.util.Optional;
 
 public class AltarShapelessTransferHandler implements IRecipeTransferHandler<AltarCraftUIHandler, AltarShapelessRecipe> {
+
+    private final IRecipeTransferHandlerHelper transferHelper;
+
+    public AltarShapelessTransferHandler(IRecipeTransferHandlerHelper transferHelper) {
+        this.transferHelper = transferHelper;
+    }
 
     @Override
     public @NotNull Class<? extends AltarCraftUIHandler> getContainerClass() {
@@ -48,25 +58,44 @@ public class AltarShapelessTransferHandler implements IRecipeTransferHandler<Alt
             boolean maxTransfer,
             boolean doTransfer) {
 
+        List<Ingredient> ingredients = new ArrayList<>();
+        for (int i = 0; i < recipe.input.size() && i < 9; i++) {
+            ingredients.add(recipe.input.get(i));
+        }
+
         if (!doTransfer) {
+            List<IRecipeSlotView> inputSlotViews = recipeSlots.getSlotViews(RecipeIngredientRole.INPUT);
+            List<IRecipeSlotView> missingSlots = new ArrayList<>();
+            for (int i = 0; i < ingredients.size(); i++) {
+                Ingredient ing = ingredients.get(i);
+                if (!ing.isEmpty() && countInPlayer(container, ing) <= 0 && i < inputSlotViews.size()) {
+                    missingSlots.add(inputSlotViews.get(i));
+                }
+            }
+            if (recipe.catalyst != null && !recipe.catalyst.isEmpty() && countInPlayer(container, recipe.catalyst) <= 0 && 9 < inputSlotViews.size()) {
+                missingSlots.add(inputSlotViews.get(9));
+            }
+            if (!missingSlots.isEmpty()) {
+                if (JEI_Utils.isEMILoaded) {
+                    return transferHelper.createUserErrorForMissingSlots(Text.translatable("jei.tooltip.error.recipe.transfer.missing"), new ArrayList<>());
+                }
+                return transferHelper.createUserErrorForMissingSlots(Text.translatable("jei.tooltip.error.recipe.transfer.missing"), missingSlots);
+            }
             return null;
         }
 
         MinecraftClient client = MinecraftClient.getInstance();
         ClientPlayerInteractionManager im = client.interactionManager;
         if (im == null) {
-            return null;
+            return transferHelper.createInternalError();
         }
 
         int syncId = container.syncId;
-
         clearAltarSlots(container, im, player, syncId);
 
         List<Integer> targetSlots = new ArrayList<>();
-        List<Ingredient> ingredients = new ArrayList<>();
-        for (int i = 0; i < recipe.input.size() && i < 9; i++) {
+        for (int i = 0; i < ingredients.size(); i++) {
             targetSlots.add(i);
-            ingredients.add(recipe.input.get(i));
         }
 
         int count = maxTransfer ? calcMaxCount(container, ingredients) : 1;
