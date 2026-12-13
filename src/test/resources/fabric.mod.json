@@ -6,6 +6,8 @@
   "environment": "server",
   "entrypoints": {
     "fabric-gametest": [
+      "net.onixary.shapeShifterCurseFabric.additional_power.SikaDeerCheck",
+      "net.onixary.shapeShifterCurseFabric.screen_effect.DepthPulseCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.SnowFoxPerkCheck",
       "net.onixary.shapeShifterCurseFabric.recipes.altar.AltarRecipeCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.DisableHurtCameraPowerCheck",

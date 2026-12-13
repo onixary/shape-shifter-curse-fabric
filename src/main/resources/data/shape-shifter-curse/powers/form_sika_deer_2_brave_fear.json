@@ -1,0 +1,33 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 20,
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:apply_effect",
+        "effect": {
+          "effect": "minecraft:weakness",
+          "duration": 400,
+          "amplifier": 1,
+          "show_particles": false
+        }
+      },
+      {
+        "type": "apoli:apply_effect",
+        "effect": {
+          "effect": "minecraft:speed",
+          "duration": 400,
+          "amplifier": 0,
+          "show_particles": false
+        }
+      }
+    ]
+  },
+  "condition": {
+    "type": "apoli:resource",
+    "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+    "comparison": "<",
+    "compare_to": 50
+  }
+}

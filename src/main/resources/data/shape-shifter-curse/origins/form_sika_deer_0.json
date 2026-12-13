@@ -1,0 +1,19 @@
+{
+  "powers": [
+    "shape-shifter-curse:form_instinct_use_catalyst",
+    "shape-shifter-curse:form_instinct_use_golden_apple",
+    "shape-shifter-curse:form_meat_food_down",
+    "shape-shifter-curse:form_sika_deer_0_sprint_speed",
+    "shape-shifter-curse:form_sika_deer_vegetarian_food_up_half",
+    "shape-shifter-curse:form_sika_deer_forage_cooldown",
+    "shape-shifter-curse:form_sika_deer_0_eat_flora",
+    "shape-shifter-curse:form_sika_deer_0_eat_flora_item"
+  ],
+  "icon": {
+    "item": "minecraft:player_head"
+  },
+  "order": 0,
+  "unchoosable": true,
+  "impact": 0,
+  "loading_priority": 0
+}

@@ -6,16 +6,20 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.ConfirmScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
+import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
+import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Vec3d;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.additional_power.BatBlockAttachPower;
 import net.onixary.shapeShifterCurseFabric.additional_power.VirtualTotemPower;
@@ -28,6 +32,8 @@ import net.onixary.shapeShifterCurseFabric.perk.PerkUtils;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.IPlayerAnimController;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
+import net.onixary.shapeShifterCurseFabric.screen_effect.EntityMarkers;
+import net.onixary.shapeShifterCurseFabric.screen_effect.WorldDepthPulse;
 import net.onixary.shapeShifterCurseFabric.screen_effect.TransformOverlay;
 import net.onixary.shapeShifterCurseFabric.util.FormColorData;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
@@ -53,6 +59,44 @@ import static net.onixary.shapeShifterCurseFabric.screen_effect.TransformFX_V2.b
 public class ModPacketsS2C {
 
     public static void register() {
+        ClientPlayNetworking.registerGlobalReceiver(START_WORLD_DEPTH_PULSE, (client, handler, buf, sender) -> {
+            Identifier shader = buf.readIdentifier();
+            Vec3d origin = new Vec3d(buf.readDouble(), buf.readDouble(), buf.readDouble());
+            int ticks = buf.readVarInt();
+            float range = buf.readFloat();
+            client.execute(() -> {
+                if (client.getNetworkHandler() == handler) WorldDepthPulse.startAt(origin, shader, ticks, range);
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(SHOW_TARGET_ENTITY_MARKER, (client, handler, buf, sender) -> {
+            UUID target = buf.readUuid();
+            int mask = buf.readUnsignedShort(), ticks = buf.readVarInt();
+            client.execute(() -> {
+                if (client.getNetworkHandler() == handler) EntityMarkers.showTarget(client.world, target, mask, ticks);
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(SHOW_ENTITY_MARKER, (client, handler, buf, sender) -> {
+            int slot = buf.readVarInt(), ticks = buf.readVarInt();
+            client.execute(() -> {
+                if (client.getNetworkHandler() == handler) EntityMarkers.show(client.world, slot, ticks);
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.DEER_OFFER, (client, handler, buf, sender) -> {
+            int id = buf.readVarInt();
+            var hand = buf.readEnumConstant(Hand.class);
+            client.execute(() -> client.setScreen(new ConfirmScreen(accepted -> {
+                if (accepted) {
+                    var reply = PacketByteBufs.create();
+                    reply.writeVarInt(id);
+                    reply.writeEnumConstant(hand);
+                    ClientPlayNetworking.send(ModPackets.ACCEPT_DEER_OFFER, reply);
+                }
+                client.setScreen(null);
+            }, Text.translatable("entity.shape-shifter-curse.t_deer"),
+                    Text.translatable("dialog.shape-shifter-curse.deer_offer"),
+                    Text.translatable("dialog.shape-shifter-curse.deer_accept"),
+                    ScreenTexts.CANCEL)));
+        });
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_CURSED_MOON_DATA, ModPacketsS2C::receiveCursedMoonData);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_FORM_CHANGE, ModPacketsS2C::receiveFormChange);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_TRANSFORM_STATE, ModPacketsS2C::receiveTransformState);
@@ -72,8 +116,6 @@ public class ModPacketsS2C {
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_NO_MOVE_TICK, ModPacketsS2C::receiveSetNoMoveTick);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_FORM_COLOR_SELECT_MENU, ModPacketsS2C::receiveOpenFCSMenu);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.MODIFY_FCD_DATA, ModPacketsS2C::receiveModifyFCDData);
-        // ClientPlayNetworking.registerGlobalReceiver(ModPackets.REQUEST_PATRON_AUTH_FILE, ModPacketsS2C::receiveRequestPatronAuthFile);
-        // ClientPlayNetworking.registerGlobalReceiver(ModPackets.MELT_AUTH_SUB_KEY, ModPacketsS2C::receiveNewSubKey);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_SUPER_USER_LEVEL, ModPacketsS2C::receiveSetSuperUserLevel);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_PERK_AVAILABILITY, ModPacketsS2C::receivePerkAvailability);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_PERK_DATA, ModPacketsS2C::receivePerkData);
@@ -598,33 +640,6 @@ public class ModPacketsS2C {
             }
         }
     }
-
-/*
-    public static void sendPatronAuthFile(@Nullable AuthFile authFile) {
-        if (authFile == null) {
-            return;
-        }
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeByteArray(authFile.getRaw());
-        ClientPlayNetworking.send(UPLOAD_PATRON_AUTH_FILE, buf);
-    }
-
-    private static void receiveRequestPatronAuthFile(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        UUID playerID = buf.readUuid();
-        boolean forceReReadFile = buf.readBoolean();
-        client.execute(() -> {
-            ShapeShifterCurseFabricClient.onRequestAuthFile();
-            AuthClient.requestAuthFile(playerID, forceReReadFile);
-        });
-    }
-
-    private static void receiveNewSubKey(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        // PacketByteBuf keyBuf = new PacketByteBuf(Unpooled.wrappedBuffer(buf.readByteArray()));
-        // client.execute(() -> {
-        //     AuthClient.loadServerKey(keyBuf);
-        // });
-    }
-*/
 
     private static void receiveSetSuperUserLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
         int level = buf.readInt();

@@ -23,6 +23,7 @@ public class AdditionalEntityConditions {
         register(DiggingBareHandCondition.getFactory());
         register(InstinctValueCondition.getFactory());
         register(ChanceCondition.getFactory());
+        register(SpawnHostileMobNearbyAction.createConditionFactory());
         register(JumpEventCondition.getFactory());
         register(MustCrawlingCondition.getFactory());
         register(IdleStayCondition.getFactory());

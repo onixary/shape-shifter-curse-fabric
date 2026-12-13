@@ -9,6 +9,15 @@ import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.entity.passive.PassiveEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Items;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
+import net.onixary.shapeShifterCurseFabric.networking.ModPackets;
+import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
+import net.onixary.shapeShifterCurseFabric.status_effects.RegTStatusEffect;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
@@ -20,9 +29,7 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class TransformativeDeerEntity extends AnimalEntity implements ITMob, GeoEntity {
@@ -57,23 +64,36 @@ public class TransformativeDeerEntity extends AnimalEntity implements ITMob, Geo
     }
 
     @Override
-    public float getStatusChance() { return 0; }
+    public float getStatusChance() { return 1.0f; }
 
     @Override
-    public BaseTransformativeStatusEffect getStatusEffect() { return null; }
+    public BaseTransformativeStatusEffect getStatusEffect() { return RegTStatusEffect.TO_SIKA_DEER_0_EFFECT; }
+
+    public boolean canOffer(PlayerEntity player, Hand hand) {
+        return isAlive() && !player.isSpectator() && player.isAlive() && squaredDistanceTo(player) <= 16
+                && player.canSee(this) && player.getStackInHand(hand).isOf(RegCustomItem.MOONDUST_MATRIX)
+                && RegPlayerForms.ORIGINAL_SHIFTER.isPlayerForm(player);
+    }
+
+    @Override
+    public ActionResult interactMob(PlayerEntity player, Hand hand) {
+        if (!canOffer(player, hand)) return super.interactMob(player, hand);
+        if (player instanceof ServerPlayerEntity serverPlayer) {
+            var buf = PacketByteBufs.create();
+            buf.writeVarInt(getId());
+            buf.writeEnumConstant(hand);
+            ServerPlayNetworking.send(serverPlayer, ModPackets.DEER_OFFER, buf);
+        }
+        return ActionResult.success(getWorld().isClient);
+    }
+
+    private static final RawAnimation WALK = RawAnimation.begin().thenLoop("sika_deer_3_walk");
+    private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("sika_deer_3_idle");
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "walk", this::walkAnimController));
-    }
-
-    protected static final RawAnimation WALK_ANIM = RawAnimation.begin().thenLoop("dev_walk");
-
-    protected <E extends TransformativeDeerEntity> PlayState walkAnimController(final AnimationState<E> event) {
-        if (event.isMoving())
-            return event.setAndContinue(WALK_ANIM);
-
-        return PlayState.STOP;
+        controllers.add(new AnimationController<>(this, "locomotion", 3,
+                state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
     }
 
     @Override

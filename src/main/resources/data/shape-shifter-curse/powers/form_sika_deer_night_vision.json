@@ -1,0 +1,22 @@
+{
+  "type": "apoli:night_vision",
+  "strength": 1,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:daytime",
+        "inverted": true
+      },
+      {
+        "type": "apoli:in_block",
+        "block_condition": {
+          "type": "apoli:light_level",
+          "comparison": ">=",
+          "compare_to": 15,
+          "light_type": "sky"
+        }
+      }
+    ]
+  }
+}

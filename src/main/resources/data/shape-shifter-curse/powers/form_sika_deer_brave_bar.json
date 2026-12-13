@@ -1,0 +1,11 @@
+{
+  "type": "apoli:resource",
+  "min": 0,
+  "max": 1000,
+  "start_value": 1000,
+  "hud_render": {
+    "should_render": true,
+    "bar_index": 0,
+    "sprite_location": "shape-shifter-curse:textures/gui/deer_courage.png"
+  }
+}

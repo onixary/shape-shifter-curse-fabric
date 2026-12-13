@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:wolf",
+    "minecraft:polar_bear",
+    "shape-shifter-curse:t_wolf"
+  ]
+}

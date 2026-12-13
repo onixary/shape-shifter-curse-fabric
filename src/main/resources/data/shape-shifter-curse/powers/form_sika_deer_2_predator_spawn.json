@@ -1,0 +1,47 @@
+{
+  "type": "apoli:multiple",
+  "timer": {
+    "type": "shape-shifter-curse:timer",
+    "timer_id": "shape-shifter-curse:sika_deer_2_ambush",
+    "max_time": 20000,
+    "tick_condition": {
+      "type": "shape-shifter-curse:can_spawn_hostile_nearby",
+      "blocking_tag": "shape-shifter-curse:deer_predators",
+      "radius": 32
+    }
+  },
+  "ambush": {
+    "type": "apoli:action_over_time",
+    "interval": 100,
+    "entity_action": {
+      "type": "shape-shifter-curse:spawn_hostile_mob_nearby",
+      "timer_id": "shape-shifter-curse:sika_deer_2_ambush",
+      "step_ticks": 100,
+      "chance_per_step": 0.001,
+      "entity_types": [
+        "minecraft:wolf",
+        "shape-shifter-curse:t_wolf"
+      ],
+      "status_effects": [
+        {
+          "effect": "minecraft:absorption",
+          "amplifier": 2,
+          "duration": -1
+        },
+        {
+          "effect": "minecraft:strength",
+          "amplifier": 0,
+          "duration": -1
+        }
+      ],
+      "min_distance": 10,
+      "max_distance": 20,
+      "min_count": 1,
+      "max_count": 2,
+      "success_action": {
+        "type": "apoli:play_sound",
+        "sound": "minecraft:entity.hoglin.converted_to_zombified"
+      }
+    }
+  }
+}

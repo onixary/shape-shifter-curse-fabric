@@ -1,0 +1,6 @@
+{
+  "slots": [
+    { "id": 1, "entities": ["minecraft:zombie", "minecraft:skeleton", "minecraft:creeper"], "color": "#FF5353", "opacity": 0.66 },
+    { "id": 2, "entities": ["minecraft:cow", "minecraft:sheep", "minecraft:pig"], "color": "#48EBC4", "opacity": 0.66 }
+  ]
+}

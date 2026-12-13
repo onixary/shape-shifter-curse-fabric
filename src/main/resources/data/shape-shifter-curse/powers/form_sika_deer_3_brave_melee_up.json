@@ -1,0 +1,14 @@
+{
+  "type": "apoli:modify_attribute",
+  "attribute": "minecraft:generic.attack_damage",
+  "modifier": {
+    "operation": "add_base_late",
+    "value": 10
+  },
+  "condition": {
+    "type": "apoli:resource",
+    "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+    "comparison": ">",
+    "compare_to": 500
+  }
+}

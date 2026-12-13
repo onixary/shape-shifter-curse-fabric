@@ -1,0 +1,11 @@
+{
+  "type": "shape-shifter-curse:modfiy_fall_damage",
+  "modifier_fall_distance": {
+    "operation": "addition",
+    "value": -2.25
+  },
+  "modifier_damage_multiplier": {
+    "operation": "multiply_total",
+    "value": 1
+  }
+}

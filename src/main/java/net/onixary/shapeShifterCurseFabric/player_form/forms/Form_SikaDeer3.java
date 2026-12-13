@@ -4,7 +4,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.player_animation.AnimationHolder;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AbstractAnimStateController;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateController.ConditionAnimController;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControllerDP.*;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateEnum;
@@ -95,5 +97,21 @@ public class Form_SikaDeer3 extends NormalForm {
             }
         }
         return super.getAnimStateController(player, animSystemData, animStateID);
+    }
+
+    private AnimationHolder antlerBlockAnimation = AnimationHolder.EMPTY;
+
+    @Override
+    public void registerPowerAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData) {
+        antlerBlockAnimation = ANIM_SHIELDING.build();
+        super.registerPowerAnim(player, animSystemData);
+    }
+
+    @Override
+    public @NotNull Pair<Boolean, @Nullable AnimationHolder> getPowerAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier powerAnimID) {
+        if (powerAnimID.equals(AnimRegistries.POWER_ANIM_ANTLER_BLOCK)) {
+            return new Pair<>(true, antlerBlockAnimation);
+        }
+        return super.getPowerAnim(player, animSystemData, powerAnimID);
     }
 }

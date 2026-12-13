@@ -38,9 +38,9 @@ public class RegCustomPotions {
     public static final Potion SPIDER_FORM_POTION =
             Registry.register(Registries.POTION, new Identifier(MOD_ID, "to_spider_0_potion"),
                     new Potion(new StatusEffectInstance(TO_SPIDER_0_POTION)));
-    // public static final Potion SIKA_DEER_FORM_POTION =
-            // Registry.register(Registries.POTION, new Identifier(MOD_ID, "to_sika_deer_0_potion"),
-                    // new Potion(new StatusEffectInstance(TO_SIKA_DEER_0_POTION)));
+    public static final Potion SIKA_DEER_FORM_POTION =
+            Registry.register(Registries.POTION, new Identifier(MOD_ID, "to_sika_deer_0_potion"),
+                    new Potion(new StatusEffectInstance(TO_SIKA_DEER_0_POTION)));
 
     public static final Potion ALLEY_FORM_POTION =
             Registry.register(Registries.POTION, new Identifier(MOD_ID, "to_allay_sp_potion"),
@@ -92,6 +92,7 @@ public class RegCustomPotions {
         BrewingRecipeRegistry.registerPotionRecipe(MOONDUST_POTION, Items.POINTED_DRIPSTONE, BAT_FORM_POTION);
         BrewingRecipeRegistry.registerPotionRecipe(MOONDUST_POTION, Items.BIG_DRIPLEAF, AXOLOTL_FORM_POTION);
         BrewingRecipeRegistry.registerPotionRecipe(MOONDUST_POTION, Items.CHICKEN, OCELOT_FORM_POTION);
+        BrewingRecipeRegistry.registerPotionRecipe(MOONDUST_POTION, Items.GRASS, SIKA_DEER_FORM_POTION);
         // familiar fox只能通过女巫发射或掉落的溅射药水给与，没有配方
         // The familiar fox can only be obtained via splash potions thrown or drop by witches, no recipe available
         BrewingRecipeRegistry.registerPotionRecipe(MOONDUST_POTION, RegCustomItem.ECTOPLASM_RAG, ANUBIS_WOLF_FORM_POTION);

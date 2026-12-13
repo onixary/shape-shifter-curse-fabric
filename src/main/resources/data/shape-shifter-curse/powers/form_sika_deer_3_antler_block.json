@@ -1,0 +1,74 @@
+{
+  "type": "apoli:multiple",
+  "held": {
+    "type": "apoli:cooldown",
+    "cooldown": 4
+  },
+  "raise_antlers": {
+    "type": "apoli:active_self",
+    "cooldown": 1,
+    "hud_render": {
+      "should_render": false
+    },
+    "key": {
+      "key": "key.shape-shifter-curse.active_skill_1",
+      "continuous": true
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+      "comparison": ">",
+      "compare_to": 250
+    },
+    "entity_action": {
+      "type": "apoli:trigger_cooldown",
+      "power": "shape-shifter-curse:form_sika_deer_3_antler_block_held"
+    }
+  },
+  "guard": {
+    "type": "shape-shifter-curse:virtual_shield",
+    "active_shield_condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",
+      "comparison": ">",
+      "compare_to": 0
+    },
+    "taken_damage_action": {
+      "type": "apoli:change_resource",
+      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+      "change": 150,
+      "operation": "add"
+    }
+  },
+  "upkeep": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "rising_action": {
+      "type": "shape-shifter-curse:play_power_animation_loop",
+      "power_animation_id": "shape-shifter-curse:antler_block"
+    },
+    "falling_action": {
+      "type": "shape-shifter-curse:stop_power_animation",
+      "anim_id_list": ["shape-shifter-curse:antler_block"]
+    },
+    "entity_action": {
+      "type": "apoli:change_resource",
+      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+      "change": -1,
+      "operation": "add"
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",
+      "comparison": ">",
+      "compare_to": 0
+    }
+  },
+  "cleanup": {
+    "type": "apoli:action_on_callback",
+    "entity_action_lost": {
+      "type": "shape-shifter-curse:stop_power_animation",
+      "anim_id_list": ["shape-shifter-curse:antler_block"]
+    }
+  }
+}

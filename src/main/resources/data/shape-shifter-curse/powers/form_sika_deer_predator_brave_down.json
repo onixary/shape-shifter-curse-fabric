@@ -1,0 +1,94 @@
+{
+  "type": "apoli:multiple",
+  "targeted": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 1,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "scan": {
+    "type": "apoli:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:change_resource",
+          "resource": "shape-shifter-curse:form_sika_deer_predator_brave_down_targeted",
+          "change": 0,
+          "operation": "set"
+        },
+        {
+          "type": "apoli:area_of_effect",
+          "radius": 32,
+          "bientity_condition": {
+            "type": "apoli:and",
+            "conditions": [
+              {
+                "type": "apoli:invert",
+                "condition": {
+                  "type": "apoli:attack_target"
+                }
+              },
+              {
+                "type": "apoli:target_condition",
+                "condition": {
+                  "type": "apoli:in_tag",
+                  "tag": "shape-shifter-curse:deer_predators"
+                }
+              }
+            ]
+          },
+          "bientity_action": {
+            "type": "apoli:actor_action",
+            "action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:change_resource",
+                  "resource": "shape-shifter-curse:form_sika_deer_predator_brave_down_targeted",
+                  "change": 1,
+                  "operation": "set"
+                },
+                {
+                  "type": "apoli:change_resource",
+                  "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+                  "change": -50,
+                  "operation": "add"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "apoli:if_else",
+          "condition": {
+            "type": "apoli:and",
+            "conditions": [
+              {
+                "type": "apoli:resource",
+                "resource": "shape-shifter-curse:form_sika_deer_predator_brave_down_targeted",
+                "comparison": "==",
+                "compare_to": 0
+              },
+              {
+                "type": "apoli:power_active",
+                "power": "shape-shifter-curse:form_sika_deer_2_dark_brave_down",
+                "inverted": true
+              }
+            ]
+          },
+          "if_action": {
+            "type": "apoli:change_resource",
+            "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+            "change": 100,
+            "operation": "add"
+          }
+        }
+      ]
+    }
+  }
+}

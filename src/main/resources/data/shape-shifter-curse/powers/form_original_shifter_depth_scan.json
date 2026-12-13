@@ -1,0 +1,20 @@
+{
+  "type": "apoli:active_self",
+  "key": { "key": "key.shape-shifter-curse.active_skill_1", "continuous": false },
+  "cooldown": 40,
+  "entity_action": {
+    "type": "shape-shifter-curse:world_depth_pulse",
+    "shader": "shape-shifter-curse:depth_scan",
+    "duration": 32,
+    "range": 24,
+    "bientity_condition": {
+      "type": "apoli:target_condition",
+      "condition": { "type": "apoli:living" }
+    },
+    "bientity_action": {
+      "type": "shape-shifter-curse:show_entity_marker",
+      "slot": [1, 2],
+      "ticks": 60
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "apoli:modify_attribute",
+  "attribute": "minecraft:generic.movement_speed",
+  "modifier": {
+    "operation": "multiply_total",
+    "value": 0.1
+  },
+  "condition": {
+    "type": "apoli:sprinting"
+  }
+}

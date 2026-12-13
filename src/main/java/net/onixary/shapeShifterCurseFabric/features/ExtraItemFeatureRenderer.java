@@ -23,6 +23,7 @@ import net.minecraft.util.math.Vec3d;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
+import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.util.ClientUtils;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import virtuoel.pehkui.api.ScaleTypes;
@@ -77,20 +78,15 @@ public class ExtraItemFeatureRenderer <T extends LivingEntity, M extends EntityM
             if (isFeral && MinecraftClient.getInstance().options.getPerspective().isFirstPerson() && player == MinecraftClient.getInstance().player) {
 
                 if(IS_FIRST_PERSON_MOD_LOADED) {
-                    // Feral形态的forstperson配置必须固定为-25 offset，否则会导致物品位置不正确以及模型看不到
                     FirstPersonModelCore fpm = FirstPersonModelCore.instance;
-                    if (ShapeShifterCurseFabric.clientConfig.enableChangeFPMConfig) {
-                        if (!IS_FIRST_PERSON_MOD_VERSION_CHECK_FAIL) {
-                            if (IS_FIRST_PERSON_MOD_NEW_VERSION) {
-                                fpm.getConfig().xOffset = 12;
-                                fpm.getConfig().sitXOffset = 12;
-                                fpm.getConfig().sneakXOffset = 12;
-                            } else {
-                                fpm.getConfig().xOffset = -25;
-                                fpm.getConfig().sitXOffset = -25;
-                                fpm.getConfig().sneakXOffset = -25;
-                            }
-                        }
+                    if (ShapeShifterCurseFabric.clientConfig.enableChangeFPMConfig && !IS_FIRST_PERSON_MOD_VERSION_CHECK_FAIL) {
+                        int defaultOffset = IS_FIRST_PERSON_MOD_NEW_VERSION ? 12 : -25;
+                        // 梅花鹿低头时，通用四足偏移会让胸背和前腿挡住视野。
+                        int offset = curForm.isEquals(RegPlayerForms.SIKA_DEER_3) ? 0 : defaultOffset;
+                        var config = fpm.getConfig();
+                        config.xOffset = offset;
+                        config.sitXOffset = offset;
+                        config.sneakXOffset = offset;
                     }
 
                     // 已知Bug 在开启 FirstPersonModel 并启用时 且在第一人称时 物品位置不对

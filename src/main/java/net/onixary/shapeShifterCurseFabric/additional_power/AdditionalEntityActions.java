@@ -8,6 +8,9 @@ import net.minecraft.util.Pair;
 
 public class AdditionalEntityActions {
     public static void register() {
+        registerAction(EntityMarkerAction.createFactory());
+        registerBIAction(EntityMarkerAction.createBIFactory());
+        WorldDepthPulseAction.register();
         FamiliarFoxActions.register();
         PerkActions.registerActions();
         registerBIAction(DirectedParticlesAction.getFactory());
@@ -16,6 +19,7 @@ public class AdditionalEntityActions {
         TransformAction.registerAction(AdditionalEntityActions::registerAction, AdditionalEntityActions::registerBIAction);
         registerAction(ExplosionDamageEntityAction.createFactory());
         registerAction(SummonMinionWolfNearbyAction.createFactory());
+        registerAction(SpawnHostileMobNearbyAction.createFactory());
         registerBIAction(SummonMinionWolfNearbyAction.createBIFactory());
         PlayPowerAnimationAction.register(AdditionalEntityActions::registerAction, AdditionalEntityActions::registerBIAction);
         TrinketsConditionAction.registerAction(AdditionalEntityActions::registerAction, AdditionalEntityActions::registerBIAction);

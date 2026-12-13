@@ -1,0 +1,8 @@
+{
+  "type": "apoli:modify_attribute",
+  "attribute": "minecraft:generic.attack_speed",
+  "modifier": {
+    "operation": "set_total",
+    "value": 1.0
+  }
+}

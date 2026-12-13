@@ -1,0 +1,92 @@
+{
+  "type": "apoli:multiple",
+  "ticks": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 20,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": false
+    }
+  },
+  "ramp": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "shape-shifter-curse:form_sika_deer_2_sprint_speed_accelerate_ticks",
+        "comparison": "<",
+        "compare_to": 20
+      },
+      "if_action": {
+        "type": "apoli:change_resource",
+        "resource": "shape-shifter-curse:form_sika_deer_2_sprint_speed_accelerate_ticks",
+        "change": 1,
+        "operation": "add"
+      }
+    },
+    "condition": {
+      "type": "apoli:sprinting"
+    },
+    "falling_action": {
+      "type": "apoli:change_resource",
+      "resource": "shape-shifter-curse:form_sika_deer_2_sprint_speed_accelerate_ticks",
+      "change": 0,
+      "operation": "set"
+    }
+  },
+  "full_speed_trail": {
+    "type": "apoli:action_over_time",
+    "interval": 2,
+    "entity_action": {
+      "type": "apoli:spawn_particles",
+      "particle": "minecraft:cloud",
+      "count": 2,
+      "offset_y": 0.05,
+      "spread": {
+        "x": 0.25,
+        "y": 0.015,
+        "z": 0.25
+      },
+      "speed": 0.015
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:sprinting"
+        },
+        {
+          "type": "apoli:resource",
+          "resource": "shape-shifter-curse:form_sika_deer_2_sprint_speed_accelerate_ticks",
+          "comparison": "==",
+          "compare_to": 20
+        }
+      ]
+    }
+  },
+  "speed": {
+    "type": "apoli:modify_attribute",
+    "attribute": "minecraft:generic.movement_speed",
+    "modifier": {
+      "operation": "multiply_total",
+      "value": 0,
+      "resource": "shape-shifter-curse:form_sika_deer_2_sprint_speed_accelerate_ticks",
+      "modifier": [
+        {
+          "operation": "multiply_base",
+          "value": -0.99
+        },
+        {
+          "operation": "add_base_late",
+          "value": 0.2
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:sprinting"
+    }
+  }
+}
