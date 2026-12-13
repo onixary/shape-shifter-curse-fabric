@@ -95,7 +95,7 @@ public class SSC_JEI_Plugin implements IModPlugin {
 
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
-        registration.addRecipeTransferHandler(new AltarShapedTransferHandler(), ALTAR_SHAPED);
-        registration.addRecipeTransferHandler(new AltarShapelessTransferHandler(), ALTAR_SHAPELESS);
+        registration.addRecipeTransferHandler(new AltarShapedTransferHandler(registration.getTransferHelper()), ALTAR_SHAPED);
+        registration.addRecipeTransferHandler(new AltarShapelessTransferHandler(registration.getTransferHelper()), ALTAR_SHAPELESS);
     }
 }
