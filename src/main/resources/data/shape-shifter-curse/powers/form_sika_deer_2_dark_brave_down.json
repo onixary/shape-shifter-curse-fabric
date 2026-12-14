@@ -8,16 +8,14 @@
       "accessory": "shape-shifter-curse:glow_antler_pendant"
     },
     "if_action": {
-      "type": "apoli:change_resource",
-      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-      "change": -6,
-      "operation": "add"
+      "type": "shape-shifter-curse:consume_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 0.6
     },
     "else_action": {
-      "type": "apoli:change_resource",
-      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-      "change": -15,
-      "operation": "add"
+      "type": "shape-shifter-curse:consume_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 1.5
     }
   },
   "condition": {

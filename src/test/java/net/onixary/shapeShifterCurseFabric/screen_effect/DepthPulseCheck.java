@@ -3,8 +3,10 @@ package net.onixary.shapeShifterCurseFabric.screen_effect;
 import com.google.gson.JsonParser;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.data.ApoliDataTypes;
-import io.github.apace100.apoli.power.ActiveCooldownPower;
+import io.github.apace100.apoli.power.ActionOverTimePower;
+import io.github.apace100.apoli.power.CooldownPower;
 import io.github.apace100.apoli.power.PowerTypeRegistry;
+import io.github.apace100.apoli.power.TogglePower;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.effect.StatusEffects;
@@ -34,11 +36,15 @@ public class DepthPulseCheck {
         var origin = c.getAbsolute(new Vec3d(4.5, 96, 4.5));
         player.setPosition(origin);
         var near = c.spawnEntity(EntityType.COW, 4, 96, 4);
+        var wolf = c.spawnEntity(EntityType.WOLF, 4, 96, 4);
         var far = c.spawnEntity(EntityType.COW, 4, 96, 4);
         var edge = c.spawnEntity(EntityType.PIG, 4, 96, 4);
         var outside = c.spawnEntity(EntityType.PIG, 4, 96, 4);
         var removed = c.spawnEntity(EntityType.SHEEP, 4, 96, 4);
         near.setPosition(origin.add(6, 0, 0));
+        wolf.setPosition(origin.add(9, 0, 0));
+        wolf.setNoGravity(true);
+        wolf.setAiDisabled(true);
         far.setPosition(origin.add(0, 12, 0));
         edge.setPosition(origin.add(0, 0, 24));
         outside.setPosition(origin.add(18, 0, 18));
@@ -70,16 +76,21 @@ public class DepthPulseCheck {
                 """)).accept(player);
         c.assertTrue(hits.equals(List.of(new Reveal(null, 0, 1, 17))), "Standalone markers send their configured ticks");
         hits.clear();
-        var type = PowerTypeRegistry.get(identifier("form_sika_deer_3_depth_scan"));
+        String power = "form_sika_deer_3_depth_scan";
         var holder = PowerHolderComponent.KEY.get(player);
-        holder.addPower(type, identifier("deer_test"));
-        var scan = (ActiveCooldownPower) holder.getPower(type);
-        c.assertTrue(scan.getKey().key.equals("key.shape-shifter-curse.active_skill_2") && !scan.getKey().continuous,
-                "Scan uses a separate, non-repeating ability key");
-        scan.modify(-scan.cooldownDuration);
-        scan.onUse();
-        scan.onUse();
-        c.assertTrue(pulses.equals(List.of(origin)) && hits.isEmpty(), "One ring, no immediate global markers");
+        holder.addPower(PowerTypeRegistry.get(identifier(power)), identifier("deer_test"));
+        var toggle = (TogglePower) holder.getPower(PowerTypeRegistry.get(identifier(power + "_toggle")));
+        var timer = (CooldownPower) holder.getPower(PowerTypeRegistry.get(identifier(power + "_timer")));
+        var scan = (ActionOverTimePower) holder.getPower(PowerTypeRegistry.get(identifier(power + "_scan")));
+        c.assertTrue(toggle.getKey().key.equals("key.shape-shifter-curse.active_skill_1") && !toggle.getKey().continuous,
+                "Ability key 1 toggles the scan once per press");
+        scan.tick(); // Initialise the interval while the toggle is off.
+        scan.tick();
+        c.assertTrue(!toggle.isActive() && pulses.isEmpty(), "Scan starts off");
+        toggle.onUse();
+        scan.tick();
+        c.assertTrue(pulses.equals(List.of(origin)) && hits.isEmpty() && timer.getRemainingTicks() == 60,
+                "Enabling sends one ring, starts the 60-tick timer and reveals no targets immediately");
         removed.discard();
         near.setPosition(origin.add(20, 0, 0));
         far.setPosition(origin.add(1, 0, 0));
@@ -88,12 +99,33 @@ public class DepthPulseCheck {
         c.waitAndRun(33, () -> {
             try {
                 var expected = List.of(new Reveal(near.getUuid(), 8, 3, 60),
+                        new Reveal(wolf.getUuid(), 12, 3, 60),
                         new Reveal(far.getUuid(), 16, 3, 60), new Reveal(edge.getUuid(), 32, 3, 60));
                 c.assertTrue(hits.equals(expected), "Expected one reveal per initial distance, got " + hits);
+                c.assertTrue(!wolf.hasStatusEffect(StatusEffects.GLOWING), "Scanning a wolf must not apply the glowing effect");
+
+                timer.modify(1 - timer.getRemainingTicks());
+                scan.tick();
+                c.assertTrue(pulses.size() == 1, "No second ring before tick 60");
+                timer.modify(-1);
+                scan.tick();
+                c.assertTrue(pulses.equals(List.of(origin, player.getPos())) && timer.getRemainingTicks() == 60,
+                        "Scan repeats from the new position and restarts its timer");
+                toggle.onUse();
+                scan.tick();
+                toggle.onUse();
+                scan.tick();
+                c.assertTrue(pulses.size() == 3, "Re-enabling scans immediately even during the previous timer");
+                toggle.onUse();
+                scan.tick();
+                timer.modify(-60);
+                scan.tick();
+                c.assertTrue(pulses.size() == 3, "Disabling stops further scans even when the timer expires");
             } finally {
                 player.networkHandler = originalHandler;
                 player.discard();
                 near.discard();
+                wolf.discard();
                 far.discard();
                 edge.discard();
                 outside.discard();

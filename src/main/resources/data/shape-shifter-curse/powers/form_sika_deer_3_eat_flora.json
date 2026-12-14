@@ -39,7 +39,7 @@
         {
           "type": "apoli:feed",
           "food": 2,
-          "saturation": 0.75
+          "saturation": 0.25
         }
       ]
     },
@@ -63,11 +63,10 @@
           ]
         },
         {
-          "type": "apoli:resource",
-          "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-          "comparison": "<",
-          "compare_to": 50,
-          "inverted": true
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
         },
         {
           "type": "apoli:predicate",
@@ -115,7 +114,7 @@
         {
           "type": "apoli:feed",
           "food": 2,
-          "saturation": 0.75
+          "saturation": 0.25
         },
         {
           "type": "apoli:apply_effect",
@@ -148,11 +147,10 @@
           ]
         },
         {
-          "type": "apoli:resource",
-          "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-          "comparison": "<",
-          "compare_to": 50,
-          "inverted": true
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
         },
         {
           "type": "apoli:predicate",
@@ -200,7 +198,7 @@
         {
           "type": "apoli:feed",
           "food": 2,
-          "saturation": 0.75
+          "saturation": 0.25
         },
         {
           "type": "apoli:apply_effect",
@@ -233,11 +231,10 @@
           ]
         },
         {
-          "type": "apoli:resource",
-          "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-          "comparison": "<",
-          "compare_to": 50,
-          "inverted": true
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
         },
         {
           "type": "apoli:predicate",

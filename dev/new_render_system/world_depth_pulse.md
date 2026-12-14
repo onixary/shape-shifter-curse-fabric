@@ -15,7 +15,13 @@
 
 ## 让实体随扫描环逐个显现
 
-梅花鹿第 3 阶段用主动能力键 2 触发，键 1 仍用于鹿角格挡。测试 Power `form_original_shifter_depth_scan` 仍用键 1。两者的冷却均为 40 tick，使用相同的扫描动作：
+梅花鹿第 2、3 阶段共用 `form_sika_deer_3_depth_scan`。扫描默认关闭，按主动能力键 1 开启时发出第一圈，此后每 60 tick 扫描一次。再按一次停止发出新扫描环，已发出的环和标注自然结束。第 3 阶段按住主动能力键 2 进行鹿角格挡。
+
+开关由 `apoli:toggle` 控制。每 tick 检查开关和计时器，开启时用 `rising_action` 清除上次扫描剩余的冷却。只有计时器归零才执行范围查询，并重新计时 60 tick。
+
+默认的 `entity_markers.json` 覆盖 Minecraft 1.20.1 的全部 79 种原版生物。红色槽位 1 标注 `SpawnGroup.MONSTER` 中的怪物，以及鹿的捕食者（狼、北极熊和模组的 `shape-shifter-curse:t_wolf`）；绿色槽位 2 标注其余原版生物，包括村民、铁傀儡和雪傀儡。颜色按实体类型决定，不随当前攻击目标变化。
+
+测试 Power `form_original_shifter_depth_scan` 仍用键 1 单次触发，冷却 40 tick。它与梅花鹿共用以下扫描动作：
 
 ```json
 {

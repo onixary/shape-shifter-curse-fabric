@@ -44,8 +44,8 @@
         },
         {
           "type": "apoli:feed",
-          "food": 2,
-          "saturation": 0.25
+          "food": 1,
+          "saturation": 0.5
         }
       ]
     },
@@ -114,8 +114,8 @@
         },
         {
           "type": "apoli:feed",
-          "food": 2,
-          "saturation": 0.25
+          "food": 1,
+          "saturation": 0.5
         },
         {
           "type": "apoli:apply_effect",
@@ -193,8 +193,8 @@
         },
         {
           "type": "apoli:feed",
-          "food": 2,
-          "saturation": 0.25
+          "food": 1,
+          "saturation": 0.5
         },
         {
           "type": "apoli:apply_effect",

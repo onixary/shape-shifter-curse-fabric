@@ -6,9 +6,9 @@
     "value": 8
   },
   "condition": {
-    "type": "apoli:resource",
-    "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+    "type": "shape-shifter-curse:mana_compare",
+    "mana_type": "shape-shifter-curse:sika_deer_courage",
     "comparison": ">",
-    "compare_to": 500
+    "compare_to": 50.0
   }
 }

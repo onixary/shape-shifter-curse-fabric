@@ -54,10 +54,9 @@
                   "operation": "set"
                 },
                 {
-                  "type": "apoli:change_resource",
-                  "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-                  "change": -50,
-                  "operation": "add"
+                  "type": "shape-shifter-curse:consume_mana",
+                  "mana_type": "shape-shifter-curse:sika_deer_courage",
+                  "mana": 5.0
                 }
               ]
             }
@@ -78,14 +77,18 @@
                 "type": "apoli:power_active",
                 "power": "shape-shifter-curse:form_sika_deer_2_dark_brave_down",
                 "inverted": true
+              },
+              {
+                "type": "apoli:power_active",
+                "power": "shape-shifter-curse:form_sika_deer_3_antler_block_upkeep",
+                "inverted": true
               }
             ]
           },
           "if_action": {
-            "type": "apoli:change_resource",
-            "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-            "change": 100,
-            "operation": "add"
+            "type": "shape-shifter-curse:gain_mana",
+            "mana_type": "shape-shifter-curse:sika_deer_courage",
+            "mana": 5.0
           }
         }
       ]

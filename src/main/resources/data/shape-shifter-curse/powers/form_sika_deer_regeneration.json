@@ -1,6 +1,6 @@
 {
   "type": "apoli:action_over_time",
-  "interval": 100,
+  "interval": 75,
   "entity_action": {
     "type": "apoli:heal",
     "amount": 1

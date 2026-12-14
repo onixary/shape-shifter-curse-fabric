@@ -8728,6 +8728,12 @@
   "power.shape-shifter-curse.form_vegetarian.name": [
     "素食者"
   ],
+  "power.shape-shifter-curse.no_saddle_riding.description": [
+    "你无法骑乘需要鞍的生物，但仍可骑乘羊驼、乘船或坐矿车。"
+  ],
+  "power.shape-shifter-curse.no_saddle_riding.name": [
+    "骑乘限制"
+  ],
   "power.shape-shifter-curse.no_shield.description": [
     "你双手的造型让你无法正常地手持盾牌。"
   ],
@@ -12461,7 +12467,12 @@
         "text": "月光下",
         "color": "#4a7298"
       },
-      "看得很清楚\n你能通过发达的嗅觉感知那些对你来说危险的气息"
+      "看得很清楚\n按",
+      {
+        "text": "能力键1",
+        "color": "#4a7298"
+      },
+      "开关扩散扫描，每3秒感知一次24格内的捕食者和其他特定生物"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.cons": {
@@ -12562,14 +12573,19 @@
         "text": "月光下",
         "color": "#4a7298"
       },
-      "看得很清楚\n你能通过发达的嗅觉感知那些对你来说危险的气息\n通过按",
+      "看得很清楚\n按",
       {
         "text": "能力键1",
         "color": "#4a7298"
       },
+      "开关扩散扫描，每3秒感知一次24格内的捕食者和其他特定生物\n按住",
+      {
+        "text": "能力键2",
+        "color": "#4a7298"
+      },
       "，你可以持续消耗勇气值用坚硬的鹿角抵挡伤害，相当于盾牌，甚至不会被斧头克制，如果抵挡成功可以回复",
       {
-        "text": "3/20勇气值",
+        "text": "10点勇气值",
         "color": "#4a7298"
       },
       "\n得益于修长的蹄子，现在你随时都可以步行上一格的高度，并且不会被岩浆块烫伤"
@@ -12597,7 +12613,7 @@
         "text": "无法进食",
         "color": "#aa0000"
       },
-      "\n你的蹄行结构让你无法乘骑，且不适合任何部位的盔甲，腿部",
+      "\n你的蹄行结构让你无法骑乘需要鞍的生物，且不适合任何部位的盔甲，腿部",
       {
         "text": "摔伤",
         "color": "#aa0000"
@@ -12635,7 +12651,7 @@
   "dialog.shape-shifter-curse.deer_offer": "迷茫的幻形者，你愿加入伟大的鹿族，接受吾族高贵的食草品性吗？",
   "dialog.shape-shifter-curse.deer_accept": "我自愿接受…",
   "item.shape-shifter-curse.fragrant_knot": "芳香结",
-  "item.shape-shifter-curse.fragrant_knot.tooltip": "[鹿形态] 缩小捕食者追踪你的范围，同时缩小你嗅到追击者的范围。",
+  "item.shape-shifter-curse.fragrant_knot.tooltip": "[鹿形态] 将野狼和北极熊发现你的距离从 16 格缩短至 8 格。",
   "item.shape-shifter-curse.glow_antler_pendant": "荧光角坠",
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[鹿形态] 黑暗中每秒流失的勇气由 1.5 降至 0.6。",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "梅花鹿形态(初始阶段)",
@@ -12661,9 +12677,9 @@
   "effect.shape-shifter-curse.to_sika_deer_0_potion": "梅花鹿诅咒",
   "effect.shape-shifter-curse.to_sika_deer_0_effect": "梅花鹿诅咒",
   "power.shape-shifter-curse.form_sika_deer_0_eat_flora.name": "低头采食",
-  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 1 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 1 点饥饿，不增加饱和度。每次额外增加 0.06 本能。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.name": "食用花叶",
-  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.description": "手中花草和树叶可食用，回复 1 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.description": "手中花草和树叶可食用，回复 1 点饥饿，不增加饱和度。每次额外增加 0.06 本能。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.name": "轻捷步伐",
   "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.description": "疾跑速度提高 10%。",
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.name": "惊惶",
@@ -12671,9 +12687,9 @@
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.name": "奋蹄",
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "勇气超过 50 时，近战伤害增加 6 点，无需空手。",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.name": "低头采食",
-  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 2 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 1 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.name": "食用花叶",
-  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.description": "手中花草和树叶可食用，回复 2 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.description": "手中花草和树叶可食用，回复 1 点饥饿、1 点饱和度。每次额外增加 0.06 本能。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.name": "林间奔跑",
   "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.description": "在非丛林的森林群系中疾跑会积累本能。",
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.name": "腾跃",
@@ -12689,9 +12705,9 @@
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "惧暗",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "主世界亮度低于 4 且无天空光照时，暂停勇气回复并每秒失去 1.5 点勇气。佩戴荧光角坠时改为 0.6 点。",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "低头采食",
-  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 2 点饥饿、2 点饱和度。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 1 点饥饿、1 点饱和度。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "食用花叶",
-  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.description": "手中花草和树叶可食用，回复 2 点饥饿、2 点饱和度。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.description": "手中花草和树叶可食用，回复 1 点饥饿、1 点饱和度。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.name": "腾跃",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.description": "疾跑时跳跃高度提高 50%。",
   "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.name": "沉重蹄击",
@@ -12699,17 +12715,17 @@
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "渐入疾驰",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "疾跑速度从 120% 在 1 秒内升至 140%；停止疾跑后重置。",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "鹿角格挡",
-  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "勇气超过 25 时按住能力键 1 格挡正面攻击。维持格挡每秒消耗 2 点勇气，成功挡下攻击立即恢复 15 点；斧头无法破盾。",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "勇气超过 25 时，按住能力键 2 格挡正面攻击。格挡期间移动速度降低 75%，勇气停止自然回复，每秒消耗 8 点。每次成功格挡恢复 10 点勇气，斧头无法破盾。",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "扩散扫描",
-  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "按能力键 2，从脚下发出扫描环，向外扩散 24 格。扫描环扫过指定生物时，你能短暂透过墙壁看到它们。冷却时间为 2 秒。",
+  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "按能力键 1 开启或关闭扫描。开启时立即扫描，之后每 3 秒扫描一次。扫描环从脚下扩散至 24 格，让你透过墙壁看到捕食者和其他特定生物，持续 3 秒。",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "惊惶",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.description": "勇气低于 5 时，每秒获得持续 20 秒的虚弱 II 和迅捷 I。此时无法进食。",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.name": "奋蹄",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "勇气超过 50 时，近战伤害增加 10 点，无需空手。",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "低头采食",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 2 点饥饿、3 点饱和度。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "空手右键花草或树叶，吃掉方块并回复 2 点饥饿、1 点饱和度。铃兰和樱花树叶会造成中毒 I，凋零玫瑰会造成凋零 I，均持续 4 秒。与物品采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "食用花叶",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "手中花草和树叶可食用，回复 2 点饥饿、3 点饱和度。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "手中花草和树叶可食用，回复 2 点饥饿、1 点饱和度。铃兰、樱花树叶造成中毒 I，凋零玫瑰造成凋零 I，均持续 4 秒。与方块采食共用 1 秒冷却。",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "易伤的腿骨",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "摔落距离先减去 2.25 格，再按双倍计算摔落伤害。",
   "power.shape-shifter-curse.form_sika_deer_3_health.name": "强健鹿躯",
@@ -12729,11 +12745,9 @@
   "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.name": "冰上滑蹄",
   "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.description": "蹄子在冰面上打滑，难以转向。",
   "power.shape-shifter-curse.form_sika_deer_night_vision.name": "月下视野",
-  "power.shape-shifter-curse.form_sika_deer_night_vision.description": "夜间天空光照达到 15 时，你能看得更清楚。",
+  "power.shape-shifter-curse.form_sika_deer_night_vision.description": "夜间露天时获得夜视。头顶 16 格内若只有树叶遮挡，仍能看清。环境变化持续 5 秒后，夜视才会开启或关闭。",
   "power.shape-shifter-curse.form_sika_deer_predator_brave_down.name": "追猎压力",
-  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "每个正在追击你的捕食者每秒消耗 5 点勇气。没有受到追击或黑暗压制时，每秒自然恢复 10 点。",
-  "power.shape-shifter-curse.form_sika_deer_predator_glow.name": "嗅察危险",
-  "power.shape-shifter-curse.form_sika_deer_predator_glow.description": "使 16 格内正在锁定你的生物发光。芳香结将范围缩短至 8 格。",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "每个正在追击你的捕食者每秒消耗 5 点勇气。勇气每秒自然回复 5 点，受到追击、黑暗压制或使用鹿角格挡时暂停。",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "猎物的气息",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "野狼和北极熊会主动追踪你。芳香结缩小感知距离。",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "群狼环伺",
@@ -12744,6 +12758,9 @@
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "远程攻击散布增加，精度下降。",
   "power.shape-shifter-curse.form_sika_deer_regeneration.name": "鹿之体魄",
   "power.shape-shifter-curse.form_sika_deer_regeneration.description": "每 5 秒回复 1 点生命值（半颗心）。",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.name": "鹿鸣",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.description": "按「叫声」键发出鹿鸣。开启形态随机叫声后，你偶尔也会自行鸣叫。",
+  "subtitles.shape-shifter-curse.sika_deer_sound": "梅花鹿鸣叫",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "初习草食",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "非肉类食物的增益为一般素食增益的一半。"
 }

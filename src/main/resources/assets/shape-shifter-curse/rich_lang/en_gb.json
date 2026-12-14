@@ -6330,6 +6330,12 @@
   "power.shape-shifter-curse.form_vegetarian.name": [
     "Vegetarian"
   ],
+  "power.shape-shifter-curse.no_saddle_riding.description": [
+    "You cannot ride animals that require a saddle. You can still ride llamas and use boats and minecarts."
+  ],
+  "power.shape-shifter-curse.no_saddle_riding.name": [
+    "Riding Restrictions"
+  ],
   "power.shape-shifter-curse.no_shield.description": [
     "The way your hands are formed provide no way of holding a Shield upright."
   ],
@@ -10023,7 +10029,12 @@
         "text": "moonlight",
         "color": "#4a7298"
       },
-      ".\nYour keen nose can detect scents that spell danger for you."
+      ".\nPress ",
+      {
+        "text": "ability key 1",
+        "color": "#4a7298"
+      },
+      " to toggle a scan that detects predators and certain other creatures within 24 blocks every 3 seconds."
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.cons": {
@@ -10108,14 +10119,19 @@
         "text": "moonlight",
         "color": "#4a7298"
       },
-      ".\nYour keen nose can detect scents that spell danger for you.\nPress ",
+      ".\nPress ",
       {
         "text": "ability key 1",
         "color": "#4a7298"
       },
+      " to toggle a scan that detects predators and certain other creatures within 24 blocks every 3 seconds.\nHold ",
+      {
+        "text": "ability key 2",
+        "color": "#4a7298"
+      },
       " to brace your hard antlers like a shield, steadily spending courage to block damage. Not even an axe can disable them. A successful block restores ",
       {
-        "text": "3/20 of your courage",
+        "text": "10 courage",
         "color": "#4a7298"
       },
       ".\nThanks to your long legs and hooves, you can always step up a full block while walking, and magma blocks cannot burn you."
@@ -10143,7 +10159,7 @@
         "text": "cannot eat",
         "color": "#aa0000"
       },
-      ".\nYour hoofed build rules out riding and leaves no part of your body suited to armour. It also makes a fall that injures your legs especially deadly. With forehooves that cannot grip, climbing is little more than a wish.\nThere is almost no friction between your smooth hooves and the ice.\nYour horizontal pupils make it difficult to aim.\nMeat can no longer give you energy. Your body has lost all ability to digest it, and even the smell makes you ",
+      ".\nYour hoofed build rules out riding animals that require a saddle and leaves no part of your body suited to armour. It also makes a fall that injures your legs especially deadly. With forehooves that cannot grip, climbing is little more than a wish.\nThere is almost no friction between your smooth hooves and the ice.\nYour horizontal pupils make it difficult to aim.\nMeat can no longer give you energy. Your body has lost all ability to digest it, and even the smell makes you ",
       {
         "text": "nauseous",
         "color": "#aa0000"
@@ -10172,7 +10188,7 @@
   "dialog.shape-shifter-curse.deer_offer": "Lost shapeshifter, will you join the great deer clan and embrace our noble, plant-eating nature?",
   "dialog.shape-shifter-curse.deer_accept": "I accept of my own free will…",
   "item.shape-shifter-curse.fragrant_knot": "Fragrant Knot",
-  "item.shape-shifter-curse.fragrant_knot.tooltip": "[Deer Form] Predators must come closer to detect you, but you also have to be closer to scent your pursuers.",
+  "item.shape-shifter-curse.fragrant_knot.tooltip": "[Deer Form] Reduces the distance at which wild wolves and polar bears detect you from 16 to 8 blocks.",
   "item.shape-shifter-curse.glow_antler_pendant": "Glow Antler Pendant",
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[Deer Form] Reduces courage lost in darkness from 1.5 to 0.6 per second.",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "Sika Deer Form (Phase Initial)",
@@ -10198,9 +10214,9 @@
   "effect.shape-shifter-curse.to_sika_deer_0_potion": "Sika Deer Curse",
   "effect.shape-shifter-curse.to_sika_deer_0_effect": "Sika Deer Curse",
   "power.shape-shifter-curse.form_sika_deer_0_eat_flora.name": "Grazing",
-  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger but no saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 1 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 1 hunger but no saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
   "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.name": "Fleet of Hoof",
   "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.description": "Sprint 10% faster.",
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.name": "Panic",
@@ -10208,9 +10224,9 @@
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.name": "Hoof Strike",
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "Above 50 courage, melee attacks deal 6 extra damage, even with an item in hand.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.name": "Grazing",
-  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 1 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
   "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.name": "Forest Run",
   "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.description": "Build instinct by sprinting in forests, excluding jungles.",
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.name": "Bounding Leap",
@@ -10226,9 +10242,9 @@
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Fear of the Dark",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "Grazing",
-  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 2 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 2 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 1 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.name": "Bounding Leap",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.description": "Jump 50% higher while sprinting.",
   "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.name": "Measured Blows",
@@ -10236,17 +10252,17 @@
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Gathering Speed",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "Sprint speed builds from 120% to 140% over 1 s. Stop sprinting to reset it.",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Antler Guard",
-  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "Above 25 courage, hold ability key 1 to block frontal attacks. Guarding costs 2 courage per second; each successful block restores 15. Axes cannot disable your guard.",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "Above 25 courage, hold ability key 2 to block frontal attacks. Guarding pauses natural courage recovery, reduces movement speed by 75% and costs 8 courage per second. Each successful block restores 10 courage. Axes cannot disable your guard.",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "Scan Pulse",
-  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "Press ability key 2 to send out a pulse that expands to 24 blocks. As it reaches each selected creature, you can briefly see it through walls. Cooldown: 2 seconds.",
+  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "Press ability key 1 to toggle scanning. A pulse travels 24 blocks from your feet immediately and every 3 seconds after that. For 3 seconds, you can see predators and other marked creatures through walls.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Panic",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.description": "Below 5 courage, gain Weakness II and Speed I for 20 s, refreshed every second. You cannot eat while panicking.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.name": "Hoof Strike",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "Above 50 courage, melee attacks deal 10 extra damage, even with an item in hand.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "Grazing",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 3 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 3 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. Shares a 1 s cooldown with grazing blocks.",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "Fragile Legs",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "Subtract 2.25 blocks from the fall distance, then double the resulting fall damage.",
   "power.shape-shifter-curse.form_sika_deer_3_health.name": "Hardy Constitution",
@@ -10266,11 +10282,9 @@
   "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.name": "Unsteady on Ice",
   "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.description": "Your hooves slip on ice, making it hard to steer.",
   "power.shape-shifter-curse.form_sika_deer_night_vision.name": "Moonlit Sight",
-  "power.shape-shifter-curse.form_sika_deer_night_vision.description": "See clearly at night where sky light reaches 15.",
+  "power.shape-shifter-curse.form_sika_deer_night_vision.description": "At night, you can see clearly under open sky or beneath leaves up to 16 blocks overhead. Night vision switches on or off only after conditions have changed for 5 seconds.",
   "power.shape-shifter-curse.form_sika_deer_predator_brave_down.name": "Under Pursuit",
-  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Each pursuing predator drains 5 courage per second. Recover 10 per second when neither pursuit nor darkness suppresses recovery.",
-  "power.shape-shifter-curse.form_sika_deer_predator_glow.name": "Scent of Danger",
-  "power.shape-shifter-curse.form_sika_deer_predator_glow.description": "Creatures targeting you glow within 16 blocks, or 8 while wearing a Fragrant Knot.",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Each pursuing predator drains 5 courage per second. You recover 5 courage per second unless pursued, affected by darkness or guarding with your antlers.",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Scent of Prey",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Wild wolves and polar bears seek you out. The Fragrant Knot shortens their detection range.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Wolves on the Prowl",
@@ -10281,6 +10295,9 @@
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "Your ranged shots spread farther and are less accurate.",
   "power.shape-shifter-curse.form_sika_deer_regeneration.name": "Deer Vitality",
   "power.shape-shifter-curse.form_sika_deer_regeneration.description": "You recover 1 health point (half a heart) every 5 seconds.",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.name": "Deer Call",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.description": "Press Make Sound to call out. With random form sounds enabled, you also call out occasionally on your own.",
+  "subtitles.shape-shifter-curse.sika_deer_sound": "Sika deer calls",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "A Taste for Greens",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "Non-meat foods receive half the usual vegetarian food bonus."
 }

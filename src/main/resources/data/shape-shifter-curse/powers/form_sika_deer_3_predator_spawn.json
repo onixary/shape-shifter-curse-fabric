@@ -17,7 +17,7 @@
       "type": "shape-shifter-curse:spawn_hostile_mob_nearby",
       "timer_id": "shape-shifter-curse:sika_deer_3_ambush",
       "step_ticks": 100,
-      "chance_per_step": 0.0015,
+      "chance_per_step": 0.001,
       "entity_types": [
         "minecraft:wolf",
         "shape-shifter-curse:t_wolf"

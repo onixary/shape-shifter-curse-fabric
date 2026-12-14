@@ -73,8 +73,9 @@ public class RegPlayerForms {
     // Sika Deer
     public static IForm SIKA_DEER_0 = registerPlayerForm(new NormalForm(ShapeShifterCurseFabric.identifier("sika_deer_0")).formFlag(StarterForm, InitialForm).applyScaleFunc(NormalForm.RESET_SCALE_FUNC));
     public static IForm SIKA_DEER_1 = registerPlayerForm(new NormalForm(ShapeShifterCurseFabric.identifier("sika_deer_1")).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(1.0f, 2.0f / 1.8f)));
-    public static IForm SIKA_DEER_2 = registerPlayerForm(new Form_SikaDeer2(ShapeShifterCurseFabric.identifier("sika_deer_2")).formFlag(InhibitorResist, LockInstinct, CursedMoonFinalForm, CatalystResist, CanTFToFinalForm).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(1.0f, 1.0f)));
-    public static IForm SIKA_DEER_3 = registerPlayerForm(new Form_SikaDeer3(ShapeShifterCurseFabric.identifier("sika_deer_3")).formFlag(FinalForm, InhibitorImmune, NoInstinct, NoCursedMoonEffect).bodyType(PlayerFormBodyType.FERAL).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(4f / 3f, 0.75f)));
+    // 碰撞箱倍率 = 目标站立高度 / 整体缩放后的站立高度（三阶段为 1.8 × 4/3 = 2.4 格）。
+    public static IForm SIKA_DEER_2 = registerPlayerForm(new Form_SikaDeer2(ShapeShifterCurseFabric.identifier("sika_deer_2")).formFlag(InhibitorResist, LockInstinct, CursedMoonFinalForm, CatalystResist, CanTFToFinalForm).applyScaleFunc(1.0f, 1.0f, 2.3f / 1.8f));
+    public static IForm SIKA_DEER_3 = registerPlayerForm(new Form_SikaDeer3(ShapeShifterCurseFabric.identifier("sika_deer_3")).formFlag(FinalForm, InhibitorImmune, NoInstinct, NoCursedMoonEffect).bodyType(PlayerFormBodyType.FERAL).applyScaleFunc(4f / 3f, 0.75f, 2.0f / 2.4f));
     public static IFormGroup SIKA_DEER_FORM = registerPlayerFormGroup(new NormalGroup(ShapeShifterCurseFabric.identifier("sika_deer_form")).registerForm(1, 1, SIKA_DEER_0).registerForm(2, 1, SIKA_DEER_1).registerForm(3, 1, SIKA_DEER_2).registerForm(4, 1, SIKA_DEER_3));
     // ALLAY_SP
     public static IForm ALLAY_SP = registerPlayerForm(new Form_Allay(ShapeShifterCurseFabric.identifier("allay_sp")).formFlag(NoInstinct, NoCursedMoonEffect, SpecialForm).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(0.55f,1.0f)));

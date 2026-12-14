@@ -38,8 +38,8 @@
       "minecraft:pink_petals",
       "minecraft:spore_blossom"
     ],
-    "hunger": 2,
-    "saturation_modifier": 0.25
+    "hunger": 1,
+    "saturation_modifier": 0.5
   },
   "safe_finish": {
     "type": "apoli:action_on_item_use",
@@ -71,8 +71,8 @@
       "minecraft:lily_of_the_valley",
       "minecraft:cherry_leaves"
     ],
-    "hunger": 2,
-    "saturation_modifier": 0.25
+    "hunger": 1,
+    "saturation_modifier": 0.5
   },
   "poison_finish": {
     "type": "apoli:action_on_item_use",
@@ -112,8 +112,8 @@
     "item_id_list": [
       "minecraft:wither_rose"
     ],
-    "hunger": 2,
-    "saturation_modifier": 0.25
+    "hunger": 1,
+    "saturation_modifier": 0.5
   },
   "wither_finish": {
     "type": "apoli:action_on_item_use",

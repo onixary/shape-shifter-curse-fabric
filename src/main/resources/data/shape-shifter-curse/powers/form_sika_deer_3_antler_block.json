@@ -11,14 +11,14 @@
       "should_render": false
     },
     "key": {
-      "key": "key.shape-shifter-curse.active_skill_1",
+      "key": "key.shape-shifter-curse.active_skill_2",
       "continuous": true
     },
     "condition": {
-      "type": "apoli:resource",
-      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
+      "type": "shape-shifter-curse:mana_compare",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
       "comparison": ">",
-      "compare_to": 250
+      "compare_to": 25.0
     },
     "entity_action": {
       "type": "apoli:trigger_cooldown",
@@ -34,10 +34,9 @@
       "compare_to": 0
     },
     "taken_damage_action": {
-      "type": "apoli:change_resource",
-      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-      "change": 150,
-      "operation": "add"
+      "type": "shape-shifter-curse:gain_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 10.0
     }
   },
   "upkeep": {
@@ -52,10 +51,24 @@
       "anim_id_list": ["shape-shifter-curse:antler_block"]
     },
     "entity_action": {
-      "type": "apoli:change_resource",
-      "resource": "shape-shifter-curse:form_sika_deer_brave_bar",
-      "change": -1,
-      "operation": "add"
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "shape-shifter-curse:consume_mana",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "mana": 0.4
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:slowness",
+            "duration": 2,
+            "amplifier": 4,
+            "show_particles": false,
+            "show_icon": false
+          }
+        }
+      ]
     },
     "condition": {
       "type": "apoli:resource",

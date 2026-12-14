@@ -39,7 +39,7 @@
       "minecraft:spore_blossom"
     ],
     "hunger": 2,
-    "saturation_modifier": 0.75
+    "saturation_modifier": 0.25
   },
   "safe_finish": {
     "type": "apoli:action_on_item_use",
@@ -66,7 +66,7 @@
       "minecraft:cherry_leaves"
     ],
     "hunger": 2,
-    "saturation_modifier": 0.75
+    "saturation_modifier": 0.25
   },
   "poison_finish": {
     "type": "apoli:action_on_item_use",
@@ -101,7 +101,7 @@
       "minecraft:wither_rose"
     ],
     "hunger": 2,
-    "saturation_modifier": 0.75
+    "saturation_modifier": 0.25
   },
   "wither_finish": {
     "type": "apoli:action_on_item_use",

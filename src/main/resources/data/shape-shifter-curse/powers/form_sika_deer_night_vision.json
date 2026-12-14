@@ -1,6 +1,7 @@
 {
-  "type": "apoli:night_vision",
+  "type": "shape-shifter-curse:delayed_night_vision",
   "strength": 1,
+  "delay": 100,
   "condition": {
     "type": "apoli:and",
     "conditions": [
@@ -9,13 +10,8 @@
         "inverted": true
       },
       {
-        "type": "apoli:in_block",
-        "block_condition": {
-          "type": "apoli:light_level",
-          "comparison": ">=",
-          "compare_to": 15,
-          "light_type": "sky"
-        }
+        "type": "shape-shifter-curse:sky_visible_through_leaves",
+        "max_height": 16
       }
     ]
   }
