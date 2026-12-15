@@ -26,7 +26,10 @@ public enum AnimStateEnum {
     ANIM_STATE_WALK,
     ANIM_STATE_SPRINT,
     ANIM_STATE_IDLE,
-    ANIM_STATE_CRAWL;
+    ANIM_STATE_CRAWL,
+    ANIM_STATE_TRANSFORM_IN,
+    ANIM_STATE_TRANSFORM_OUT;
+
 
     public static final HashMap <Identifier, AnimStateEnum> stateMap = new HashMap<>();
 
@@ -47,6 +50,8 @@ public enum AnimStateEnum {
         stateMap.put(AnimRegistries.ANIM_STATE_SPRINT, ANIM_STATE_SPRINT);
         stateMap.put(AnimRegistries.ANIM_STATE_IDLE, ANIM_STATE_IDLE);
         stateMap.put(AnimRegistries.ANIM_STATE_CRAWL, ANIM_STATE_CRAWL);
+        stateMap.put(AnimRegistries.ANIM_STATE_TRANSFORM_IN, ANIM_STATE_TRANSFORM_IN);
+        stateMap.put(AnimRegistries.ANIM_STATE_TRANSFORM_OUT, ANIM_STATE_TRANSFORM_OUT);
     }
 
     public static @Nullable AnimStateEnum getStateEnum(Identifier stateID) {

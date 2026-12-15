@@ -9,6 +9,9 @@ import net.onixary.shapeShifterCurseFabric.data.CodexData;
 import net.onixary.shapeShifterCurseFabric.perk.RegPerks;
 import net.onixary.shapeShifterCurseFabric.player_animation.AnimationHolder;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AbstractAnimStateController;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControllerDP.EmptyController;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControllerDP.OneAnimController;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import org.jetbrains.annotations.NotNull;
@@ -19,6 +22,12 @@ import java.util.Set;
 // 新形态变形引擎代码
 
 public interface IForm {
+    public static final @NotNull AbstractAnimStateController DEFAULT_TRANSFORM_ANIM_NORMAL_IN = new EmptyController();
+    public static final @NotNull AbstractAnimStateController DEFAULT_TRANSFORM_ANIM_NORMAL_OUT = new EmptyController();
+    public static final @NotNull AbstractAnimStateController DEFAULT_TRANSFORM_ANIM_FERAL_IN = new EmptyController();
+    public static final @NotNull AbstractAnimStateController DEFAULT_TRANSFORM_ANIM_FERAL_OUT = new EmptyController();
+    public static final boolean TRANSFORM_ANIM_READ_ANIM_STATE_CONTROLLER = false;
+
     public @NotNull Identifier getFormID();
 
     // HasSlowFall 整合进 flag 系统
@@ -179,5 +188,20 @@ public interface IForm {
 
     default Identifier getPerkTreeID() {
         return RegPerks.EMPTY_PERK_TREE;
+    }
+
+    default @NotNull AbstractAnimStateController getTransformAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, boolean isTo) {
+        if (TRANSFORM_ANIM_READ_ANIM_STATE_CONTROLLER) {
+            @Nullable AbstractAnimStateController systemResult = this.getAnimStateController(player, animSystemData, isTo ? AnimRegistries.ANIM_STATE_TRANSFORM_OUT : AnimRegistries.ANIM_STATE_TRANSFORM_IN);
+            if (systemResult != null) {
+                return systemResult;
+            }
+        }
+        boolean isFeral = this.getBodyType() == PlayerFormBodyType.FERAL;
+        if (isFeral) {
+            return isTo ? DEFAULT_TRANSFORM_ANIM_FERAL_OUT : DEFAULT_TRANSFORM_ANIM_FERAL_IN;
+        } else {
+            return isTo ? DEFAULT_TRANSFORM_ANIM_NORMAL_OUT : DEFAULT_TRANSFORM_ANIM_NORMAL_IN;
+        }
     }
 }
