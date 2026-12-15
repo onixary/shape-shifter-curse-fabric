@@ -1,0 +1,246 @@
+{
+  "type": "apoli:multiple",
+  "safe": {
+    "type": "apoli:action_on_block_use",
+    "hands": [
+      "main_hand"
+    ],
+    "item_condition": {
+      "type": "apoli:empty"
+    },
+    "block_condition": {
+      "type": "apoli:in_tag",
+      "tag": "shape-shifter-curse:deer_forage_safe"
+    },
+    "block_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:set_block",
+          "block": "minecraft:air"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "playsound minecraft:block.grass.break block @a[distance=..16] ~ ~ ~ 1 1"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "particle minecraft:egg_crack ~ ~ ~ 0.18 0.14 0.18 0.04 12 normal"
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        },
+        {
+          "type": "apoli:feed",
+          "food": 2,
+          "saturation": 0.25
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "shape-shifter-curse:form_sika_deer_forage_cooldown",
+              "comparison": "==",
+              "compare_to": 0
+            },
+            {
+              "type": "apoli:food_level",
+              "comparison": "<",
+              "compare_to": 20
+            }
+          ]
+        },
+        {
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
+        },
+        {
+          "type": "apoli:predicate",
+          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+        }
+      ]
+    }
+  },
+  "poison": {
+    "type": "apoli:action_on_block_use",
+    "hands": [
+      "main_hand"
+    ],
+    "item_condition": {
+      "type": "apoli:empty"
+    },
+    "block_condition": {
+      "type": "apoli:in_tag",
+      "tag": "shape-shifter-curse:deer_forage_poison"
+    },
+    "block_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:set_block",
+          "block": "minecraft:air"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "playsound minecraft:block.grass.break block @a[distance=..16] ~ ~ ~ 1 1"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "particle minecraft:egg_crack ~ ~ ~ 0.18 0.14 0.18 0.04 12 normal"
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        },
+        {
+          "type": "apoli:feed",
+          "food": 2,
+          "saturation": 0.25
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:poison",
+            "duration": 80,
+            "amplifier": 0,
+            "show_particles": false
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "shape-shifter-curse:form_sika_deer_forage_cooldown",
+              "comparison": "==",
+              "compare_to": 0
+            },
+            {
+              "type": "apoli:food_level",
+              "comparison": "<",
+              "compare_to": 20
+            }
+          ]
+        },
+        {
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
+        },
+        {
+          "type": "apoli:predicate",
+          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+        }
+      ]
+    }
+  },
+  "wither": {
+    "type": "apoli:action_on_block_use",
+    "hands": [
+      "main_hand"
+    ],
+    "item_condition": {
+      "type": "apoli:empty"
+    },
+    "block_condition": {
+      "type": "apoli:in_tag",
+      "tag": "shape-shifter-curse:deer_forage_wither"
+    },
+    "block_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:set_block",
+          "block": "minecraft:air"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "playsound minecraft:block.grass.break block @a[distance=..16] ~ ~ ~ 1 1"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "particle minecraft:egg_crack ~ ~ ~ 0.18 0.14 0.18 0.04 12 normal"
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        },
+        {
+          "type": "apoli:feed",
+          "food": 2,
+          "saturation": 0.25
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:wither",
+            "duration": 80,
+            "amplifier": 0,
+            "show_particles": false
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:resource",
+              "resource": "shape-shifter-curse:form_sika_deer_forage_cooldown",
+              "comparison": "==",
+              "compare_to": 0
+            },
+            {
+              "type": "apoli:food_level",
+              "comparison": "<",
+              "compare_to": 20
+            }
+          ]
+        },
+        {
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">=",
+          "compare_to": 5.0
+        },
+        {
+          "type": "apoli:predicate",
+          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+        }
+      ]
+    }
+  }
+}

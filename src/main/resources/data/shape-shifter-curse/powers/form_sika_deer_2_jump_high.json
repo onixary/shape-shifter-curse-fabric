@@ -1,0 +1,10 @@
+{
+  "type": "apoli:modify_jump",
+  "modifier": {
+    "operation": "multiply_base",
+    "value": 0.2533238
+  },
+  "condition": {
+    "type": "apoli:sprinting"
+  }
+}

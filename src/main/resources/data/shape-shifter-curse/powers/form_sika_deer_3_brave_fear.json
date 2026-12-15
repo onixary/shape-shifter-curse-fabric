@@ -1,0 +1,59 @@
+{
+  "type": "apoli:multiple",
+  "fear": {
+    "type": "apoli:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:weakness",
+            "duration": 400,
+            "amplifier": 1,
+            "show_particles": false
+          }
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:speed",
+            "duration": 400,
+            "amplifier": 0,
+            "show_particles": false
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "shape-shifter-curse:mana_compare",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "comparison": "<",
+      "compare_to": 5.0
+    }
+  },
+  "fast": {
+    "type": "apoli:prevent_item_use",
+    "item_condition": {
+      "type": "apoli:or",
+      "conditions": [
+        {
+          "type": "apoli:food"
+        },
+        {
+          "type": "apoli:ingredient",
+          "ingredient": {
+            "tag": "shape-shifter-curse:deer_forage"
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "shape-shifter-curse:mana_compare",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "comparison": "<",
+      "compare_to": 5.0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "apoli:active_self",
+  "key": {
+    "key": "key.shape-shifter-curse.make_sound",
+    "continuous": false
+  },
+  "cooldown": 5,
+  "hud_render": {
+    "should_render": false
+  },
+  "entity_action": {
+    "type": "apoli:play_sound",
+    "sound": "shape-shifter-curse:sika_deer_sound"
+  }
+}

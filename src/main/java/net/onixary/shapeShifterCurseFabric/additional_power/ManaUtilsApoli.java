@@ -21,6 +21,10 @@ import java.util.function.Consumer;
 public class ManaUtilsApoli {
     private static final Logger log = LoggerFactory.getLogger(ManaUtilsApoli.class);
 
+    private static boolean matchesManaType(SerializableData.Instance data, PlayerEntity player) {
+        return !data.isPresent("mana_type") || data.getId("mana_type").equals(ManaUtils.getPlayerManaTypeID(player));
+    }
+
     public static void registerAction(Consumer<ActionFactory<Entity>> ActionRegister, Consumer<ActionFactory<Pair<Entity, Entity>>> BIActionRegister) {
         ActionRegister.accept(new ActionFactory<Entity>(
                 ShapeShifterCurseFabric.identifier("set_mana"),
@@ -36,9 +40,10 @@ public class ManaUtilsApoli {
         ActionRegister.accept(new ActionFactory<Entity>(
                 ShapeShifterCurseFabric.identifier("gain_mana"),
                 new SerializableData()
+                        .add("mana_type", SerializableDataTypes.IDENTIFIER, null)
                         .add("mana", SerializableDataTypes.DOUBLE, 0.0d),
                 (data, e) -> {
-                    if (e instanceof ServerPlayerEntity playerEntity) {
+                    if (e instanceof ServerPlayerEntity playerEntity && matchesManaType(data, playerEntity)) {
                         double mana = data.get("mana");
                         ManaUtils.gainPlayerMana(playerEntity, mana);
                     }
@@ -47,9 +52,10 @@ public class ManaUtilsApoli {
         ActionRegister.accept(new ActionFactory<Entity>(
                 ShapeShifterCurseFabric.identifier("consume_mana"),
                 new SerializableData()
+                        .add("mana_type", SerializableDataTypes.IDENTIFIER, null)
                         .add("mana", SerializableDataTypes.DOUBLE, 0.0d),
                 (data, e) -> {
-                    if (e instanceof ServerPlayerEntity playerEntity) {
+                    if (e instanceof ServerPlayerEntity playerEntity && matchesManaType(data, playerEntity)) {
                         double mana = data.get("mana");
                         ManaUtils.consumePlayerMana(playerEntity, mana);
                     }
@@ -100,11 +106,12 @@ public class ManaUtilsApoli {
         registerFunc.accept(new ConditionFactory<Entity>(
                 ShapeShifterCurseFabric.identifier("mana_compare"),
                 new SerializableData()
+                        .add("mana_type", SerializableDataTypes.IDENTIFIER, null)
                         .add("comparison", ApoliDataTypes.COMPARISON, null)
                         .add("compare_to", SerializableDataTypes.DOUBLE, 0.0d),
                 (data, entity) -> {
                     Comparison comparison = data.get("comparison");
-                    if (comparison != null && entity instanceof PlayerEntity player) {
+                    if (comparison != null && entity instanceof PlayerEntity player && matchesManaType(data, player)) {
                         return comparison.compare(ManaUtils.getPlayerMana(player), data.getDouble("compare_to"));
                     }
                     return false;

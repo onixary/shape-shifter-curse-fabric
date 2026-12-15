@@ -7,5 +7,15 @@
             { "name": "shape-shifter-curse:avali_chatter", "pitch": 1.05 },
             { "name": "shape-shifter-curse:avali_chatter", "pitch": 1.1 }
         ]
+    },
+    "sika_deer_sound": {
+        "subtitle": "subtitles.shape-shifter-curse.sika_deer_sound",
+        "sounds": [
+            "shape-shifter-curse:sika_deer_sound_0",
+            "shape-shifter-curse:sika_deer_sound_1",
+            "shape-shifter-curse:sika_deer_sound_2",
+            "shape-shifter-curse:sika_deer_sound_3",
+            "shape-shifter-curse:sika_deer_sound_4"
+        ]
     }
 }

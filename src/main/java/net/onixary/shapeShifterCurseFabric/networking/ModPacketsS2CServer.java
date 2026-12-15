@@ -318,25 +318,6 @@ public class ModPacketsS2CServer {
         ServerPlayNetworking.send(player, ModPackets.MODIFY_FCD_DATA, buf);
     }
 
-    public static void requestPatronAuthFile(ServerPlayerEntity player, boolean forceReReadFile) {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeUuid(player.getUuid());
-        buf.writeBoolean(forceReReadFile);
-        ServerPlayNetworking.send(player, ModPackets.REQUEST_PATRON_AUTH_FILE, buf);
-    }
-
-/*
-    public static void sendNewSubKey(ServerPlayerEntity player, KeySegment newKey) {
-        if (newKey == null) {
-            ShapeShifterCurseFabric.LOGGER.error("newKey is null");
-            return;
-        }
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeByteArray(newKey.getRaw());
-        ServerPlayNetworking.send(player, ModPackets.MELT_AUTH_SUB_KEY, buf);
-    }
-*/
-
     public static void sendSetSuperUserLevel(ServerPlayerEntity player, int level) {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeInt(level);

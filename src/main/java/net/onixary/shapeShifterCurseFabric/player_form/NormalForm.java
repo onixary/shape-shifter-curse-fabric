@@ -28,22 +28,24 @@ public class NormalForm implements IForm {
     private boolean powerAnimRegistered = false;
     private Identifier perkTreeID = RegPerks.EMPTY_PERK_TREE;
 
-    public static final BiFunction<Float, Float, Consumer<PlayerEntity>> NORMAL_SCALE_FUNC_BUILDER = (scale, eye_scale) -> (player) -> {
-        ScaleData scaleDataWidth = ScaleTypes.WIDTH.getScaleData(player);
-        ScaleData scaleDataHeight = ScaleTypes.HEIGHT.getScaleData(player);
-        scaleDataWidth.setScale(scale);
-        scaleDataWidth.setPersistence(true);
-        scaleDataHeight.setScale(scale);
-        scaleDataHeight.setPersistence(true);
-        ScaleData scaleDataEyeHeight = ScaleTypes.EYE_HEIGHT.getScaleData(player);
-        ScaleData scaleDataHitboxHeight = ScaleTypes.HITBOX_HEIGHT.getScaleData(player);
-        scaleDataEyeHeight.setScale(eye_scale);
-        scaleDataEyeHeight.setPersistence(true);
-        scaleDataHitboxHeight.setScale(eye_scale);
-        scaleDataHitboxHeight.setPersistence(true);
-    };
+    public static final BiFunction<Float, Float, Consumer<PlayerEntity>> NORMAL_SCALE_FUNC_BUILDER =
+            (scale, eyeScale) -> buildScaleFunc(scale, eyeScale, eyeScale);
 
     public static final Consumer<PlayerEntity> RESET_SCALE_FUNC = NORMAL_SCALE_FUNC_BUILDER.apply(1.0f, 1.0f);
+
+    private static Consumer<PlayerEntity> buildScaleFunc(float scale, float eyeScale, float hitboxHeightScale) {
+        return player -> {
+            setPersistentScale(ScaleTypes.WIDTH.getScaleData(player), scale);
+            setPersistentScale(ScaleTypes.HEIGHT.getScaleData(player), scale);
+            setPersistentScale(ScaleTypes.EYE_HEIGHT.getScaleData(player), eyeScale);
+            setPersistentScale(ScaleTypes.HITBOX_HEIGHT.getScaleData(player), hitboxHeightScale);
+        };
+    }
+
+    private static void setPersistentScale(ScaleData data, float scale) {
+        data.setScale(scale);
+        data.setPersistence(true);
+    }
 
     public NormalForm(Identifier formID) {
         this.FORM_ID = formID;
@@ -134,6 +136,16 @@ public class NormalForm implements IForm {
     public NormalForm applyScaleFunc(Consumer<PlayerEntity> func) {
         this.applyScaleFunc = func;
         return this;
+    }
+
+    /** 与原双参数构建器一致，碰撞箱高度沿用视线倍率。 */
+    public NormalForm applyScaleFunc(float scale, float eyeScale) {
+        return applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(scale, eyeScale));
+    }
+
+    /** 视线和碰撞箱高度倍率分别作用于整体缩放后的高度。 */
+    public NormalForm applyScaleFunc(float scale, float eyeScale, float hitboxHeightScale) {
+        return applyScaleFunc(buildScaleFunc(scale, eyeScale, hitboxHeightScale));
     }
 
     public NormalForm OverwriteEyeScale(float eyeScale) {

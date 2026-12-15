@@ -1,0 +1,5 @@
+{
+  "vertex":"shape-shifter-curse:entity_marker_id", "fragment":"shape-shifter-curse:entity_marker_id",
+  "attributes":["Position","Color","UV0"], "samplers":[{"name":"Sampler0"}],
+  "uniforms":[{"name":"WorldVP","type":"matrix4x4","count":16,"values":[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]}]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "apoli:modify_slipperiness",
+  "modifier": {
+    "operation": "set_total",
+    "value": 1.06
+  },
+  "block_condition": {
+    "type": "apoli:in_tag",
+    "tag": "minecraft:ice"
+  }
+}

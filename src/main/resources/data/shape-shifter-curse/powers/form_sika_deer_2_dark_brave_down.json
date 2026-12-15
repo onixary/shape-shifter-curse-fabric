@@ -1,0 +1,47 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 20,
+  "entity_action": {
+    "type": "apoli:if_else",
+    "condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:glow_antler_pendant"
+    },
+    "if_action": {
+      "type": "shape-shifter-curse:consume_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 0.6
+    },
+    "else_action": {
+      "type": "shape-shifter-curse:consume_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 1.5
+    }
+  },
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:dimension",
+        "dimension": "minecraft:overworld"
+      },
+      {
+        "type": "apoli:in_block",
+        "block_condition": {
+          "type": "apoli:light_level",
+          "comparison": "==",
+          "compare_to": 0,
+          "light_type": "sky"
+        }
+      },
+      {
+        "type": "apoli:in_block",
+        "block_condition": {
+          "type": "apoli:light_level",
+          "comparison": "<",
+          "compare_to": 4
+        }
+      }
+    ]
+  }
+}

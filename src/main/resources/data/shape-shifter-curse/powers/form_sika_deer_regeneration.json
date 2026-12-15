@@ -1,0 +1,13 @@
+{
+  "type": "apoli:action_over_time",
+  "interval": 75,
+  "entity_action": {
+    "type": "apoli:heal",
+    "amount": 1
+  },
+  "condition": {
+    "type": "apoli:relative_health",
+    "comparison": "<",
+    "compare_to": 1
+  }
+}

@@ -13,27 +13,25 @@ import net.onixary.shapeShifterCurseFabric.mana.ManaUtils;
 import org.jetbrains.annotations.Nullable;
 
 public class ManaTypePower extends Power {
-    private @Nullable Identifier manaType = null;
-    private @Nullable Identifier manaSource = null;
+    private final @Nullable Identifier manaType;
+    private final Identifier manaSource;
 
     public ManaTypePower(PowerType<?> type, LivingEntity entity, @Nullable Identifier manaType, @Nullable Identifier manaSource) {
         super(type, entity);
         this.manaType = manaType;
-        if (manaSource == null) {
-            this.manaSource = type.getIdentifier();
-        } else {
-            this.manaSource = manaSource;
+        this.manaSource = manaSource == null ? type.getIdentifier() : manaSource;
+    }
+
+    private void ensureManaType(ServerPlayerEntity player) {
+        if (manaType != null && !ManaUtils.isManaTypeExists(player, manaType, manaSource)) {
+            ManaUtils.gainManaTypeID(player, manaType, manaSource);
         }
     }
 
-
     @Override
     public void onAdded() {
-        // 写个保底 治标不治本
-        if (this.entity instanceof ServerPlayerEntity playerEntity && manaType != null) {
-            if (!ManaUtils.isManaTypeExists(playerEntity, manaType, manaSource)) {
-                ManaUtils.gainManaTypeID(playerEntity, manaType, manaSource);
-            }
+        if (entity instanceof ServerPlayerEntity player) {
+            ensureManaType(player);
         }
     }
 
@@ -41,9 +39,7 @@ public class ManaTypePower extends Power {
     @Override
     public void onGained() {
         if (this.entity instanceof ServerPlayerEntity playerEntity && manaType != null) {
-            if (!ManaUtils.isManaTypeExists(playerEntity, manaType, manaSource)) {
-                ManaUtils.gainManaTypeID(playerEntity, manaType, manaSource);
-            }
+            ensureManaType(playerEntity);
             // 获得 Power 时补满魔力
             ManaUtils.gainPlayerMana(playerEntity, Double.MAX_VALUE / 8);
         }
@@ -64,9 +60,7 @@ public class ManaTypePower extends Power {
     public void onRespawn() {
         // 写个保底 治标不治本
         if (this.entity instanceof ServerPlayerEntity playerEntity && manaType != null) {
-            if (!ManaUtils.isManaTypeExists(playerEntity, manaType, manaSource)) {
-                ManaUtils.gainManaTypeID(playerEntity, manaType, manaSource);
-            }
+            ensureManaType(playerEntity);
             // 调整：复活时也会补满魔力值
             ManaUtils.gainPlayerMana(playerEntity, Double.MAX_VALUE / 8);
         }

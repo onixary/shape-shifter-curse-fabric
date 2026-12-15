@@ -1,0 +1,149 @@
+{
+  "type": "apoli:multiple",
+  "safe": {
+    "type": "shape-shifter-curse:custom_edible",
+    "item_id_list": [
+      "minecraft:grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:large_fern",
+      "minecraft:dandelion",
+      "minecraft:poppy",
+      "minecraft:blue_orchid",
+      "minecraft:allium",
+      "minecraft:azure_bluet",
+      "minecraft:red_tulip",
+      "minecraft:orange_tulip",
+      "minecraft:white_tulip",
+      "minecraft:pink_tulip",
+      "minecraft:oxeye_daisy",
+      "minecraft:cornflower",
+      "minecraft:sunflower",
+      "minecraft:lilac",
+      "minecraft:rose_bush",
+      "minecraft:peony",
+      "minecraft:torchflower",
+      "minecraft:pitcher_plant",
+      "minecraft:oak_leaves",
+      "minecraft:spruce_leaves",
+      "minecraft:birch_leaves",
+      "minecraft:jungle_leaves",
+      "minecraft:acacia_leaves",
+      "minecraft:dark_oak_leaves",
+      "minecraft:mangrove_leaves",
+      "minecraft:azalea_leaves",
+      "minecraft:flowering_azalea_leaves",
+      "minecraft:flowering_azalea",
+      "minecraft:mangrove_propagule",
+      "minecraft:pink_petals",
+      "minecraft:spore_blossom"
+    ],
+    "hunger": 2,
+    "saturation_modifier": 0.25
+  },
+  "safe_finish": {
+    "type": "apoli:action_on_item_use",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "shape-shifter-curse:deer_forage_safe"
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        }
+      ]
+    }
+  },
+  "poison": {
+    "type": "shape-shifter-curse:custom_edible",
+    "item_id_list": [
+      "minecraft:lily_of_the_valley",
+      "minecraft:cherry_leaves"
+    ],
+    "hunger": 2,
+    "saturation_modifier": 0.25
+  },
+  "poison_finish": {
+    "type": "apoli:action_on_item_use",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "shape-shifter-curse:deer_forage_poison"
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:poison",
+            "duration": 80,
+            "amplifier": 0,
+            "show_particles": false
+          }
+        }
+      ]
+    }
+  },
+  "wither": {
+    "type": "shape-shifter-curse:custom_edible",
+    "item_id_list": [
+      "minecraft:wither_rose"
+    ],
+    "hunger": 2,
+    "saturation_modifier": 0.25
+  },
+  "wither_finish": {
+    "type": "apoli:action_on_item_use",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "shape-shifter-curse:deer_forage_wither"
+      }
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:trigger_cooldown",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:wither",
+            "duration": 80,
+            "amplifier": 0,
+            "show_particles": false
+          }
+        }
+      ]
+    }
+  },
+  "cooldown": {
+    "type": "apoli:prevent_item_use",
+    "item_condition": {
+      "type": "apoli:ingredient",
+      "ingredient": {
+        "tag": "shape-shifter-curse:deer_forage"
+      }
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_forage_cooldown",
+      "comparison": "==",
+      "compare_to": 0,
+      "inverted": true
+    }
+  }
+}

@@ -4,6 +4,11 @@ import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 
 public class ModPackets {
+    public static final Identifier SHOW_ENTITY_MARKER = ShapeShifterCurseFabric.identifier("show_entity_marker");
+    public static final Identifier SHOW_TARGET_ENTITY_MARKER = ShapeShifterCurseFabric.identifier("show_target_entity_marker");
+    public static final Identifier START_WORLD_DEPTH_PULSE = ShapeShifterCurseFabric.identifier("start_world_depth_pulse");
+    public static final Identifier DEER_OFFER = ShapeShifterCurseFabric.identifier("deer_offer");
+    public static final Identifier ACCEPT_DEER_OFFER = ShapeShifterCurseFabric.identifier("accept_deer_offer");
     public static final Identifier CHANNEL = new Identifier(ShapeShifterCurseFabric.MOD_ID, "main");
 
     public static final Identifier VALIDATE_START_BOOK_BUTTON = new Identifier(ShapeShifterCurseFabric.MOD_ID, "validate_start_book_button");
@@ -65,10 +70,6 @@ public class ModPackets {
 
     public static final Identifier OPEN_FORM_COLOR_SELECT_MENU = new Identifier(ShapeShifterCurseFabric.MOD_ID, "open_form_color_select_menu");
     public static final Identifier MODIFY_FCD_DATA = new Identifier(ShapeShifterCurseFabric.MOD_ID, "modify_fcd_data");
-
-    public static final Identifier REQUEST_PATRON_AUTH_FILE = new Identifier(ShapeShifterCurseFabric.MOD_ID, "request_patron_auth_file");
-    public static final Identifier UPLOAD_PATRON_AUTH_FILE = new Identifier(ShapeShifterCurseFabric.MOD_ID, "upload_patron_auth_file");
-    public static final Identifier MELT_AUTH_SUB_KEY = new Identifier(ShapeShifterCurseFabric.MOD_ID, "melt_auth_sub_key");
 
     public static final Identifier SET_SUPER_USER_LEVEL = new Identifier(ShapeShifterCurseFabric.MOD_ID, "set_super_user_level");
 

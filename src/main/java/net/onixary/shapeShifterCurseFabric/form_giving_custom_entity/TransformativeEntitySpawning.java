@@ -1,5 +1,6 @@
 package net.onixary.shapeShifterCurseFabric.form_giving_custom_entity;
 
+import net.minecraft.entity.passive.AnimalEntity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -29,6 +30,10 @@ import java.util.stream.Collectors;
 
 public class TransformativeEntitySpawning {
     public static void addEntitySpawns() {
+        SpawnRestriction.register(ShapeShifterCurseFabric.T_DEER, SpawnRestriction.Location.ON_GROUND,
+                Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, AnimalEntity::isValidNaturalSpawn);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_FOREST).and(BiomeSelectors.tag(BiomeTags.IS_JUNGLE).negate()),
+                SpawnGroup.CREATURE, ShapeShifterCurseFabric.T_DEER, 2, 1, 1);
         // T_OCELOT
         SpawnRestriction.register(
                 ShapeShifterCurseFabric.T_OCELOT,

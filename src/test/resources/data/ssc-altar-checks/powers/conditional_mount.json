@@ -1,0 +1,11 @@
+{
+  "type": "apoli:multiple",
+  "ride_limit": {
+    "type": "shape-shifter-curse:no_saddle_riding",
+    "condition": {
+      "type": "apoli:food_level",
+      "comparison": "<",
+      "compare_to": 10
+    }
+  }
+}

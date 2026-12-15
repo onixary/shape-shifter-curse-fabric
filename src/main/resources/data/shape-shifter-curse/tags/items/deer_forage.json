@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#shape-shifter-curse:deer_forage_safe",
+    "#shape-shifter-curse:deer_forage_poison",
+    "#shape-shifter-curse:deer_forage_wither"
+  ]
+}

@@ -4,7 +4,7 @@
   "version": "${version}",
 
   "name": "Shape Shifter Curse",
-  "description": "A mod which focuses on gradually transforming into different forms based on vanilla creatures, gaining their unique abilities and drawbacks",
+  "description": "The best transformation mod on Fabric! Gradually transform into forms based on vanilla (or non-vanilla) creatures - each form with its own model, animations, and corresponding complete set of gameplay mechanics!",
   "authors": [
     {
       "name": "onixary",
@@ -122,6 +122,11 @@
   "accessWidener": "shape-shifter-curse.accesswidener",
 
   "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/3veyJ3V2pK"
+      }
+    },
     "ssc-data": {
       "Channel": "${CHANNEL}",
       "ChannelVersion": "${CHANNEL_VERSION}"
