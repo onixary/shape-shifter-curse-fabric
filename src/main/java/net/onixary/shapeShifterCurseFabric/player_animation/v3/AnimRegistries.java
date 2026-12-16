@@ -39,6 +39,10 @@ public class AnimRegistries {
     public static Identifier ANIM_STATE_USE_ITEM = AnimRegistry.registerAnimState(ShapeShifterCurseFabric.identifier("use_item_state"), new AnimRegistry.AnimState(new UseOtherStateAnimController(AnimRegistries.ANIM_STATE_IDLE)));
     public static Identifier ANIM_STATE_BLOCK_SHIELD = AnimRegistry.registerAnimState(ShapeShifterCurseFabric.identifier("block_shield_state"), new AnimRegistry.AnimState(new UseOtherStateAnimController(AnimRegistries.ANIM_STATE_IDLE)));
 
+    // 实际不会用到这2个State的默认控制器
+    public static Identifier ANIM_STATE_TRANSFORM_IN = AnimRegistry.registerAnimState(ShapeShifterCurseFabric.identifier("transform_in_state"), new AnimRegistry.AnimState(new EmptyController()));
+    public static Identifier ANIM_STATE_TRANSFORM_OUT = AnimRegistry.registerAnimState(ShapeShifterCurseFabric.identifier("transform_out_state"), new AnimRegistry.AnimState(new EmptyController()));
+
     // AnimFSM注册
     public static Identifier FSM_ON_GROUND = AnimRegistry.registerAnimFSM(ShapeShifterCurseFabric.identifier("on_ground"), new OnGroundFSM());
     public static Identifier FSM_IN_AIR = AnimRegistry.registerAnimFSM(ShapeShifterCurseFabric.identifier("in_air"), new InAirFSM());
