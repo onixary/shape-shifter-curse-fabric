@@ -2642,7 +2642,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Разбег",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "За 1 с скорость бега возрастает со 120% до 140%. При выходе из бега разгон сбрасывается.",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Защита рогами",
-  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "При храбрости выше 25 удерживай клавишу способности 2, чтобы отражать атаки спереди. Во время защиты храбрость не восстанавливается сама, скорость снижается на 75%, а расход храбрости составляет 8 в секунду. Каждый успешный блок возвращает 10 храбрости. Топор не сбивает защиту.",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "При храбрости выше 25 удерживай клавишу способности 2, чтобы отражать атаки спереди. При блокировании нельзя атаковать, ломать блоки, использовать предметы или взаимодействовать с блоками и существами. Во время защиты храбрость не восстанавливается сама, скорость снижается на 75%, а расход храбрости составляет 8 в секунду. Каждый успешный блок возвращает 10 храбрости. Топор не сбивает защиту.",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "Волна обнаружения",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "Нажми клавишу способности 1, чтобы включить или выключить сканирование. Первая волна расходится на 24 блока сразу, следующие — каждые 3 секунды. Волна на 3 секунды позволяет видеть сквозь стены хищников и некоторых других существ.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Паника",
@@ -2688,6 +2688,7 @@
   "power.shape-shifter-curse.form_sika_deer_sound_key.name": "Голос оленя",
   "power.shape-shifter-curse.form_sika_deer_sound_key.description": "Нажми клавишу «Издать звук», чтобы подать голос. Если включены случайные звуки формы, ты иногда подаёшь голос и без нажатия клавиши.",
   "subtitles.shape-shifter-curse.sika_deer_sound": "Пятнистый олень подаёт голос",
+  "subtitles.shape-shifter-curse.sika_deer_hurt": "Пятнистый олень ранен",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "Вкус к зелени",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "Пища без мяса получает половину обычного бонуса травоядных."
 }

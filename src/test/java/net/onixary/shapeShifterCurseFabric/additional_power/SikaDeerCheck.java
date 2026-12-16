@@ -206,6 +206,8 @@ public class SikaDeerCheck {
                 holder.addPower(restriction, source);
                 boolean allowed = type == EntityType.LLAMA || type == EntityType.TRADER_LLAMA
                         || type == EntityType.BOAT || type == EntityType.CHEST_BOAT || type == EntityType.MINECART;
+                c.assertTrue(NoSaddleRidingPower.shouldSuppressMountSwing(player, vehicle, Hand.MAIN_HAND) == !allowed,
+                        "Only restricted mounts suppress the empty-hand swing: " + type);
                 c.assertTrue(player.startRiding(vehicle) == allowed, "Mounting with restriction: " + type);
                 if (!allowed) {
                     holder.removePower(restriction, source);
@@ -230,8 +232,22 @@ public class SikaDeerCheck {
             var multiple = PowerTypeRegistry.get(new Identifier("ssc-altar-checks", "conditional_mount"));
             PowerHolderComponent.KEY.get(player).addPower(multiple, identifier("deer_test"));
             player.getHungerManager().setFoodLevel(9);
+            horse.setTame(true);
+            c.assertTrue(NoSaddleRidingPower.shouldSuppressMountSwing(player, horse, Hand.MAIN_HAND),
+                    "Blocked riding suppresses the swing even before saddling a horse");
+            for (var item : new net.minecraft.item.Item[]{Items.WHEAT, Items.SADDLE, Items.IRON_HORSE_ARMOR, Items.LEAD}) {
+                player.setStackInHand(Hand.OFF_HAND, new ItemStack(item));
+                c.assertTrue(!NoSaddleRidingPower.shouldSuppressMountSwing(player, horse, Hand.OFF_HAND),
+                        "Keep the offhand interaction animation for " + item);
+            }
+            player.setSneaking(true);
+            c.assertTrue(!NoSaddleRidingPower.shouldSuppressMountSwing(player, horse, Hand.MAIN_HAND),
+                    "Opening the horse inventory still swings");
+            player.setSneaking(false);
             c.assertTrue(!player.startRiding(horse), "Active subpower blocks mounting independently of its ID");
             player.getHungerManager().setFoodLevel(10);
+            c.assertTrue(!NoSaddleRidingPower.shouldSuppressMountSwing(player, horse, Hand.MAIN_HAND),
+                    "Inactive subpower restores the swing");
             c.assertTrue(player.startRiding(horse), "Inactive subpower allows mounting");
             player.getHungerManager().setFoodLevel(9);
             player.tickRiding();
@@ -247,6 +263,7 @@ public class SikaDeerCheck {
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, duration = 5)
     public void antlerShieldAnimationFollowsHeldTime(TestContext c) {
         var player = c.createMockCreativeServerPlayerInWorld();
+        var target = c.spawnEntity(EntityType.COW, new BlockPos(2, 1, 2));
         var holder = PowerHolderComponent.KEY.get(player);
         var animations = (IPlayerAnimController) player;
         var antlerAnimation = AnimRegistries.POWER_ANIM_ANTLER_BLOCK;
@@ -269,9 +286,19 @@ public class SikaDeerCheck {
             courage.setMana(25);
             c.assertTrue(!raise.isActive(), "Exactly 25 courage cannot raise the antlers");
             courage.setMana(33);
+            var shield = new ItemStack(Items.SHIELD);
+            player.setStackInHand(Hand.OFF_HAND, shield);
+            player.setCurrentHand(Hand.OFF_HAND);
+            raise.onUse();
+            c.assertTrue(player.isUsingItem() && held.getRemainingTicks() == 0, "Item use prevents raising the antlers");
+            player.clearActiveItem();
             raise.onUse();
             upkeep.tick();
             c.assertTrue(courage.getMana() == 32.6, "Antler guard costs 0.4 courage per tick");
+            float health = target.getHealth();
+            player.attack(target);
+            c.assertTrue(target.getHealth() == health, "Antler guard prevents melee attacks");
+            player.interactionManager.interactItem(player, c.getWorld(), shield, Hand.OFF_HAND);
             c.assertTrue(!player.isUsingItem() && held.getRemainingTicks() > 0, "Antler guard activates without an item");
             c.assertTrue(antlerAnimation.equals(animations.shape_shifter_curse$getPowerAnimationID())
                     && AnimRegistry.getPowerDefaultAnim(antlerAnimation) != null
@@ -281,12 +308,18 @@ public class SikaDeerCheck {
             c.assertTrue(courage.getMana() == 25 && !raise.isActive(), "A second of guarding stops at the threshold");
             held.modify(1 - held.getRemainingTicks());
             upkeep.tick();
+            c.assertTrue(VirtualShieldPower.blocksInteractions(player), "Last guard tick still locks interactions at 25 courage");
             c.assertTrue(antlerAnimation.equals(animations.shape_shifter_curse$getPowerAnimationID())
                     && data.playerForm.getAnimStateController(player, data, AnimRegistries.ANIM_STATE_WALK) == Form_SikaDeer3.WALK_CONTROLLER,
                     "Guard persists through the last tick without replacing the walking controller");
             held.modify(-1);
             upkeep.tick();
             c.assertTrue(animations.shape_shifter_curse$getPowerAnimationID() == null, "Guard stops when held expires");
+            player.attack(target);
+            c.assertTrue(target.getHealth() < health, "Attacks resume when the guard expires");
+            player.interactionManager.interactItem(player, c.getWorld(), shield, Hand.OFF_HAND);
+            c.assertTrue(player.isUsingItem(), "Offhand use resumes when the guard expires");
+            player.clearActiveItem();
             c.assertTrue(data.playerForm.getAnimStateController(player, data, AnimRegistries.ANIM_STATE_BLOCK_SHIELD)
                     == Form_SikaDeer3.SHIELDING_CONTROLLER, "Ordinary shield use still works");
 
@@ -304,7 +337,9 @@ public class SikaDeerCheck {
             c.assertTrue(antlerAnimation.equals(animations.shape_shifter_curse$getPowerAnimationID()), "Guard can restart");
             holder.removePower(antlers, source);
             c.assertTrue(animations.shape_shifter_curse$getPowerAnimationID() == null, "Losing the power clears the loop");
+            c.assertTrue(!VirtualShieldPower.blocksInteractions(player), "Losing the power releases the interaction lock");
         } finally {
+            target.discard();
             player.discard();
         }
         c.complete();

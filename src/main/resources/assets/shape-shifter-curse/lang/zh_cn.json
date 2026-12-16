@@ -1206,7 +1206,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "渐入疾驰",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "疾跑速度从 120% 在 1 秒内升至 140%；停止疾跑后重置。",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "鹿角格挡",
-  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "勇气超过 25 时，按住能力键 2 格挡正面攻击。格挡期间移动速度降低 75%，勇气停止自然回复，每秒消耗 8 点。每次成功格挡恢复 10 点勇气，斧头无法破盾。",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "勇气超过 25 时，按住能力键 2 格挡正面攻击。格挡时无法攻击、挖掘、使用物品或与方块和实体交互。此时移动速度降低 75%，勇气停止自然回复，每秒消耗 8 点。每次成功格挡恢复 10 点勇气，斧头无法破盾。",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "扩散扫描",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "按能力键 1 开启或关闭扫描。开启时立即扫描，之后每 3 秒扫描一次。扫描环从脚下扩散至 24 格，让你透过墙壁看到捕食者和其他特定生物，持续 3 秒。",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "惊惶",
@@ -1252,6 +1252,7 @@
   "power.shape-shifter-curse.form_sika_deer_sound_key.name": "鹿鸣",
   "power.shape-shifter-curse.form_sika_deer_sound_key.description": "按「叫声」键发出鹿鸣。开启形态随机叫声后，你偶尔也会自行鸣叫。",
   "subtitles.shape-shifter-curse.sika_deer_sound": "梅花鹿鸣叫",
+  "subtitles.shape-shifter-curse.sika_deer_hurt": "梅花鹿受伤",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "初习草食",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "非肉类食物的增益为一般素食增益的一半。"
 }

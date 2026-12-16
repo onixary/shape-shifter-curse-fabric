@@ -1206,7 +1206,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Gathering Speed",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "Sprint speed builds from 120% to 140% over 1 s. Stop sprinting to reset it.",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Antler Guard",
-  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "Above 25 courage, hold ability key 2 to block frontal attacks. Guarding pauses natural courage recovery, reduces movement speed by 75% and costs 8 courage per second. Each successful block restores 10 courage. Axes cannot disable your guard.",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "Above 25 courage, hold ability key 2 to block frontal attacks. You cannot attack, mine, use items or interact while guarding. Guarding pauses natural courage recovery, reduces movement speed by 75% and costs 8 courage per second. Each successful block restores 10 courage. Axes cannot disable your guard.",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "Scan Pulse",
   "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "Press ability key 1 to toggle scanning. A pulse travels 24 blocks from your feet immediately and every 3 seconds after that. For 3 seconds, you can see predators and other marked creatures through walls.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Panic",
@@ -1252,6 +1252,7 @@
   "power.shape-shifter-curse.form_sika_deer_sound_key.name": "Deer Call",
   "power.shape-shifter-curse.form_sika_deer_sound_key.description": "Press Make Sound to call out. With random form sounds enabled, you also call out occasionally on your own.",
   "subtitles.shape-shifter-curse.sika_deer_sound": "Sika deer calls",
+  "subtitles.shape-shifter-curse.sika_deer_hurt": "Sika deer hurts",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "A Taste for Greens",
   "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "Non-meat foods receive half the usual vegetarian food bonus."
 }
