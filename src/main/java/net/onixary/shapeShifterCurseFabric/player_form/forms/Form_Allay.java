@@ -32,6 +32,7 @@ public class Form_Allay extends NormalForm {
     public static final AbstractAnimStateController USE_VANILLA_CONTROLLER = new OneAnimController((AnimUtils.AnimationHolderData) null);
 
     public @Nullable AbstractAnimStateController getAnimStateController(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier animStateID) {
+        if (AnimStateEnum.isTransformState(animStateID)) return null;
         @Nullable AnimStateEnum animStateEnum = AnimStateEnum.getStateEnum(animStateID);
         Item holdItem = player.getMainHandStack().getItem();
         List<AnimItem.AnimItemTag> animItemTags = AnimItem.getAnimItemTags(holdItem);

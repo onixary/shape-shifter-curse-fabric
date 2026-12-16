@@ -111,6 +111,7 @@ public class Form_Bat3_Sub_Avali extends NormalSubForm implements ModifyCapeRend
 
     @Override
     public @Nullable AbstractAnimStateController getAnimStateController(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier animStateID) {
+        if (AnimStateEnum.isTransformState(animStateID)) return null;
         @Nullable AnimStateEnum animStateEnum = AnimStateEnum.getStateEnum(animStateID);
         Item holdItem = player.getMainHandStack().getItem();
         List<AnimItem.AnimItemTag> animItemTags = AnimItem.getAnimItemTags(holdItem);

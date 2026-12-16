@@ -41,6 +41,8 @@ public class Form_SikaDeer3 extends NormalForm {
     public static final AnimUtils.AnimationHolderData ANIM_SLEEP = new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("sika_deer_3_sleep"));
     public static final AnimUtils.AnimationHolderData ANIM_ELYTRA_FLY = new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("sika_deer_3_elytra_fly"));
     public static final AnimUtils.AnimationHolderData ANIM_RIDE = new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("sika_deer_3_ride"));
+    public static final AnimUtils.AnimationHolderData ANIM_TRANSFORM_BEFORE = new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("sika_deer_3_on_transform_before"));
+    public static final AnimUtils.AnimationHolderData ANIM_TRANSFORM_AFTER = new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("sika_deer_3_on_transform_after"));
 
     public static final AbstractAnimStateController IDLE_CONTROLLER = new WithSneakAnimController(ANIM_IDLE, ANIM_SNEAK_IDLE);
     public static final AbstractAnimStateController WALK_CONTROLLER = new WithSneakAnimController(ANIM_WALK, ANIM_SNEAK_WALK);
@@ -57,9 +59,17 @@ public class Form_SikaDeer3 extends NormalForm {
     public static final AbstractAnimStateController FALL_CONTROLLER = new OneAnimController(ANIM_FALL);
     public static final AbstractAnimStateController USE_ITEM_CONTROLLER = new UseItemAnimControllerPro(ANIM_IDLE, ANIM_IDLE, ANIM_SNEAK_IDLE, ANIM_SNEAK_WALK);
     public static final AbstractAnimStateController RIDE_CONTROLLER = new RideAnimController(ANIM_SNEAK_IDLE, ANIM_RIDE);
+    public static final AbstractAnimStateController TRANSFORM_BEFORE_CONTROLLER = new OneAnimController(ANIM_TRANSFORM_BEFORE);
+    public static final AbstractAnimStateController TRANSFORM_AFTER_CONTROLLER = new OneAnimController(ANIM_TRANSFORM_AFTER);
+
+    @Override
+    public @NotNull AbstractAnimStateController getTransformAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, boolean isTo) {
+        return isTo ? TRANSFORM_AFTER_CONTROLLER : TRANSFORM_BEFORE_CONTROLLER;
+    }
 
     @Override
     public @Nullable AbstractAnimStateController getAnimStateController(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier animStateID) {
+        if (AnimStateEnum.isTransformState(animStateID)) return null;
         @Nullable AnimStateEnum animStateEnum = AnimStateEnum.getStateEnum(animStateID);
         if (animStateEnum != null) {
             switch (animStateEnum) {

@@ -171,7 +171,7 @@ public class TransformManager {
         if (transformTimer < StaticParams.TRANSFORM_FX_DURATION_IN) {
             nauesaStrength = transformTimer / (float) StaticParams.TRANSFORM_FX_DURATION_IN;
             blackStrength = Math.max(nauesaStrength - 0.8f, 0.0f) * 5;
-        } else if (transformTimer < (StaticParams.TRANSFORM_FX_DURATION_IN + StaticParams.TRANSFORM_FX_DURATION_OUT)) {
+        } else if (transformTimer < StaticParams.TRANSFORM_FX_DURATION_TOTAL) {
             nauesaStrength = 1.0f - ((transformTimer - StaticParams.TRANSFORM_FX_DURATION_IN) / (float) StaticParams.TRANSFORM_FX_DURATION_IN);
             blackStrength = Math.min(1.0f, nauesaStrength / 0.6f);
         } else {
@@ -200,7 +200,7 @@ public class TransformManager {
                 startPlayerTransform(player);
             } else if (timer == StaticParams.TRANSFORM_FX_DURATION_IN) {
                 middlePlayerTransform(player);
-            } else if (timer == (StaticParams.TRANSFORM_FX_DURATION_IN + StaticParams.TRANSFORM_FX_DURATION_OUT)) {
+            } else if (timer == StaticParams.TRANSFORM_FX_DURATION_TOTAL) {
                 endPlayerTransform(player);
                 data.transformTimer = -1;
             }

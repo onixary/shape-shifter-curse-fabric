@@ -126,6 +126,7 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 		CursedMoonClient.clientTick(minecraftClient.world);
 		InstinctUtils.clientTick();
 		if (!MinecraftClient.getInstance().isPaused()) {
+			ticker++;
 			ManaUtils.manaTick(minecraftClient.player);
 		}
 		PowerHolderComponent.getPowers(clientPlayer, ItemStorePower.class).forEach(ItemStorePower::clientTick);
@@ -342,7 +343,6 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 				FormUpgradeScreen screen = new FormUpgradeScreen(-1, Text.literal(""), PerkUtils.getPlayerNowPerkTree(client.player));
 				client.setScreen(screen);
 			}
-			ticker++;
 			MagicGUIRender.onClientTick();
 		});
 

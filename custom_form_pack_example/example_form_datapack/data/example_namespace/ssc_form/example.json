@@ -23,7 +23,20 @@
     "no_cursed_moon_effect",
     "special_form"
   ],
+  "__transform_comment__": "变形前段用原形态的 transform_in_state（3 秒），后段用目标形态的 transform_out_state（5 秒）。省略任一段时按 bodyType 选择，不使用 animDefault。 | The source form plays transform_in_state (3 s), then the target plays transform_out_state (5 s). Omit either to use its bodyType default instead of animDefault.",
   "anim": {
+    "shape-shifter-curse:transform_in_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:player_on_transform_feral_before"
+      }
+    },
+    "shape-shifter-curse:transform_out_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:player_on_transform_feral_after"
+      }
+    },
     "shape-shifter-curse:idle_state": {
       "controllerType": "shape-shifter-curse:sneak_anim_controller",
       "anim": {

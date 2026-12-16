@@ -334,6 +334,28 @@ public class SikaDeerCheck {
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void courageRegenExtension(TestContext c) {
+        var player = c.createMockCreativeServerPlayerInWorld();
+        var handler = ManaRegistries.getManaHandlerOrDefault(ManaRegistries.SIKA_DEER_COURAGE);
+        var originalInit = handler.getOnServerInit();
+        try {
+            handler.setOnServerInit(originalInit.andThen((component, owner) ->
+                    ManaUtils.addRegenManaModifier(owner, identifier("deer_test_regen"), new ManaUtils.Modifier(1, 1, 0), false)));
+            var mana = ManaUtils.getManaComponent(player);
+            mana.setManaTypeID(ManaRegistries.SIKA_DEER_COURAGE);
+            mana.setMana(95);
+            mana.tick();
+            c.assertTrue(mana.getMana() == 96, "Extensions can add courage regen on init");
+            mana.setManaTypeID(ManaRegistries.DP_MANA);
+            c.assertTrue(mana.getManaRegen() == 0, "Courage regen must not leak into datapack mana");
+        } finally {
+            handler.setOnServerInit(originalInit);
+            player.discard();
+        }
+        c.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void courageAndSprintThresholds(TestContext c) {
         var player = c.createMockCreativeServerPlayerInWorld();
         var holder = PowerHolderComponent.KEY.get(player);

@@ -1,5 +1,7 @@
 package net.onixary.shapeShifterCurseFabric.player_animation.form_animation;
 
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.player_animation.AnimationHolder;
@@ -18,7 +20,11 @@ public class AnimationTransform {
     private static AnimationHolder anim_on_transform_feral_to_feral = AnimationHolder.EMPTY;
 
 
+    // 旧扩展仍可取整段动画。V3 使用 IForm.getTransformAnim，不在通用初始化时加载客户端资源。
     public static AnimationHolder getFormAnimToPlay(IForm curForm, IForm toForm) {
+        if (anim_on_transform_default == AnimationHolder.EMPTY && FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            registerAnims();
+        }
         // 适配Feral，根据当前形态和目标形态返回对应的动画
         // 添加null捕获防止恶性bug
         if(curForm == null || toForm == null){
