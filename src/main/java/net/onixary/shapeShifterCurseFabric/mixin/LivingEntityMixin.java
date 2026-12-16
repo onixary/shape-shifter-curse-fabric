@@ -353,24 +353,35 @@ public abstract class LivingEntityMixin {
     // 新方案 修改原版盾牌检查函数 对于伤害防护兼容性强 但是使用了Redirect(需要防止玩家当前使用的盾牌不会受损) 可能兼容性不太高
     @Unique
     private boolean bypassNextShieldDamage = false;
+    @Unique
+    private int ssc$virtualShieldThorns;
 
     @Inject(method = "blockedByShield", at = @At("HEAD"), cancellable = true)
     private void blockedByShield(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity realThis = (LivingEntity) (Object) this;
+        this.bypassNextShieldDamage = false;
+        this.ssc$virtualShieldThorns = 0;
         for (VirtualShieldPower power : PowerHolderComponent.getPowers(realThis, VirtualShieldPower.class)) {
             if (power.blockDamage(source)) {
                 this.bypassNextShieldDamage = true;
+                this.ssc$virtualShieldThorns = Math.max(this.ssc$virtualShieldThorns, power.getThornsLevel());
                 cir.setReturnValue(true);
             }
         }
     }
 
     @WrapOperation(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;damageShield(F)V"))
-    private void damageShield(LivingEntity instance, float amount, Operation<Void> original) {
+    private void damageShield(LivingEntity instance, float amount, Operation<Void> original,
+                              @Local(argsOnly = true) DamageSource source) {
         if (!this.bypassNextShieldDamage) {
             original.call(instance, amount);
+            return;
         }
+        // blockedByShield 可能只是预判。只在原版确认格挡时判定一次，并在反伤前清理状态。
+        int level = this.ssc$virtualShieldThorns;
         this.bypassNextShieldDamage = false;
+        this.ssc$virtualShieldThorns = 0;
+        VirtualShieldPower.applyThorns(instance, source, level);
     }
 
     @Inject(method = "isClimbing", at = @At("HEAD"), cancellable = true)

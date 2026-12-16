@@ -1,14 +1,11 @@
 {
   "type": "shape-shifter-curse:altar_shaped",
   "pattern": [
-    " S ",
     "AMA",
-    " A "
+    "A A",
+    "AAA"
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
-    },
     "M": {
       "item": "shape-shifter-curse:moondust_crystal_shard"
     },

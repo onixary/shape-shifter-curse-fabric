@@ -37,6 +37,11 @@
   "guard": {
     "type": "shape-shifter-curse:virtual_shield",
     "lock_interactions": true,
+    "thorns_level": 3,
+    "thorns_condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:thorn_antler_ring"
+    },
     "active_shield_condition": {
       "type": "apoli:resource",
       "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",

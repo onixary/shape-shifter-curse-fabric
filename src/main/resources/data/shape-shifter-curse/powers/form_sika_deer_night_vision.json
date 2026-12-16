@@ -10,6 +10,11 @@
         "inverted": true
       },
       {
+        "type": "apoli:submerged_in",
+        "fluid": "minecraft:water",
+        "inverted": true
+      },
+      {
         "type": "shape-shifter-curse:sky_visible_through_leaves",
         "max_height": 16
       }

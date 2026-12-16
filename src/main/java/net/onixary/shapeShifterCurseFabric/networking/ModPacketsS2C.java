@@ -6,16 +6,13 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.ConfirmScreen;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
-import net.minecraft.screen.ScreenTexts;
 import net.minecraft.text.Text;
-import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -80,22 +77,6 @@ public class ModPacketsS2C {
             client.execute(() -> {
                 if (client.getNetworkHandler() == handler) EntityMarkers.show(client.world, slot, ticks);
             });
-        });
-        ClientPlayNetworking.registerGlobalReceiver(ModPackets.DEER_OFFER, (client, handler, buf, sender) -> {
-            int id = buf.readVarInt();
-            var hand = buf.readEnumConstant(Hand.class);
-            client.execute(() -> client.setScreen(new ConfirmScreen(accepted -> {
-                if (accepted) {
-                    var reply = PacketByteBufs.create();
-                    reply.writeVarInt(id);
-                    reply.writeEnumConstant(hand);
-                    ClientPlayNetworking.send(ModPackets.ACCEPT_DEER_OFFER, reply);
-                }
-                client.setScreen(null);
-            }, Text.translatable("entity.shape-shifter-curse.t_deer"),
-                    Text.translatable("dialog.shape-shifter-curse.deer_offer"),
-                    Text.translatable("dialog.shape-shifter-curse.deer_accept"),
-                    ScreenTexts.CANCEL)));
         });
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_CURSED_MOON_DATA, ModPacketsS2C::receiveCursedMoonData);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_FORM_CHANGE, ModPacketsS2C::receiveFormChange);

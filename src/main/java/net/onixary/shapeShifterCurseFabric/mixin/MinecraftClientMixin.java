@@ -1,7 +1,10 @@
 package net.onixary.shapeShifterCurseFabric.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.network.ClientPlayerInteractionManager;
@@ -9,8 +12,10 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
+import net.minecraft.util.hit.HitResult;
 import net.onixary.shapeShifterCurseFabric.additional_power.NoSaddleRidingPower;
 import net.onixary.shapeShifterCurseFabric.additional_power.VirtualShieldPower;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,6 +36,22 @@ public abstract class MinecraftClientMixin {
     @Inject(method = {"doItemUse", "doItemPick"}, at = @At("HEAD"), cancellable = true)
     private void ssc$preventGuardedUse(CallbackInfo ci) {
         if (VirtualShieldPower.blocksInteractions(player)) ci.cancel();
+    }
+
+    @ModifyExpressionValue(method = "doItemUse", at = @At(value = "FIELD",
+            target = "Lnet/minecraft/client/MinecraftClient;crosshairTarget:Lnet/minecraft/util/hit/HitResult;"))
+    private HitResult ssc$deerInteraction(HitResult original, @Share("deerUse") LocalRef<HitResult> useTarget) {
+        if (original == null) return null;
+        // Use the same result for both hands without changing the attack/mining target.
+        if (useTarget.get() == null) {
+            MinecraftClient client = (MinecraftClient) (Object) this;
+            Entity camera = client.getCameraEntity();
+            if (camera == null || client.interactionManager == null) return original;
+            double reach = client.interactionManager.hasExtendedReach() ? client.interactionManager.getReachDistance() : 3.0;
+            useTarget.set(TransformativeDeerEntity.interactionTarget(camera,
+                    camera.getCameraPosVec(client.getTickDelta()), original, reach));
+        }
+        return useTarget.get();
     }
 
     @WrapOperation(method = "doItemUse", at = @At(value = "INVOKE",
