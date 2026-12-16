@@ -286,6 +286,7 @@ public class ManaComponent implements AutoSyncedComponent, PlayerComponent<ManaC
 
     public void clear() {
         this.ManaTypeID = null;
+        this.__reloadManaHandler__(null);
         this.ManaBeforeRegen = 0.0d;
         this.Mana = 0.0d;
         this.MaxManaClient = 0.0d;
@@ -371,6 +372,7 @@ public class ManaComponent implements AutoSyncedComponent, PlayerComponent<ManaC
     public void copyFrom(ManaComponent other) {
         this.Mana = other.Mana;
         this.ManaTypeID = other.ManaTypeID;
+        this.__reloadManaHandler__(this.ManaTypeID);
         this.ManaTypeSourceMap = other.ManaTypeSourceMap;
         this.MaxManaModifier = other.MaxManaModifier;
         this.MaxManaModifierPlayerSide = other.MaxManaModifierPlayerSide;

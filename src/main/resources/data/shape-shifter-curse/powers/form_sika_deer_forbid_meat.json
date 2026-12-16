@@ -1,0 +1,123 @@
+{
+  "type": "apoli:multiple",
+  "refuse": {
+    "type": "apoli:prevent_item_use",
+    "item_condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:and",
+          "conditions": [
+            {
+              "type": "apoli:or",
+              "conditions": [
+                {
+                  "type": "apoli:ingredient",
+                  "ingredient": {
+                    "tag": "shape-shifter-curse:meat"
+                  }
+                },
+                {
+                  "type": "apoli:meat"
+                }
+              ]
+            },
+            {
+              "type": "shape-shifter-curse:is_vegan_ex",
+              "default": false,
+              "inverted": true
+            }
+          ]
+        },
+        {
+          "type": "apoli:food"
+        },
+        {
+          "type": "apoli:ingredient",
+          "ingredient": {
+            "tag": "shape-shifter-curse:ignore_diet"
+          },
+          "inverted": true
+        },
+        {
+          "type": "apoli:ingredient",
+          "ingredient": {
+            "tag": "shape-shifter-curse:ignore_vc_eat"
+          },
+          "inverted": true
+        },
+        {
+          "type": "shape-shifter-curse:is_morph_scale_food",
+          "inverted": true
+        }
+      ]
+    }
+  },
+  "smell": {
+    "type": "apoli:action_over_time",
+    "interval": 20,
+    "entity_action": {
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:nausea",
+        "duration": 120,
+        "amplifier": 0,
+        "show_particles": false
+      }
+    },
+    "condition": {
+      "type": "apoli:equipped_item",
+      "equipment_slot": "mainhand",
+      "item_condition": {
+        "type": "apoli:and",
+        "conditions": [
+          {
+            "type": "apoli:and",
+            "conditions": [
+              {
+                "type": "apoli:or",
+                "conditions": [
+                  {
+                    "type": "apoli:ingredient",
+                    "ingredient": {
+                      "tag": "shape-shifter-curse:meat"
+                    }
+                  },
+                  {
+                    "type": "apoli:meat"
+                  }
+                ]
+              },
+              {
+                "type": "shape-shifter-curse:is_vegan_ex",
+                "default": false,
+                "inverted": true
+              }
+            ]
+          },
+          {
+            "type": "apoli:food"
+          },
+          {
+            "type": "apoli:ingredient",
+            "ingredient": {
+              "tag": "shape-shifter-curse:ignore_diet"
+            },
+            "inverted": true
+          },
+          {
+            "type": "apoli:ingredient",
+            "ingredient": {
+              "tag": "shape-shifter-curse:ignore_vc_eat"
+            },
+            "inverted": true
+          },
+          {
+            "type": "shape-shifter-curse:is_morph_scale_food",
+            "inverted": true
+          }
+        ]
+      }
+    }
+  }
+}

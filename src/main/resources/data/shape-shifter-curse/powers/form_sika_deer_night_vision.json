@@ -1,0 +1,18 @@
+{
+  "type": "shape-shifter-curse:delayed_night_vision",
+  "strength": 1,
+  "delay": 100,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:daytime",
+        "inverted": true
+      },
+      {
+        "type": "shape-shifter-curse:sky_visible_through_leaves",
+        "max_height": 16
+      }
+    ]
+  }
+}

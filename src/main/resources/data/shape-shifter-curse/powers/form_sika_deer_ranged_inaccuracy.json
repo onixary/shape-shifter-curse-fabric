@@ -1,0 +1,7 @@
+{
+  "type": "shape-shifter-curse:projectile_divergence_modify",
+  "modifier": {
+    "operation": "addition",
+    "value": 3
+  }
+}

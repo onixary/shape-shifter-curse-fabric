@@ -1,0 +1,37 @@
+{
+  "type": "apoli:multiple",
+  "wolf": {
+    "type": "shape-shifter-curse:hostile_wolf",
+    "range": 16,
+    "condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:fragrant_knot",
+      "inverted": true
+    }
+  },
+  "wolf_scent_masked": {
+    "type": "shape-shifter-curse:hostile_wolf",
+    "range": 8,
+    "condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:fragrant_knot"
+    }
+  },
+  "polar_bear": {
+    "type": "shape-shifter-curse:hostile_polar_bear",
+    "range": 16,
+    "condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:fragrant_knot",
+      "inverted": true
+    }
+  },
+  "polar_bear_scent_masked": {
+    "type": "shape-shifter-curse:hostile_polar_bear",
+    "range": 8,
+    "condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:fragrant_knot"
+    }
+  }
+}

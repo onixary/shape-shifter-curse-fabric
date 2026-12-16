@@ -1,0 +1,5 @@
+{
+  "blend":{"func":"add","srcrgb":"srcalpha","dstrgb":"1-srcalpha"},
+  "vertex":"shape-shifter-curse:world_depth_pulse", "fragment":"shape-shifter-curse:entity_marker_overlay",
+  "attributes":["Position"], "samplers":[{"name":"Sampler0"},{"name":"Sampler1"}], "uniforms":[]
+}

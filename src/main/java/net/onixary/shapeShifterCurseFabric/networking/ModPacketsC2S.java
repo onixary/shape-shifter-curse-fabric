@@ -1,7 +1,6 @@
 package net.onixary.shapeShifterCurseFabric.networking;
 
 import io.github.apace100.apoli.component.PowerHolderComponent;
-import io.netty.buffer.Unpooled;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -30,6 +29,9 @@ import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import org.jetbrains.annotations.Nullable;
 import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
+import net.minecraft.util.Hand;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ITMob;
+import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import java.util.UUID;
 
 import static net.onixary.shapeShifterCurseFabric.networking.ModPackets.*;
@@ -39,6 +41,15 @@ import static net.onixary.shapeShifterCurseFabric.networking.ModPackets.*;
 public class ModPacketsC2S {
 
     public static void register() {
+        ServerPlayNetworking.registerGlobalReceiver(ACCEPT_DEER_OFFER, (server, player, handler, buf, sender) -> {
+            int id = buf.readVarInt();
+            Hand hand = buf.readEnumConstant(Hand.class);
+            server.execute(() -> {
+                if (player.getWorld().getEntityById(id) instanceof TransformativeDeerEntity deer && deer.canOffer(player, hand)) {
+                    ITMob.applyStatusByChance(deer.getStatusChance(), player, deer.getStatusEffect());
+                }
+            });
+        });
         ServerPlayNetworking.registerGlobalReceiver(
                 ModPackets.VALIDATE_START_BOOK_BUTTON,
                 net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S::onPressStartBookButton);
@@ -117,12 +128,6 @@ public class ModPacketsC2S {
                 REQUEST_POWER_ANIM_DATA,
                 ModPacketsC2S::onRequestPowerAnimationData
         );
-/*
-        ServerPlayNetworking.registerGlobalReceiver(
-                UPLOAD_PATRON_AUTH_FILE,
-                ModPacketsC2S::receivePatronAuthFile
-        );
-*/
         ServerPlayNetworking.registerGlobalReceiver(
                 ADD_PERK,
                 ModPacketsC2S::receiveAddPerk
@@ -321,17 +326,6 @@ public class ModPacketsC2S {
         }
         return;
     }
-
-/*
-    private static void receivePatronAuthFile(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
-        byte[] data = packetByteBuf.readByteArray(AuthUtils.MAX_AUTH_FILE_BYTES);
-        if (data != null) {
-            minecraftServer.execute(() -> {
-                AuthServer.loadAuthFile(playerEntity, new PacketByteBuf(Unpooled.wrappedBuffer(data)));
-            });
-        }
-    }
- */
 
     private static void receiveAddPerk(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
         Identifier perkTreeId = packetByteBuf.readIdentifier();

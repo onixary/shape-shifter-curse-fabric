@@ -1,0 +1,87 @@
+{
+  "type": "apoli:multiple",
+  "held": {
+    "type": "apoli:cooldown",
+    "cooldown": 4
+  },
+  "raise_antlers": {
+    "type": "apoli:active_self",
+    "cooldown": 1,
+    "hud_render": {
+      "should_render": false
+    },
+    "key": {
+      "key": "key.shape-shifter-curse.active_skill_2",
+      "continuous": true
+    },
+    "condition": {
+      "type": "shape-shifter-curse:mana_compare",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "comparison": ">",
+      "compare_to": 25.0
+    },
+    "entity_action": {
+      "type": "apoli:trigger_cooldown",
+      "power": "shape-shifter-curse:form_sika_deer_3_antler_block_held"
+    }
+  },
+  "guard": {
+    "type": "shape-shifter-curse:virtual_shield",
+    "active_shield_condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",
+      "comparison": ">",
+      "compare_to": 0
+    },
+    "taken_damage_action": {
+      "type": "shape-shifter-curse:gain_mana",
+      "mana_type": "shape-shifter-curse:sika_deer_courage",
+      "mana": 10.0
+    }
+  },
+  "upkeep": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "rising_action": {
+      "type": "shape-shifter-curse:play_power_animation_loop",
+      "power_animation_id": "shape-shifter-curse:antler_block"
+    },
+    "falling_action": {
+      "type": "shape-shifter-curse:stop_power_animation",
+      "anim_id_list": ["shape-shifter-curse:antler_block"]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "shape-shifter-curse:consume_mana",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "mana": 0.4
+        },
+        {
+          "type": "apoli:apply_effect",
+          "effect": {
+            "effect": "minecraft:slowness",
+            "duration": 2,
+            "amplifier": 4,
+            "show_particles": false,
+            "show_icon": false
+          }
+        }
+      ]
+    },
+    "condition": {
+      "type": "apoli:resource",
+      "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",
+      "comparison": ">",
+      "compare_to": 0
+    }
+  },
+  "cleanup": {
+    "type": "apoli:action_on_callback",
+    "entity_action_lost": {
+      "type": "shape-shifter-curse:stop_power_animation",
+      "anim_id_list": ["shape-shifter-curse:antler_block"]
+    }
+  }
+}

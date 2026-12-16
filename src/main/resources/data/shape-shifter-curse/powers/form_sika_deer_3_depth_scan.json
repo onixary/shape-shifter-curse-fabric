@@ -1,0 +1,58 @@
+{
+  "type": "apoli:multiple",
+  "toggle": {
+    "type": "apoli:toggle",
+    "key": { "key": "key.shape-shifter-curse.active_skill_1", "continuous": false },
+    "active_by_default": false
+  },
+  "timer": {
+    "type": "apoli:cooldown",
+    "cooldown": 60
+  },
+  "scan": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:power_active",
+      "power": "shape-shifter-curse:form_sika_deer_3_depth_scan_toggle"
+    },
+    "rising_action": {
+      "type": "apoli:change_resource",
+      "resource": "shape-shifter-curse:form_sika_deer_3_depth_scan_timer",
+      "change": -60
+    },
+    "entity_action": {
+      "type": "apoli:if_else",
+      "condition": {
+        "type": "apoli:resource",
+        "resource": "shape-shifter-curse:form_sika_deer_3_depth_scan_timer",
+        "comparison": "==",
+        "compare_to": 0
+      },
+      "if_action": {
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:trigger_cooldown",
+            "power": "shape-shifter-curse:form_sika_deer_3_depth_scan_timer"
+          },
+          {
+            "type": "shape-shifter-curse:world_depth_pulse",
+            "shader": "shape-shifter-curse:depth_scan",
+            "duration": 32,
+            "range": 24,
+            "bientity_condition": {
+              "type": "apoli:target_condition",
+              "condition": { "type": "apoli:living" }
+            },
+            "bientity_action": {
+              "type": "shape-shifter-curse:show_entity_marker",
+              "slot": [1, 2],
+              "ticks": 60
+            }
+          }
+        ]
+      }
+    }
+  }
+}

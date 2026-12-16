@@ -1,0 +1,14 @@
+{
+  "type": "apoli:modify_attribute",
+  "attribute": "minecraft:generic.attack_damage",
+  "modifier": {
+    "operation": "add_base_late",
+    "value": 10
+  },
+  "condition": {
+    "type": "shape-shifter-curse:mana_compare",
+    "mana_type": "shape-shifter-curse:sika_deer_courage",
+    "comparison": ">",
+    "compare_to": 50.0
+  }
+}

@@ -2098,7 +2098,6 @@
   "message.shape-shifter-curse.form_color_data": "[%s] shared a form color data (click to copy)",
   "message.shape-shifter-curse.select_form_ui.target_name": "Игрок: %s",
   "message.shape-shifter-curse.select_form_ui.target_uuid": "[ %s ]",
-  "message.shapeShifterCurseFabric.authing": "The server is requesting authentication data. This typically occurs when first joining the world (it may also be caused by a bug where a counter wasn't reset, triggering this message on login). If this prompt appears during gameplay, be cautious – the server-side JAR file may have been tampered with. Total requests: %s",
 
   "power.origins.vegetarian.name": [
     "вегетарианец"
@@ -2117,6 +2116,12 @@
   ],
   "power.shape-shifter-curse.form_vegetarian.name": [
     "вегетарианец"
+  ],
+  "power.shape-shifter-curse.no_saddle_riding.description": [
+    "Ты не можешь ездить на животных, которым нужно седло. Ламы, лодки и вагонетки по-прежнему доступны."
+  ],
+  "power.shape-shifter-curse.no_saddle_riding.name": [
+    "Не в седле"
   ],
   "power.shape-shifter-curse.no_shield.description": [
     "Ваши лапы не могут удержать тяжёлый щит."
@@ -2263,5 +2268,426 @@
   ],
   "codex.form.shape-shifter-curse.snow_fox_3_sub_marbled_polecat.name": [
     "Перевязка (подформа)"
-  ]
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.title": {
+    "text": "",
+    "extra": [
+      "Проклятие уже изменило твоё тело. ",
+      {
+        "text": "Запах свежей травы",
+        "color": "#aa00aa"
+      },
+      " притягивает тебя сильнее прежнего."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_0.equip": [
+    "Нет"
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.appearance": [
+    "Кажется, ты слышишь смутный голос, но он неуловим. В нынешнем облике тебе пока не удаётся его различить.\nНа голове появились два заметных бугорка.\nНа теле выросла короткая шерсть с белыми пятнышками.\nПока что от неё, кажется, только немного чешется кожа."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.pros": {
+    "text": "",
+    "extra": [
+      "Ты бегаешь немного быстрее.\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
+      {
+        "text": "Правой кнопкой мыши",
+        "color": "#4a7298"
+      },
+      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_0.cons": [
+    "Твоё тело, похоже, уже хуже переваривает мясо. Оно утоляет меньше голода."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.instincts": [
+    "Вдруг захотелось попробовать растения, что растут прямо перед тобой. Может, не так уж трудно с этим смириться…"
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_1.title": [
+    "Новое телосложение придаёт тебе сил.\nНо робкая, настороженная натура оленя делает твоё тело чувствительнее."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_1.equip": {
+    "text": "",
+    "extra": [
+      "[",
+      {
+        "text": "Душистый узелок",
+        "color": "#006600"
+      },
+      "]"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_1.appearance": {
+    "text": "",
+    "extra": [
+      "Та сила природы стала ближе. Ты чувствуешь, как тебя ",
+      {
+        "text": "зовёт лес",
+        "color": "#aa00aa"
+      },
+      ", и твоя внешность меняется всё заметнее.\nБугорки на голове превратились в короткие жёлто-оранжевые рожки, покрытые бархатом.\nПальцы рук и ног начинают роговеть. Ногти уже целиком покрывают их кончики, и от этого ещё сильнее хочется бежать.\nУши вытянулись, а у копчика появился мягкий мясистый отросток.\nБольшая часть тела покрылась короткой шерстью в белых пятнышках."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_1.pros": {
+    "text": "",
+    "extra": [
+      "Копыта позволяют быстрее бегать и выше прыгать на бегу. Когда запас храбрости ",
+      {
+        "text": "выше 1/2",
+        "color": "#4a7298"
+      },
+      ", твои удары тоже становятся сильнее.\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
+      {
+        "text": "Правой кнопкой мыши",
+        "color": "#4a7298"
+      },
+      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты.\nГлаза изменились: в ",
+      {
+        "text": "лунном свете",
+        "color": "#4a7298"
+      },
+      " ты теперь видишь отчётливо."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_1.cons": {
+    "text": "",
+    "extra": [
+      "Шлем нестерпимо давит на нежные рога в бархате.\nТвоё тело, похоже, уже хуже переваривает мясо. Оно утоляет меньше голода.\nТвой резкий звериный запах будоражит хищников. ",
+      {
+        "text": "Волки, шакалы и белые медведи",
+        "color": "#aa0000"
+      },
+      " нападают первыми, а пока они тебя преследуют, храбрость постепенно убывает.\nКогда храбрость падает ",
+      {
+        "text": "ниже 1/20",
+        "color": "#aa0000"
+      },
+      ", страх переходит в панику: ты получаешь ",
+      {
+        "text": "Слабость I",
+        "color": "#aa0000"
+      },
+      " и ",
+      {
+        "text": "Скорость I",
+        "color": "#aa0000"
+      },
+      "."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_1.instincts": [
+    "Свежей травы хочется всё сильнее.\nНовое тело так и тянет бежать по лесу.\nЧужие звериные инстинкты всё сильнее влияют на твои мысли. Может, стоит попытаться им сопротивляться."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_2.title": [
+    "Теперь ты из семейства парнокопытных. От душистого запаха свежей травы у тебя текут слюнки."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_2.equip": {
+    "text": "",
+    "extra": [
+      "[",
+      {
+        "text": "Светящаяся подвеска на рога",
+        "color": "#006600"
+      },
+      "][",
+      {
+        "text": "Душистый узелок",
+        "color": "#006600"
+      },
+      "]"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_2.appearance": [
+    "Во сне ты стоишь на лугу. Вокруг звенят высокие крики: стадо приветствует новорождённого сородича. Твоё тело уже почти оленье, а дух оленьего бога внушает тебе глубокое, инстинктивное отвращение к запаху мяса.\nУши вытянулись ещё больше и изнутри густо поросли белым пухом.\nИз-за огромных рогов на голове тебе приходится заново учиться держать равновесие.\nЛицо вытянулось вперёд, образовав длинную морду. Ты чуешь запах опасных существ поблизости.\nПальцы превратились в твёрдые гладкие роговые башмаки копыт. Кости ног изогнулись назад, ноги стали крепче и оканчиваются раздвоенными копытами.\nВсё тело покрывает великолепная коричневая шерсть в пятнах."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_2.pros": {
+    "text": "",
+    "extra": [
+      "На бегу ты движешься быстрее и прыгаешь выше.\nКопыта защищают от ожогов на магмовых блоках. Когда запас храбрости ",
+      {
+        "text": "выше 1/2",
+        "color": "#4a7298"
+      },
+      ", твои удары становятся сильнее.\nОленья выносливость помогает тебе быстрее восстанавливаться. Скорость восстановления здоровья составляет ",
+      {
+        "text": "половину от скорости «Регенерации I»",
+        "color": "#4a7298"
+      },
+      ".\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
+      {
+        "text": "Правой кнопкой мыши",
+        "color": "#4a7298"
+      },
+      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты.\nГлаза изменились: в ",
+      {
+        "text": "лунном свете",
+        "color": "#4a7298"
+      },
+      " ты теперь видишь отчётливо.\nНажми ",
+      {
+        "text": "клавишу способности 1",
+        "color": "#4a7298"
+      },
+      ", чтобы включить или выключить сканирование. Каждые 3 секунды оно обнаруживает хищников и некоторых других существ в радиусе 24 блоков."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_2.cons": {
+    "text": "",
+    "extra": [
+      "Из-за рогов и копыт ты больше не можешь носить шлем, поножи и ботинки.\nПередние копыта почти не способны хватать. Ты больше не можешь взбираться по ",
+      {
+        "text": "лестницам и лианам",
+        "color": "#aa0000"
+      },
+      ".\nХищники пугают тебя сильнее прежнего. За тобой будет охотиться больше волков; в панике Слабость становится сильнее, а в темноте храбрость тоже понемногу убывает.\nГладкие копыта почти не цепляются за лёд.\nИз-за горизонтальных зрачков трудно целиться.\nКоренные зубы не могут разжевать мясо. Тебя ",
+      {
+        "text": "мутит",
+        "color": "#aa0000"
+      },
+      " даже от его запаха."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_2.instincts": {
+    "text": "",
+    "extra": [
+      "Инстинкты больше не тревожат тебя. Они уже неотделимы от тебя.\nГлубоко внутри что-то едва заметно шевельнулось: перемены в твоём теле ещё не завершились.\nДоза ",
+      {
+        "text": "эхо-катализатора",
+        "color": "#aa00aa"
+      },
+      " может перевести превращение на следующую стадию… но перемена, скорее всего, окажется необратимой.\nТы ведь не всерьёз об этом думаешь?"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_3.title": [
+    "Теперь тебе лучше быть настороже: берегись хищников."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_3.equip": {
+    "text": "",
+    "extra": [
+      "[",
+      {
+        "text": "Шипастое кольцо на рога",
+        "color": "#006600"
+      },
+      "][",
+      {
+        "text": "Светящаяся подвеска на рога",
+        "color": "#006600"
+      },
+      "][",
+      {
+        "text": "Душистый узелок",
+        "color": "#006600"
+      },
+      "]"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_3.appearance": [
+    "Олений дух помог тебе принять судьбу, к которой вели инстинкты, и даровал совершенное тело — ты прекрасный пятнистый олень.\nДлинные стройные передние копыта и крепкие задние ноги, созданные для бега, короткая коричневая шерсть в белых пятнах, огромные роскошные рога и длинная шея, с которой так удобно щипать зелень… всё это придаёт тебе изящество."
+  ],
+  "codex.form.shape-shifter-curse.sika_deer_3.pros": {
+    "text": "",
+    "extra": [
+      "Благодаря новому телосложению ты бегаешь гораздо быстрее и прыгаешь на бегу заметно выше.\nКогда запас храбрости ",
+      {
+        "text": "выше 1/2",
+        "color": "#4a7298"
+      },
+      ", ты можешь собрать силы и нанести передними копытами мощный удар с большим уроном.\nОленье телосложение прибавляет тебе жизненных сил и ускоряет восстановление. Скорость восстановления здоровья составляет ",
+      {
+        "text": "половину от скорости «Регенерации I»",
+        "color": "#4a7298"
+      },
+      ".\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
+      {
+        "text": "Правой кнопкой мыши",
+        "color": "#4a7298"
+      },
+      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты.\nГлаза изменились: в ",
+      {
+        "text": "лунном свете",
+        "color": "#4a7298"
+      },
+      " ты теперь видишь отчётливо.\nНажми ",
+      {
+        "text": "клавишу способности 1",
+        "color": "#4a7298"
+      },
+      ", чтобы включить или выключить сканирование. Каждые 3 секунды оно обнаруживает хищников и некоторых других существ в радиусе 24 блоков.\nУдерживай ",
+      {
+        "text": "клавишу способности 2",
+        "color": "#4a7298"
+      },
+      ", чтобы прикрыться крепкими рогами как щитом. Пока ты отражаешь ими урон, храбрость непрерывно расходуется. Даже топор не собьёт эту защиту, а успешный блок вернёт ",
+      {
+        "text": "10 единиц храбрости",
+        "color": "#4a7298"
+      },
+      ".\nБлагодаря длинным ногам с копытами ты теперь в любой момент можешь шагнуть на целый блок вверх, а магмовые блоки тебя не обжигают."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_3.cons": {
+    "text": "",
+    "extra": [
+      "Когда храбрости ",
+      {
+        "text": "меньше 1/20",
+        "color": "#aa0000"
+      },
+      ", ты получаешь ",
+      {
+        "text": "Слабость II",
+        "color": "#aa0000"
+      },
+      " и ",
+      {
+        "text": "Скорость I",
+        "color": "#aa0000"
+      },
+      " и ",
+      {
+        "text": "не можешь есть",
+        "color": "#aa0000"
+      },
+      ".\nИз-за ног с копытами ты не можешь ездить на животных, которым нужно седло, и ни на одну часть тела не подходит броня. Поэтому падение, при котором пострадают ноги, для тебя особенно опасно. Передние копыта больше не могут хватать — о лазании остаётся только мечтать.\nГладкие копыта почти не цепляются за лёд.\nИз-за горизонтальных зрачков трудно целиться.\nМясо больше не даёт тебе сил. Тело разучилось его переваривать, и даже от одного запаха тебя ",
+      {
+        "text": "мутит",
+        "color": "#aa0000"
+      },
+      "."
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_3.instincts": {
+    "text": "",
+    "extra": [
+      "Заглянув в себя, ты чувствуешь: магия, прежде менявшаяся внутри тебя, обрела новое устойчивое состояние. Даже ",
+      {
+        "text": "Проклятая луна",
+        "color": "#aa00aa"
+      },
+      " не в силах хоть немного его поколебать.\nТвой облик изменился ",
+      {
+        "text": "навсегда",
+        "color": "#aa00aa"
+      },
+      "."
+    ]
+  },
+  "entity.shape-shifter-curse.t_deer": "Дух проклятого оленьего божества",
+  "item.shape-shifter-curse.custom_deer_spawn_egg": "Яйцо призыва духа проклятого оленьего божества",
+  "dialog.shape-shifter-curse.deer_offer": "Заблудший оборотень, желаешь ли ты вступить в великий олений род и принять нашу благородную травоядную природу?",
+  "dialog.shape-shifter-curse.deer_accept": "По своей воле принимаю…",
+  "item.shape-shifter-curse.fragrant_knot": "Душистый узелок",
+  "item.shape-shifter-curse.fragrant_knot.tooltip": "[Форма оленя] Дикие волки и белые медведи замечают тебя с 8 блоков вместо 16.",
+  "item.shape-shifter-curse.glow_antler_pendant": "Светящаяся подвеска на рога",
+  "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[Форма оленя] Снижает потерю храбрости в темноте с 1,5 до 0,6 в секунду.",
+  "codex.form.shape-shifter-curse.sika_deer_0.name": "Форма пятнистого оленя (начальная фаза)",
+  "origin.shape-shifter-curse.form_sika_deer_0.name": "Форма пятнистого оленя (начальная фаза)",
+  "origin.shape-shifter-curse.form_sika_deer_0.description": "Проклятие уже изменило твоё тело. Запах свежей травы притягивает тебя сильнее прежнего.",
+  "shape-shifter-curse.form_sika_deer_0.model_name": "Форма пятнистого оленя (начальная фаза)",
+  "codex.form.shape-shifter-curse.sika_deer_1.name": "Форма пятнистого оленя (фаза 1)",
+  "origin.shape-shifter-curse.form_sika_deer_1.name": "Форма пятнистого оленя (фаза 1)",
+  "origin.shape-shifter-curse.form_sika_deer_1.description": "Новое телосложение придаёт тебе сил.\nНо робкая, настороженная натура оленя делает твоё тело чувствительнее.",
+  "shape-shifter-curse.form_sika_deer_1.model_name": "Форма пятнистого оленя (фаза 1)",
+  "codex.form.shape-shifter-curse.sika_deer_2.name": "Форма пятнистого оленя (фаза 2)",
+  "origin.shape-shifter-curse.form_sika_deer_2.name": "Форма пятнистого оленя (фаза 2)",
+  "origin.shape-shifter-curse.form_sika_deer_2.description": "Теперь ты из семейства парнокопытных. От душистого запаха свежей травы у тебя текут слюнки.",
+  "shape-shifter-curse.form_sika_deer_2.model_name": "Форма пятнистого оленя (фаза 2)",
+  "codex.form.shape-shifter-curse.sika_deer_3.name": "Форма пятнистого оленя (постоянная фаза)",
+  "origin.shape-shifter-curse.form_sika_deer_3.name": "Форма пятнистого оленя (постоянная фаза)",
+  "origin.shape-shifter-curse.form_sika_deer_3.description": "Теперь тебе лучше быть настороже: берегись хищников.",
+  "shape-shifter-curse.form_sika_deer_3.model_name": "Форма пятнистого оленя (постоянная фаза)",
+  "item.minecraft.potion.effect.to_sika_deer_0_potion": "Зелье проклятия пятнистого оленя",
+  "item.minecraft.splash_potion.effect.to_sika_deer_0_potion": "Взрывное зелье проклятия пятнистого оленя",
+  "item.minecraft.lingering_potion.effect.to_sika_deer_0_potion": "Туманное зелье проклятия пятнистого оленя",
+  "item.minecraft.tipped_arrow.effect.to_sika_deer_0_potion": "Стрела проклятия пятнистого оленя",
+  "effect.shape-shifter-curse.to_sika_deer_0_potion": "Проклятие пятнистого оленя",
+  "effect.shape-shifter-curse.to_sika_deer_0_effect": "Проклятие пятнистого оленя",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.name": "На выпасе",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 1 ед. сытости без насыщения. За раз прибавляется 0,06 инстинкта. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.name": "Съедобная зелень",
+  "power.shape-shifter-curse.form_sika_deer_0_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 1 ед. сытости без насыщения. За раз прибавляется 0,06 инстинкта. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием блоков — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.name": "Лёгкий шаг",
+  "power.shape-shifter-curse.form_sika_deer_0_sprint_speed.description": "Скорость бега выше на 10%.",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_fear.name": "Паника",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость I и Скорость I на 20 с.",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.name": "Удар копытом",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 6 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.name": "На выпасе",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 1 ед. сытости и 1 ед. насыщения. За раз прибавляется 0,06 инстинкта. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.name": "Съедобная зелень",
+  "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 1 ед. сытости и 1 ед. насыщения. За раз прибавляется 0,06 инстинкта. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием блоков — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.name": "Бег по лесу",
+  "power.shape-shifter-curse.form_sika_deer_1_instinct_forest_sprint.description": "Бег по лесу повышает инстинкт. Джунгли не считаются.",
+  "power.shape-shifter-curse.form_sika_deer_1_jump_high.name": "Олений прыжок",
+  "power.shape-shifter-curse.form_sika_deer_1_jump_high.description": "Высота прыжка на бегу выше на 25%.",
+  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.name": "Тяжёлые удары",
+  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.description": "Скорость атаки фиксируется на 2.0.",
+  "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.name": "Лёгкий шаг",
+  "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.description": "Скорость бега выше на 20%.",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_fear.name": "Паника",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость II и Скорость I на 20 с.",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Удар копытом",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 8 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Страх темноты",
+  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "В Верхнем мире при освещении ниже 4 и отсутствии небесного света восстановление прекращается. Ты теряешь 1,5 храбрости в секунду, а с подвеской на рогах — 0,6.",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "На выпасе",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 1 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "Съедобная зелень",
+  "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 1 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием блоков — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_2_jump_high.name": "Олений прыжок",
+  "power.shape-shifter-curse.form_sika_deer_2_jump_high.description": "Высота прыжка на бегу выше на 50%.",
+  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.name": "Тяжёлые удары",
+  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.description": "Скорость атаки фиксируется на 1.6.",
+  "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Разбег",
+  "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "За 1 с скорость бега возрастает со 120% до 140%. При выходе из бега разгон сбрасывается.",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Защита рогами",
+  "power.shape-shifter-curse.form_sika_deer_3_antler_block.description": "При храбрости выше 25 удерживай клавишу способности 2, чтобы отражать атаки спереди. Во время защиты храбрость не восстанавливается сама, скорость снижается на 75%, а расход храбрости составляет 8 в секунду. Каждый успешный блок возвращает 10 храбрости. Топор не сбивает защиту.",
+  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.name": "Волна обнаружения",
+  "power.shape-shifter-curse.form_sika_deer_3_depth_scan.description": "Нажми клавишу способности 1, чтобы включить или выключить сканирование. Первая волна расходится на 24 блока сразу, следующие — каждые 3 секунды. Волна на 3 секунды позволяет видеть сквозь стены хищников и некоторых других существ.",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Паника",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость II и Скорость I на 20 с. В этом состоянии ты не можешь есть.",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.name": "Удар копытом",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 10 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "На выпасе",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Съедобная зелень",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием блоков — 1 с.",
+  "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "Уязвимые ноги",
+  "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "Из высоты падения вычитается 2,25 блока, затем полученный урон удваивается.",
+  "power.shape-shifter-curse.form_sika_deer_3_health.name": "Крепкое сложение",
+  "power.shape-shifter-curse.form_sika_deer_3_health.description": "Максимум здоровья выше на 4 ед., всего 12 сердец.",
+  "power.shape-shifter-curse.form_sika_deer_3_jump_high.name": "Олений прыжок",
+  "power.shape-shifter-curse.form_sika_deer_3_jump_high.description": "Высота прыжка на бегу выше на 100%.",
+  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.name": "Тяжёлые удары",
+  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.description": "Скорость атаки фиксируется на 1.2.",
+  "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.name": "Разбег",
+  "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.description": "За 2 с скорость бега возрастает со 120% до 200%. При выходе из бега разгон сбрасывается.",
+  "power.shape-shifter-curse.form_sika_deer_3_step_height.name": "Широкий шаг",
+  "power.shape-shifter-curse.form_sika_deer_3_step_height.description": "Можно без прыжка шагнуть на целый блок вверх.",
+  "power.shape-shifter-curse.form_sika_deer_brave_bar.name": "Храбрость",
+  "power.shape-shifter-curse.form_sika_deer_brave_bar.description": "Запас храбрости — от 0 до 100. От него зависят паника и сила ответных ударов.",
+  "power.shape-shifter-curse.form_sika_deer_forbid_meat.name": "Отвращение к мясу",
+  "power.shape-shifter-curse.form_sika_deer_forbid_meat.description": "Ты не можешь есть мясо. Если держать его в основной руке, появляется тошнота.",
+  "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.name": "Скользкие копыта",
+  "power.shape-shifter-curse.form_sika_deer_ice_slipperiness.description": "Копыта скользят по льду, и поворачивать трудно.",
+  "power.shape-shifter-curse.form_sika_deer_night_vision.name": "Лунное зрение",
+  "power.shape-shifter-curse.form_sika_deer_night_vision.description": "Ночью ты хорошо видишь под открытым небом и под листвой, если только она закрывает небо и находится не выше 16 блоков над головой. Ночное зрение включается или выключается через 5 секунд после устойчивой смены условий.",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.name": "Под натиском хищников",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Каждый преследующий хищник отнимает 5 храбрости в секунду. Храбрость восстанавливается на 5 в секунду, кроме случаев, когда тебя преследуют, ты в темноте или защищаешься рогами.",
+  "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Запах добычи",
+  "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Дикие волки и белые медведи выслеживают тебя. Душистый узелок сокращает дальность обнаружения.",
+  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Волки на охоте",
+  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов постепенно растёт. Как только в этом радиусе появляется хищник, вероятность падает до нуля.",
+  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.name": "Волки на охоте",
+  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов растёт быстрее, чем на предыдущей стадии. Как только в этом радиусе появляется хищник, вероятность падает до нуля.",
+  "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.name": "Горизонтальные зрачки",
+  "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "Разброс выстрелов больше, а точность ниже.",
+  "power.shape-shifter-curse.form_sika_deer_regeneration.name": "Оленья выносливость",
+  "power.shape-shifter-curse.form_sika_deer_regeneration.description": "Каждые 5 секунд ты восстанавливаешь 1 единицу здоровья (половину сердца).",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.name": "Голос оленя",
+  "power.shape-shifter-curse.form_sika_deer_sound_key.description": "Нажми клавишу «Издать звук», чтобы подать голос. Если включены случайные звуки формы, ты иногда подаёшь голос и без нажатия клавиши.",
+  "subtitles.shape-shifter-curse.sika_deer_sound": "Пятнистый олень подаёт голос",
+  "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.name": "Вкус к зелени",
+  "power.shape-shifter-curse.form_sika_deer_vegetarian_food_up_half.description": "Пища без мяса получает половину обычного бонуса травоядных."
 }

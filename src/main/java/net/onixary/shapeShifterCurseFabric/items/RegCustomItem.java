@@ -70,6 +70,8 @@ public class RegCustomItem {
     public static final Item AMULET_BRACELET = register("amulet_bracelet", new AmuletBraceletTrinket(new AmuletBraceletTrinket.Settings()));
     public static final Item ATTACH_HOOK = register("attach_hook", new AttachHookTrinket(new AttachHookTrinket.Settings()));
     public static final Item CHARM_OF_HOLLOW_FANG = register("charm_of_hollow_fang", new CharmOfHollowFangTrinket(new CharmOfHollowFangTrinket.Settings()));
+    public static final Item FRAGRANT_KNOT = register("fragrant_knot", new FormTrinket(new Item.Settings()));
+    public static final Item GLOW_ANTLER_PENDANT = register("glow_antler_pendant", new FormTrinket(new Item.Settings()));
     public static final Item CHARM_OF_NIGHT_CRYSTAL = register("charm_of_night_crystal", new CharmOfNightCrystalTrinket(new CharmOfNightCrystalTrinket.Settings()));
     public static final Item CHARM_OF_REVERSE_THERMOMETER = register("charm_of_reverse_thermometer", new CharmOfReverseThermometerTrinket(new CharmOfReverseThermometerTrinket.Settings()));
     public static final Item COLLAR_OF_TENSION = register("collar_of_tension", new CollarOfTensionTrinket(new CollarOfTensionTrinket.Settings()));
@@ -177,6 +179,8 @@ public class RegCustomItem {
                 entries.add(ATTACH_HOOK);
                 entries.add(BOTTLED_SNOWFALL);
                 entries.add(CHARM_OF_HOLLOW_FANG);
+                entries.add(FRAGRANT_KNOT);
+                entries.add(GLOW_ANTLER_PENDANT);
                 entries.add(CHARM_OF_NIGHT_CRYSTAL);
                 entries.add(CHARM_OF_REVERSE_THERMOMETER);
                 entries.add(COLLAR_OF_TENSION);
@@ -239,6 +243,7 @@ public class RegCustomItem {
                         RegCustomPotions.SNOW_FOX_FORM_POTION,
                         RegCustomPotions.ANUBIS_WOLF_FORM_POTION,
                         RegCustomPotions.SPIDER_FORM_POTION,
+                        RegCustomPotions.SIKA_DEER_FORM_POTION,
                         RegCustomPotions.ALLEY_FORM_POTION,
                         RegCustomPotions.FERAL_CAT_FORM_POTION,
                         RegCustomPotions.CUSTOM_STATUE_FORM_POTION,
