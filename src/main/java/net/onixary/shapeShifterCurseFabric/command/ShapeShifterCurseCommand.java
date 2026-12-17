@@ -30,8 +30,7 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.status_effects.attachment.EffectManager;
 import net.onixary.shapeShifterCurseFabric.util.FormColorData;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
-import net.onixary.shapeShifterCurseFabric.util.SuperUserUtils;
-import net.onixary.shapeShifterCurseFabric.util.Verify.DebuggerUtils;
+// import net.onixary.shapeShifterCurseFabric.util.SuperUserUtils;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -137,6 +136,7 @@ public class ShapeShifterCurseCommand {
                                         )
                                 )
                         )
+                        /*
                         .then(literal("debug")
                                 .then(literal("dev_command").executes(ShapeShifterCurseCommand::devCommand))
                                 .then(literal("clear_player_form_data")
@@ -175,6 +175,7 @@ public class ShapeShifterCurseCommand {
                         .then(literal("patron_info").requires(cs -> cs.hasPermissionLevel(0))
                                 .executes(ShapeShifterCurseCommand::logPatronInfo)
                         )
+                         */
                         .then(literal("form_color").requires(cs -> cs.hasPermissionLevel(0))
                                 .then(literal("menu").executes(ShapeShifterCurseCommand::FC_Menu))
                                 .then(literal("save")
@@ -410,6 +411,7 @@ public class ShapeShifterCurseCommand {
         }
     }
 
+    /*
     private static int logPatronInfo(CommandContext<ServerCommandSource> commandContext) {
         // try {
         //     ServerPlayerEntity player = commandContext.getSource().getPlayer();
@@ -442,6 +444,7 @@ public class ShapeShifterCurseCommand {
         player.sendMessage(Text.literal(message.toString()), false);
         return 1;
     }
+    */
 
     // private static int logPatronInfo(CommandContext<ServerCommandSource> commandContext) {
     //     if (!PatronUtils.EnablePatronFeature) {
@@ -502,6 +505,7 @@ public class ShapeShifterCurseCommand {
         return 1;
     }
 
+    /*
     private static int devCommand(CommandContext<ServerCommandSource> commandContext) {
         ServerPlayerEntity player = commandContext.getSource().getPlayer();
         if (!DebuggerUtils.canExecute(commandContext, player, 1)) {
@@ -580,6 +584,7 @@ public class ShapeShifterCurseCommand {
         commandContext.getSource().sendFeedback(() -> {return Text.translatable("command.shape_shifter_curse.mana_data_cleared");}, false);
         return 1;
     }
+     */
 
     private static int FC_Menu(CommandContext<ServerCommandSource> commandContext) throws CommandSyntaxException {
         ServerPlayerEntity player = commandContext.getSource().getPlayer();
@@ -727,6 +732,7 @@ public class ShapeShifterCurseCommand {
         return 0;
     }
 
+    /*
     private static int SU_Command(CommandContext<ServerCommandSource> commandContext) throws CommandSyntaxException {
         // 需要开启配置后才能使用 毕竟如果还允许权限2 那么就能实现提权了
         ServerPlayerEntity player = commandContext.getSource().getPlayer();
@@ -775,4 +781,5 @@ public class ShapeShifterCurseCommand {
         }
         return 1;
     }
+     */
 }

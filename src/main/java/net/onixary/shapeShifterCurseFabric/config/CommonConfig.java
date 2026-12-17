@@ -79,6 +79,7 @@ public class CommonConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean witchPotionForPreBook = false;
 
+    /*
     @ConfigEntry.Category("Patron")
     @ConfigEntry.Gui.Tooltip
     public boolean enablePatronFormSystem = true;
@@ -106,6 +107,7 @@ public class CommonConfig implements ConfigData {
     @ConfigEntry.Category("Patron")
     @ConfigEntry.Gui.Tooltip
     public int CheckUpdateInterval = 60 * 60 * 24;
+    */
 
     // 开发用
     // @ConfigEntry.Category("InDevelopment")

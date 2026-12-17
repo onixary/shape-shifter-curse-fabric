@@ -36,10 +36,9 @@ import net.onixary.shapeShifterCurseFabric.util.FormColorData;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import net.onixary.shapeShifterCurseFabric.util.Interface.IJumpController;
 import net.onixary.shapeShifterCurseFabric.util.Interface.IMoveController;
-import net.onixary.shapeShifterCurseFabric.util.SuperUserUtils;
+// import net.onixary.shapeShifterCurseFabric.util.SuperUserUtils;
 import net.onixary.shapeShifterCurseFabric.util.util.cost.ICost;
 import org.jetbrains.annotations.Nullable;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -90,14 +89,14 @@ public class ModPacketsS2C {
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.LOGIN_PACKET, ModPacketsS2C::onPlayerConnectServer);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.ACTIVE_VIRTUAL_TOTEM, ModPacketsS2C::receiveActiveVirtualTotem);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.UPDATE_POWER_ANIM_DATA_TO_CLIENT, ModPacketsS2C::receivePowerAnimationData);
-        ClientPlayNetworking.registerGlobalReceiver(ModPackets.OLD_UPDATE_PATRON_LEVEL, ModPacketsS2C::receiveOldUpdatePatronLevel);
-        ClientPlayNetworking.registerGlobalReceiver(ModPackets.OLD_OPEN_PATRON_FORM_SELECT_MENU, ModPacketsS2C::receiveOldOpenPatronFormSelectMenu);
+        // ClientPlayNetworking.registerGlobalReceiver(ModPackets.OLD_UPDATE_PATRON_LEVEL, ModPacketsS2C::receiveOldUpdatePatronLevel);
+        // ClientPlayNetworking.registerGlobalReceiver(ModPackets.OLD_OPEN_PATRON_FORM_SELECT_MENU, ModPacketsS2C::receiveOldOpenPatronFormSelectMenu);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_FORM_SELECT_MENU, ModPacketsS2C::receiveOpenFormSelectMenu);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_NO_JUMP_TICK, ModPacketsS2C::receiveSetNoJumpTick);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_NO_MOVE_TICK, ModPacketsS2C::receiveSetNoMoveTick);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_FORM_COLOR_SELECT_MENU, ModPacketsS2C::receiveOpenFCSMenu);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.MODIFY_FCD_DATA, ModPacketsS2C::receiveModifyFCDData);
-        ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_SUPER_USER_LEVEL, ModPacketsS2C::receiveSetSuperUserLevel);
+        // ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_SUPER_USER_LEVEL, ModPacketsS2C::receiveSetSuperUserLevel);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_PERK_AVAILABILITY, ModPacketsS2C::receivePerkAvailability);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_PERK_DATA, ModPacketsS2C::receivePerkData);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_FORM_UPGRADE_MENU, ModPacketsS2C::receiveOpenFormUpgradeMenu);
@@ -414,25 +413,25 @@ public class ModPacketsS2C {
         ClientPlayNetworking.send(REQUEST_POWER_ANIM_DATA, buf);
     }
 
-    public static void receiveOldUpdatePatronLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        int PairCount = buf.readInt();
-        HashMap<UUID, Integer> map = new HashMap<>();
-        for (int i = 0; i < PairCount; i++) {
-            UUID uuid = buf.readUuid();
-            int level = buf.readInt();
-            map.put(uuid, level);
-        }
-        client.execute(() -> {
-            PatronUtils.ApplyPatronLevel(map);
-        });
-    }
+    // public static void receiveOldUpdatePatronLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
+    //     int PairCount = buf.readInt();
+    //     HashMap<UUID, Integer> map = new HashMap<>();
+    //     for (int i = 0; i < PairCount; i++) {
+    //         UUID uuid = buf.readUuid();
+    //         int level = buf.readInt();
+    //         map.put(uuid, level);
+    //     }
+    //     client.execute(() -> {
+    //         PatronUtils.ApplyPatronLevel(map);
+    //     });
+    // }
 
-    public static void receiveOldOpenPatronFormSelectMenu(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        client.execute(() -> {
-            Screen screen = new OldPatronFormSelectScreen(Text.literal("PatronFromSelectScreen"), client.player);
-            client.setScreen(screen);
-        });
-    }
+    // public static void receiveOldOpenPatronFormSelectMenu(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
+    //     client.execute(() -> {
+    //         Screen screen = new OldPatronFormSelectScreen(Text.literal("PatronFromSelectScreen"), client.player);
+    //         client.setScreen(screen);
+    //     });
+    // }
 
     public static void receiveOpenFormSelectMenu(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
         String targetName = buf.readString();
@@ -443,11 +442,11 @@ public class ModPacketsS2C {
         });
     }
 
-    public static void sendOldSetPatronForm(Identifier formID) {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeIdentifier(formID);
-        ClientPlayNetworking.send(OLD_SET_PATRON_FORM, buf);
-    }
+    // public static void sendOldSetPatronForm(Identifier formID) {
+    //     PacketByteBuf buf = PacketByteBufs.create();
+    //     buf.writeIdentifier(formID);
+    //     ClientPlayNetworking.send(OLD_SET_PATRON_FORM, buf);
+    // }
 
     public static void sendSetForm(Identifier formID, UUID target, boolean immediate) {
         PacketByteBuf buf = PacketByteBufs.create();
@@ -622,12 +621,12 @@ public class ModPacketsS2C {
         }
     }
 
-    private static void receiveSetSuperUserLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
-        int level = buf.readInt();
-        client.execute(() -> {
-            SuperUserUtils.setClientSULevel(level);
-        });
-    }
+    // private static void receiveSetSuperUserLevel(MinecraftClient client, ClientPlayNetworkHandler handler, PacketByteBuf buf, PacketSender responseSender) {
+    //     int level = buf.readInt();
+    //     client.execute(() -> {
+    //         SuperUserUtils.setClientSULevel(level);
+    //     });
+    // }
 
     public static void sendAddPerk(Identifier perkTreeID, Identifier perkID) {
         if (perkTreeID == null || perkID == null) {

@@ -24,6 +24,7 @@ import java.util.zip.ZipInputStream;
 
 import static net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric.commonConfig;
 
+/*
 public class PatronUtils {
     public static final boolean EnablePatronFeature = false;
 
@@ -353,3 +354,4 @@ public class PatronUtils {
         }
     }
 }
+*/

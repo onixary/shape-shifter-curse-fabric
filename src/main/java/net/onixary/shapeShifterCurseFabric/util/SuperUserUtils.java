@@ -8,6 +8,7 @@ import net.onixary.shapeShifterCurseFabric.util.util.CachedDataMap;
 
 import java.util.UUID;
 
+/*
 public class SuperUserUtils {
     // 用于在测试环境内使用命令 IDEA的服务器环境我之前用的是rcon给的OP 有点麻烦 还是加一个su命令吧 需要"enableDebugCommand==true"
     private static final CachedDataMap<UUID, PlayerEntity, Integer> superUserData = new CachedDataMap<>(player -> -1, Entity::getUuid);
@@ -40,3 +41,4 @@ public class SuperUserUtils {
         clientSuperUserLevel = level;
     }
 }
+*/

@@ -27,7 +27,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import org.jetbrains.annotations.Nullable;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
 import java.util.UUID;
 
@@ -97,10 +96,10 @@ public class ModPacketsC2S {
                 net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S::onUpdatePlayerCustomColor
         );
 
-        ServerPlayNetworking.registerGlobalReceiver(
-                OLD_SET_PATRON_FORM,
-                net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S::receiveSetPatronForm
-        );
+        // ServerPlayNetworking.registerGlobalReceiver(
+        //         OLD_SET_PATRON_FORM,
+        //         net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S::receiveSetPatronForm
+        // );
 
         ServerPlayNetworking.registerGlobalReceiver(
                 SET_FORM,
@@ -270,6 +269,7 @@ public class ModPacketsC2S {
         }
     }
 
+    /*
     private static void receiveSetPatronForm(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
         if (!PatronUtils.EnablePatronFeature) {
             ShapeShifterCurseFabric.LOGGER.error("Player {} tried to use patron form but patron feature is disabled", playerEntity.getDisplayName().getString());
@@ -314,6 +314,7 @@ public class ModPacketsC2S {
         }
         return;
     }
+     */
 
     private static void receiveAddPerk(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
         Identifier perkTreeId = packetByteBuf.readIdentifier();
