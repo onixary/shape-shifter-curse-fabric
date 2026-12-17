@@ -63,7 +63,7 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 
 	public static final FormColorData formColorData = new FormColorData();
 
-    public static long ticker = 0;
+	public static long ticker = 0;
 
 	public static MinecraftClient getClient() {
 		return MinecraftClient.getInstance();
