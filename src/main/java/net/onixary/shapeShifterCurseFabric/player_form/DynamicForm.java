@@ -16,6 +16,8 @@ import net.onixary.shapeShifterCurseFabric.mixin.accessor.PowerTypeRegistryAcces
 import net.onixary.shapeShifterCurseFabric.perk.RegPerks;
 import net.onixary.shapeShifterCurseFabric.player_animation.AnimationHolder;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AbstractAnimStateController;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
+import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateEnum;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
@@ -146,10 +148,21 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
 
     @Override
     public @Nullable AbstractAnimStateController getAnimStateController(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier animStateID) {
+        if (AnimStateEnum.isTransformState(animStateID)) {
+            AbstractAnimStateController controller = animStateControllerMap.get(animStateID);
+            return controller != null && isModelExist() ? controller : null;
+        }
         if (!this.isModelExist()) {
             return AnimUtils.EMPTY_CONTROLLER; // 如果未加载模型则不修改动画
         }
         return animStateControllerMap.getOrDefault(animStateID, defaultAnimStateController);
+    }
+
+    @Override
+    public @NotNull AbstractAnimStateController getTransformAnim(PlayerEntity player, AnimSystem.AnimSystemData data, boolean isTo) {
+        Identifier state = isTo ? AnimRegistries.ANIM_STATE_TRANSFORM_OUT : AnimRegistries.ANIM_STATE_TRANSFORM_IN;
+        AbstractAnimStateController controller = getAnimStateController(player, data, state);
+        return controller != null ? controller : ISubForm.super.getTransformAnim(player, data, isTo);
     }
 
     @Override

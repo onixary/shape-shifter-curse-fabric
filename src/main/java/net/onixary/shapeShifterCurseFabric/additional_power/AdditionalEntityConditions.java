@@ -8,6 +8,7 @@ import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataTypes;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registry;
@@ -122,9 +123,11 @@ public class AdditionalEntityConditions {
 
     private static boolean skyVisibleThroughLeaves(Entity entity, int maxHeight) {
         var world = entity.getWorld();
-        if (world.isSkyVisible(entity.getBlockPos())) return true;
-
         var pos = BlockPos.ofFloored(entity.getEyePos()).mutableCopy();
+        // 浸没由 Power 单独判断。眼睛露出水面时，可能仍在水方块的顶部空隙内。
+        if (world.isSkyVisible(pos) || (world.getBlockState(pos).isOf(Blocks.WATER) && world.isSkyVisible(pos.up()))) {
+            return true;
+        }
         // A leaf below a roof or inside a cave must not count as open sky.
         if (!world.isSkyVisible(pos.up(maxHeight + 1))) return false;
         boolean foundLeaves = false;

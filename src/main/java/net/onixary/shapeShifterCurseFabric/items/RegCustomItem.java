@@ -71,6 +71,7 @@ public class RegCustomItem {
     public static final Item CHARM_OF_HOLLOW_FANG = register("charm_of_hollow_fang", new CharmOfHollowFangTrinket(new CharmOfHollowFangTrinket.Settings()));
     public static final Item FRAGRANT_KNOT = register("fragrant_knot", new FormTrinket(new Item.Settings()));
     public static final Item GLOW_ANTLER_PENDANT = register("glow_antler_pendant", new FormTrinket(new Item.Settings()));
+    public static final Item THORN_ANTLER_RING = register("thorn_antler_ring", new FormTrinket(new Item.Settings()));
     public static final Item CHARM_OF_NIGHT_CRYSTAL = register("charm_of_night_crystal", new CharmOfNightCrystalTrinket(new CharmOfNightCrystalTrinket.Settings()));
     public static final Item CHARM_OF_REVERSE_THERMOMETER = register("charm_of_reverse_thermometer", new CharmOfReverseThermometerTrinket(new CharmOfReverseThermometerTrinket.Settings()));
     public static final Item COLLAR_OF_TENSION = register("collar_of_tension", new CollarOfTensionTrinket(new CollarOfTensionTrinket.Settings()));
@@ -180,6 +181,7 @@ public class RegCustomItem {
                 entries.add(CHARM_OF_HOLLOW_FANG);
                 entries.add(FRAGRANT_KNOT);
                 entries.add(GLOW_ANTLER_PENDANT);
+                entries.add(THORN_ANTLER_RING);
                 entries.add(CHARM_OF_NIGHT_CRYSTAL);
                 entries.add(CHARM_OF_REVERSE_THERMOMETER);
                 entries.add(COLLAR_OF_TENSION);

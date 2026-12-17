@@ -28,9 +28,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.TransformManager;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import org.jetbrains.annotations.Nullable;
 
-import net.minecraft.util.Hand;
-import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.ITMob;
-import net.onixary.shapeShifterCurseFabric.form_giving_custom_entity.deer.TransformativeDeerEntity;
 import java.util.UUID;
 
 import static net.onixary.shapeShifterCurseFabric.networking.ModPackets.*;
@@ -40,15 +37,6 @@ import static net.onixary.shapeShifterCurseFabric.networking.ModPackets.*;
 public class ModPacketsC2S {
 
     public static void register() {
-        ServerPlayNetworking.registerGlobalReceiver(ACCEPT_DEER_OFFER, (server, player, handler, buf, sender) -> {
-            int id = buf.readVarInt();
-            Hand hand = buf.readEnumConstant(Hand.class);
-            server.execute(() -> {
-                if (player.getWorld().getEntityById(id) instanceof TransformativeDeerEntity deer && deer.canOffer(player, hand)) {
-                    ITMob.applyStatusByChance(deer.getStatusChance(), player, deer.getStatusEffect());
-                }
-            });
-        });
         ServerPlayNetworking.registerGlobalReceiver(
                 ModPackets.VALIDATE_START_BOOK_BUTTON,
                 net.onixary.shapeShifterCurseFabric.networking.ModPacketsC2S::onPressStartBookButton);

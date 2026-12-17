@@ -26,6 +26,9 @@
 
   "animation_system": "shape-shifter-curse:default",
   "animation_system_config": {
+    "first_person_render": {
+      "use_bind_pose": true
+    },
     "extra_parts_map": {
       "neckMount": "neckMount",
       "LeftForeArm": "LeftForeArm",
@@ -65,6 +68,32 @@
       "eye": "eyeRoot",
       "open_scale": 1.0,
       "close_scale": 0.01
+    },
+    "parrot_pos": {
+      "l": {
+        "bind": "ik_head",
+        "offset": {
+          "pos_x": 2.65,
+          "pos_y": 32.1,
+          "pos_z": -4.1,
+          "rot_x": 0.0,
+          "rot_y": 0.28,
+          "rot_z": 0.0
+        },
+        "should_follow_head_rot": false
+      },
+      "r": {
+        "bind": "ik_head",
+        "offset": {
+          "pos_x": -2.65,
+          "pos_y": 32.1,
+          "pos_z": -4.1,
+          "rot_x": 0.0,
+          "rot_y": -0.28,
+          "rot_z": 0.0
+        },
+        "should_follow_head_rot": false
+      }
     }
   }
 }

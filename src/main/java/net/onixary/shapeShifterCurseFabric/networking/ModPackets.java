@@ -7,8 +7,6 @@ public class ModPackets {
     public static final Identifier SHOW_ENTITY_MARKER = ShapeShifterCurseFabric.identifier("show_entity_marker");
     public static final Identifier SHOW_TARGET_ENTITY_MARKER = ShapeShifterCurseFabric.identifier("show_target_entity_marker");
     public static final Identifier START_WORLD_DEPTH_PULSE = ShapeShifterCurseFabric.identifier("start_world_depth_pulse");
-    public static final Identifier DEER_OFFER = ShapeShifterCurseFabric.identifier("deer_offer");
-    public static final Identifier ACCEPT_DEER_OFFER = ShapeShifterCurseFabric.identifier("accept_deer_offer");
     public static final Identifier CHANNEL = new Identifier(ShapeShifterCurseFabric.MOD_ID, "main");
 
     public static final Identifier VALIDATE_START_BOOK_BUTTON = new Identifier(ShapeShifterCurseFabric.MOD_ID, "validate_start_book_button");

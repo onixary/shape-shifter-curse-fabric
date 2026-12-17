@@ -72,6 +72,10 @@ public class Form_SnowFox3_Sub_MarbledPolecat extends NormalSubForm {
             new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("weasel_elytra_fly"));
     public static final AnimUtils.AnimationHolderData ANIM_SLEEP =
             new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("weasel_sleep"));
+    public static final AnimUtils.AnimationHolderData ANIM_TRANSFORM_BEFORE =
+            new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("weasel_on_transform_before"));
+    public static final AnimUtils.AnimationHolderData ANIM_TRANSFORM_AFTER =
+            new AnimUtils.AnimationHolderData(ShapeShifterCurseFabric.identifier("weasel_on_transform_after"));
 
     public static final AbstractAnimStateController IDLE_CONTROLLER = new IdleStayAnimController(
             new WithSneakAnimController(ANIM_IDLE, ANIM_SNEAK_IDLE),  // 保留原潜行 idle
@@ -89,10 +93,17 @@ public class Form_SnowFox3_Sub_MarbledPolecat extends NormalSubForm {
     public static final AbstractAnimStateController CLIMB_CONTROLLER = new ClimbAnimController(ANIM_CLIMB_IDLE, ANIM_CLIMB);
     public static final AbstractAnimStateController FALL_FLYING_CONTROLLER = new OneAnimController(ANIM_ELYTRA_FLY);
     public static final AbstractAnimStateController SLEEP_CONTROLLER = new OneAnimController(ANIM_SLEEP);
+    public static final AbstractAnimStateController TRANSFORM_BEFORE_CONTROLLER = new OneAnimController(ANIM_TRANSFORM_BEFORE);
+    public static final AbstractAnimStateController TRANSFORM_AFTER_CONTROLLER = new OneAnimController(ANIM_TRANSFORM_AFTER);
 
+    @Override
+    public @NotNull AbstractAnimStateController getTransformAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, boolean isTo) {
+        return isTo ? TRANSFORM_AFTER_CONTROLLER : TRANSFORM_BEFORE_CONTROLLER;
+    }
 
     @Override
     public @Nullable AbstractAnimStateController getAnimStateController(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier animStateID) {
+        if (AnimStateEnum.isTransformState(animStateID)) return null;
         @Nullable AnimStateEnum animStateEnum = AnimStateEnum.getStateEnum(animStateID);
         if (animStateEnum != null) {
             switch (animStateEnum) {

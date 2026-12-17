@@ -13,7 +13,12 @@
         "sounds": [
             "shape-shifter-curse:sika_deer_sound_0",
             "shape-shifter-curse:sika_deer_sound_1",
-            "shape-shifter-curse:sika_deer_sound_2",
+            "shape-shifter-curse:sika_deer_sound_2"
+        ]
+    },
+    "sika_deer_hurt": {
+        "subtitle": "subtitles.shape-shifter-curse.sika_deer_hurt",
+        "sounds": [
             "shape-shifter-curse:sika_deer_sound_3",
             "shape-shifter-curse:sika_deer_sound_4"
         ]

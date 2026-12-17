@@ -97,6 +97,7 @@ public class AdditionalPowers {
         register(ItemStorePower.createFactory());
         register(ModifyFallDamagePower.createFactory());
         register(VirtualShieldPower.createFactory());
+        VirtualShieldPower.registerInteractionChecks();
         register(RenderTrinketsSlotPower.createFactory());
         register(DisablePlayerRotationPower.createFactory());
         register(HideTPHeldItemPower.createFactory());

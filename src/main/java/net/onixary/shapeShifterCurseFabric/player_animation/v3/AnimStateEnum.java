@@ -54,6 +54,11 @@ public enum AnimStateEnum {
         stateMap.put(AnimRegistries.ANIM_STATE_TRANSFORM_OUT, ANIM_STATE_TRANSFORM_OUT);
     }
 
+    // 变形状态未单独配置时，交给体型默认动作，不能套用待机、行走或手持物品的兜底逻辑。
+    public static boolean isTransformState(Identifier stateID) {
+        return AnimRegistries.ANIM_STATE_TRANSFORM_IN.equals(stateID) || AnimRegistries.ANIM_STATE_TRANSFORM_OUT.equals(stateID);
+    }
+
     public static @Nullable AnimStateEnum getStateEnum(Identifier stateID) {
         return stateMap.get(stateID);
     }

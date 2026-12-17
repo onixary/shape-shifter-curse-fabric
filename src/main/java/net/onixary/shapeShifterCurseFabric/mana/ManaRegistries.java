@@ -82,16 +82,16 @@ public class ManaRegistries {
             EMPTY_MANA_HANDLER
     );
 
-    // 自然回复由追猎判定每 20 tick 结算一次，不叠加 Mana 的逐 tick 回复。
+    // 自然回复由追猎判定每 20 tick 结算。独立的回复列表和 Handler 供扩展添加回复效果。
     public static final Identifier SIKA_DEER_COURAGE = registerManaType(ShapeShifterCurseFabric.identifier("sika_deer_courage"),
             new ManaUtils.ModifierList(new Pair<>(ShapeShifterCurseFabric.identifier("base_value"),
                     new Pair<>(MC_AlwaysTrue, new ManaUtils.Modifier(100d, 1d, 0d)))),
-            EMPTY_MANA_REGEN_MODIFIER,
+            new ManaUtils.ModifierList(),
             new ManaHandler().setOnServerManaChange((component, player) -> {
                 // 连续扣除 0.4 时，消除浮点误差，避免恰好 25 点仍能举盾。
                 double tenths = Math.round(component.getMana() * 10d) / 10d;
                 if (Math.abs(component.getMana() - tenths) < 1e-9) component.Mana = tenths;
-            }).setImmutable()
+            })
     );
 
     // 给数据包提供一个空 Modifier 资源条吧

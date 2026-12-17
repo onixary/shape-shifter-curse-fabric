@@ -15,10 +15,19 @@
       "continuous": true
     },
     "condition": {
-      "type": "shape-shifter-curse:mana_compare",
-      "mana_type": "shape-shifter-curse:sika_deer_courage",
-      "comparison": ">",
-      "compare_to": 25.0
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "shape-shifter-curse:mana_compare",
+          "mana_type": "shape-shifter-curse:sika_deer_courage",
+          "comparison": ">",
+          "compare_to": 25.0
+        },
+        {
+          "type": "apoli:using_item",
+          "inverted": true
+        }
+      ]
     },
     "entity_action": {
       "type": "apoli:trigger_cooldown",
@@ -27,6 +36,12 @@
   },
   "guard": {
     "type": "shape-shifter-curse:virtual_shield",
+    "lock_interactions": true,
+    "thorns_level": 3,
+    "thorns_condition": {
+      "type": "shape-shifter-curse:equip_accessory",
+      "accessory": "shape-shifter-curse:thorn_antler_ring"
+    },
     "active_shield_condition": {
       "type": "apoli:resource",
       "resource": "shape-shifter-curse:form_sika_deer_3_antler_block_held",

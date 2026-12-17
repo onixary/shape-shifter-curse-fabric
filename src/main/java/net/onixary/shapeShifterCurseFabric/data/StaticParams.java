@@ -31,8 +31,9 @@ public class StaticParams {
     public static final float INSTINCT_INCREASE_RATE = (INSTINCT_MAX / 9000.0f) / 20.0f;
     // ----------------------------------------
     // FX settings
-    public static final int TRANSFORM_FX_DURATION_IN = 3 * 20; // 2 seconds
-    public static final int TRANSFORM_FX_DURATION_OUT = 5 * 20; // 4 seconds
+    public static final int TRANSFORM_FX_DURATION_IN = 3 * 20;
+    public static final int TRANSFORM_FX_DURATION_OUT = 5 * 20;
+    public static final int TRANSFORM_FX_DURATION_TOTAL = TRANSFORM_FX_DURATION_IN + TRANSFORM_FX_DURATION_OUT;
     public static final ParticleEffect PLAYER_TRANSFORM_PARTICLE = ParticleTypes.ENCHANT;
     // ----------------------------------------
     // transformative mob settings

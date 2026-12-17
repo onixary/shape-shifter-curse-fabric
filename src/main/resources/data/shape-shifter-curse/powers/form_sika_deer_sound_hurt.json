@@ -1,0 +1,12 @@
+{
+  "type": "apoli:self_action_when_hit",
+  "hidden": true,
+  "entity_action": {
+    "type": "apoli:play_sound",
+    "sound": "shape-shifter-curse:sika_deer_hurt"
+  },
+  "condition": {
+    "type": "shape-shifter-curse:chance",
+    "chance": 0.8
+  }
+}

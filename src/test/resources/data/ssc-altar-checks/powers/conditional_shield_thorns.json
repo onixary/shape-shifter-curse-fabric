@@ -1,0 +1,7 @@
+{
+  "type": "shape-shifter-curse:virtual_shield",
+  "thorns_level": 3,
+  "thorns_condition": {
+    "type": "apoli:sneaking"
+  }
+}
