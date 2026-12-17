@@ -10,11 +10,11 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2CServer;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+/*
 public class PatronFormItem extends Item {
     public PatronFormItem(Settings settings) {
         super(settings);
@@ -36,3 +36,4 @@ public class PatronFormItem extends Item {
         tooltip.add(Text.of("This Feature Is In Development"));
     }
 }
+*/

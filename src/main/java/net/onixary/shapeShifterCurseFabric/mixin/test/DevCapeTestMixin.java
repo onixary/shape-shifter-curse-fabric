@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/*
 // 测试披风显示渲染，在打包版本移除！
 // Test cape rendering display, remove in packaged version!
 @Environment(EnvType.CLIENT)
@@ -31,3 +32,4 @@ public class DevCapeTestMixin {
         }
     }
 }
+*/

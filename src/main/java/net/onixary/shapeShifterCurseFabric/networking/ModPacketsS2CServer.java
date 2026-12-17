@@ -21,7 +21,6 @@ import net.onixary.shapeShifterCurseFabric.player_form.DynamicForm;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import org.jetbrains.annotations.Nullable;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
 import java.util.*;
 
@@ -204,24 +203,24 @@ public class ModPacketsS2CServer {
         }
     }
 
-    public static void updateOldPatronLevel(MinecraftServer server) {
-        HashMap<UUID, Integer> patronLevels = PatronUtils.PatronLevels;
-        int PairCount = patronLevels.size();
-        for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            PacketByteBuf buf = PacketByteBufs.create();
-            buf.writeInt(PairCount);
-            for (Map.Entry<UUID, Integer> entry : patronLevels.entrySet()) {
-                buf.writeUuid(entry.getKey());
-                buf.writeInt(entry.getValue());
-            }
-            ServerPlayNetworking.send(player, ModPackets.OLD_UPDATE_PATRON_LEVEL, buf);
-        }
-    }
+    // public static void updateOldPatronLevel(MinecraftServer server) {
+    //     HashMap<UUID, Integer> patronLevels = PatronUtils.PatronLevels;
+    //     int PairCount = patronLevels.size();
+    //     for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+    //         PacketByteBuf buf = PacketByteBufs.create();
+    //         buf.writeInt(PairCount);
+    //         for (Map.Entry<UUID, Integer> entry : patronLevels.entrySet()) {
+    //             buf.writeUuid(entry.getKey());
+    //             buf.writeInt(entry.getValue());
+    //         }
+    //         ServerPlayNetworking.send(player, ModPackets.OLD_UPDATE_PATRON_LEVEL, buf);
+    //     }
+    // }
 
-    public static void OpenOldPatronFormSelectMenu(ServerPlayerEntity player) {
-        PacketByteBuf buf = PacketByteBufs.create();
-        ServerPlayNetworking.send(player, ModPackets.OLD_OPEN_PATRON_FORM_SELECT_MENU, buf);
-    }
+    // public static void OpenOldPatronFormSelectMenu(ServerPlayerEntity player) {
+    //     PacketByteBuf buf = PacketByteBufs.create();
+    //     ServerPlayNetworking.send(player, ModPackets.OLD_OPEN_PATRON_FORM_SELECT_MENU, buf);
+    // }
 
     public static void OpenFormSelectMenu(ServerPlayerEntity player, PlayerEntity target) {
         PacketByteBuf buf = PacketByteBufs.create();
@@ -318,11 +317,11 @@ public class ModPacketsS2CServer {
         ServerPlayNetworking.send(player, ModPackets.MODIFY_FCD_DATA, buf);
     }
 
-    public static void sendSetSuperUserLevel(ServerPlayerEntity player, int level) {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeInt(level);
-        ServerPlayNetworking.send(player, ModPackets.SET_SUPER_USER_LEVEL, buf);
-    }
+    // public static void sendSetSuperUserLevel(ServerPlayerEntity player, int level) {
+    //     PacketByteBuf buf = PacketByteBufs.create();
+    //     buf.writeInt(level);
+    //     ServerPlayNetworking.send(player, ModPackets.SET_SUPER_USER_LEVEL, buf);
+    // }
 
     public static void sendPerkAvailability(ServerPlayerEntity player, boolean fullUpdate, HashMap<Identifier, Boolean> perkAvailability) {
         PacketByteBuf buf = PacketByteBufs.create();

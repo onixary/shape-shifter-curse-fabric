@@ -24,7 +24,6 @@ import net.onixary.shapeShifterCurseFabric.items.trinkets.*;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 
 import static net.minecraft.item.Items.register;
 import static net.onixary.shapeShifterCurseFabric.blocks.RegCustomBlock.*;
@@ -110,7 +109,7 @@ public class RegCustomItem {
     // 减少非蜘蛛玩家食用的中毒量，做到实在没东西吃的时候也能硬着头皮吃的感觉
     public static final Item SPIDER_FLUID_COCOON = register("spider_fluid_cocoon", new SpiderFluidCocoon(new SpiderFluidCocoon.Settings()));
 
-    public static final Item PATRON_FORM_ITEM = register("patron_form_item", new PatronFormItem(new Item.Settings()));
+    // public static final Item PATRON_FORM_ITEM = register("patron_form_item", new PatronFormItem(new Item.Settings()));
     public static final Item SELECT_FORM_ITEM = register("select_form_item", new SelectFormItem(new Item.Settings()));
 
     public static final Item CUSTOM_TRINKET = register("custom_trinket", new CustomTrinket(new CustomTrinket.Settings()));
@@ -249,9 +248,9 @@ public class RegCustomItem {
                         RegCustomPotions.CUSTOM_STATUE_FORM_POTION,
                         RegCustomPotions.FEED_POTION
                 ));
-                if (PatronUtils.EnablePatronFeature) {
-                    entries.add(PATRON_FORM_ITEM);
-                }
+                // if (PatronUtils.EnablePatronFeature) {
+                //     entries.add(PATRON_FORM_ITEM);
+                // }
             })
             .build();
 
