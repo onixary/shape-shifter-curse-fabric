@@ -4,5 +4,20 @@
   "modifier": {
     "operation": "set_total",
     "value": 1.0
+  },
+  "condition": {
+    "type": "apoli:equipped_item",
+    "equipment_slot": "mainhand",
+    "inverted": true,
+    "item_condition": {
+      "type": "apoli:or",
+      "conditions": [
+        { "type": "shape-shifter-curse:is_weapon" },
+        {
+          "type": "apoli:ingredient",
+          "ingredient": { "tag": "shape-shifter-curse:deer_weapons_and_tools" }
+        }
+      ]
+    }
   }
 }

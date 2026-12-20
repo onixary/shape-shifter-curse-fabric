@@ -3,12 +3,32 @@
   "attribute": "minecraft:generic.attack_damage",
   "modifier": {
     "operation": "add_base_late",
-    "value": 10
+    "value": 8
   },
   "condition": {
-    "type": "shape-shifter-curse:mana_compare",
-    "mana_type": "shape-shifter-curse:sika_deer_courage",
-    "comparison": ">",
-    "compare_to": 50.0
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "shape-shifter-curse:mana_compare",
+        "mana_type": "shape-shifter-curse:sika_deer_courage",
+        "comparison": ">",
+        "compare_to": 50.0
+      },
+      {
+        "type": "apoli:equipped_item",
+        "equipment_slot": "mainhand",
+        "inverted": true,
+        "item_condition": {
+          "type": "apoli:or",
+          "conditions": [
+            { "type": "shape-shifter-curse:is_weapon" },
+            {
+              "type": "apoli:ingredient",
+              "ingredient": { "tag": "shape-shifter-curse:deer_weapons_and_tools" }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -2336,7 +2336,7 @@
         "text": "выше 1/2",
         "color": "#4a7298"
       },
-      ", твои удары тоже становятся сильнее.\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
+      " и в основной руке нет оружия или инструмента, ты сильнее бьёшь в ближнем бою.\nТвоё тело лучше усваивает пищу без мяса: она утоляет больше голода.\n",
       {
         "text": "Правой кнопкой мыши",
         "color": "#4a7298"
@@ -2370,6 +2370,11 @@
       " и ",
       {
         "text": "Скорость I",
+        "color": "#aa0000"
+      },
+      ".\nЕсли в основной руке нет оружия или инструмента, ",
+      {
+        "text": "скорость атаки фиксируется на 1.6",
         "color": "#aa0000"
       },
       "."
@@ -2408,7 +2413,7 @@
         "text": "выше 1/2",
         "color": "#4a7298"
       },
-      ", твои удары становятся сильнее.\nОленья выносливость помогает тебе быстрее восстанавливаться. Скорость восстановления здоровья составляет ",
+      " и в основной руке нет оружия или инструмента, ты сильнее бьёшь в ближнем бою.\nОленья выносливость помогает тебе быстрее восстанавливаться. Скорость восстановления здоровья составляет ",
       {
         "text": "половину от скорости «Регенерации I»",
         "color": "#4a7298"
@@ -2444,7 +2449,12 @@
         "text": "мутит",
         "color": "#aa0000"
       },
-      " даже от его запаха."
+      " даже от его запаха.\nЕсли в основной руке нет оружия или инструмента, ",
+      {
+        "text": "скорость атаки фиксируется на 1.2",
+        "color": "#aa0000"
+      },
+      "."
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.instincts": {
@@ -2493,7 +2503,7 @@
         "text": "выше 1/2",
         "color": "#4a7298"
       },
-      ", ты можешь собрать силы и нанести передними копытами мощный удар с большим уроном.\nОленье телосложение прибавляет тебе жизненных сил и ускоряет восстановление. Скорость восстановления здоровья составляет ",
+      " и в основной руке нет оружия или инструмента, удары передними копытами наносят больше урона.\nОленье телосложение прибавляет тебе жизненных сил и ускоряет восстановление. Скорость восстановления здоровья составляет ",
       {
         "text": "половину от скорости «Регенерации I»",
         "color": "#4a7298"
@@ -2554,25 +2564,17 @@
         "text": "мутит",
         "color": "#aa0000"
       },
-      "."
-    ]
-  },
-  "codex.form.shape-shifter-curse.sika_deer_3.instincts": {
-    "text": "",
-    "extra": [
-      "Заглянув в себя, ты чувствуешь: магия, прежде менявшаяся внутри тебя, обрела новое устойчивое состояние. Даже ",
+      ".\nЕсли в основной руке нет оружия или инструмента, ",
       {
-        "text": "Проклятая луна",
-        "color": "#aa00aa"
-      },
-      " не в силах хоть немного его поколебать.\nТвой облик изменился ",
-      {
-        "text": "навсегда",
-        "color": "#aa00aa"
+        "text": "скорость атаки фиксируется на 1.0",
+        "color": "#aa0000"
       },
       "."
     ]
   },
+  "codex.form.shape-shifter-curse.sika_deer_3.instincts": [
+    ""
+  ],
   "entity.shape-shifter-curse.t_deer": "Дух проклятого оленьего божества",
   "item.shape-shifter-curse.custom_deer_spawn_egg": "Яйцо призыва духа проклятого оленьего божества",
   "info.shape-shifter-curse.deer_resonance": "Похоже, магия внутри тебя откликается на существо перед тобой. Может, стоит [коснуться] его? Попробуй нажать правую кнопку мыши с пустой рукой...",
@@ -2613,7 +2615,7 @@
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.name": "Паника",
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость I и Скорость I на 20 с.",
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.name": "Удар копытом",
-  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 6 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "Если храбрость выше 50 и в основной руке нет оружия или инструмента, урон в ближнем бою увеличивается на 4.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.name": "На выпасе",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 1 ед. сытости и 1 ед. насыщения. За раз прибавляется 0,06 инстинкта. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.name": "Съедобная зелень",
@@ -2623,13 +2625,13 @@
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.name": "Олений прыжок",
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.description": "Высота прыжка на бегу выше на 25%.",
   "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.name": "Тяжёлые удары",
-  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.description": "Скорость атаки фиксируется на 2.0.",
+  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.description": "Если в основной руке нет оружия или инструмента, скорость атаки фиксируется на 1.6.",
   "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.name": "Лёгкий шаг",
   "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.description": "Скорость бега выше на 20%.",
   "power.shape-shifter-curse.form_sika_deer_2_brave_fear.name": "Паника",
   "power.shape-shifter-curse.form_sika_deer_2_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость II и Скорость I на 20 с.",
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Удар копытом",
-  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 8 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Если храбрость выше 50 и в основной руке нет оружия или инструмента, урон в ближнем бою увеличивается на 6.",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Страх темноты",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "В Верхнем мире при освещении ниже 4 и отсутствии небесного света восстановление прекращается. Ты теряешь 1,5 храбрости в секунду, а с подвеской на рогах — 0,6.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "На выпасе",
@@ -2639,7 +2641,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.name": "Олений прыжок",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.description": "Высота прыжка на бегу выше на 50%.",
   "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.name": "Тяжёлые удары",
-  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.description": "Скорость атаки фиксируется на 1.6.",
+  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.description": "Если в основной руке нет оружия или инструмента, скорость атаки фиксируется на 1.2.",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Разбег",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "За 1 с скорость бега возрастает со 120% до 140%. При выходе из бега разгон сбрасывается.",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Защита рогами",
@@ -2649,7 +2651,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Паника",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.description": "При храбрости ниже 5 каждую секунду обновляются Слабость II и Скорость I на 20 с. В этом состоянии ты не можешь есть.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.name": "Удар копытом",
-  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "При храбрости выше 50 ближние атаки наносят на 10 больше урона, даже с предметом в руке.",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "Если храбрость выше 50 и в основной руке нет оружия или инструмента, урон в ближнем бою увеличивается на 8.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "На выпасе",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Общая перезарядка с поеданием растений в руке — 1 с.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Съедобная зелень",
@@ -2661,7 +2663,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_jump_high.name": "Олений прыжок",
   "power.shape-shifter-curse.form_sika_deer_3_jump_high.description": "Высота прыжка на бегу выше на 100%.",
   "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.name": "Тяжёлые удары",
-  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.description": "Скорость атаки фиксируется на 1.2.",
+  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.description": "Если в основной руке нет оружия или инструмента, скорость атаки фиксируется на 1.0.",
   "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.name": "Разбег",
   "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.description": "За 2 с скорость бега возрастает со 120% до 200%. При выходе из бега разгон сбрасывается.",
   "power.shape-shifter-curse.form_sika_deer_3_step_height.name": "Широкий шаг",
@@ -2675,7 +2677,7 @@
   "power.shape-shifter-curse.form_sika_deer_night_vision.name": "Лунное зрение",
   "power.shape-shifter-curse.form_sika_deer_night_vision.description": "Ночью ты хорошо видишь под открытым небом и под листвой, если только она закрывает небо и находится не выше 16 блоков над головой. Ночное зрение включается или выключается через 5 секунд после устойчивой смены условий.",
   "power.shape-shifter-curse.form_sika_deer_predator_brave_down.name": "Под натиском хищников",
-  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Каждый преследующий хищник отнимает 5 храбрости в секунду. Храбрость восстанавливается на 5 в секунду, кроме случаев, когда тебя преследуют, ты в темноте или защищаешься рогами.",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Каждый хищник, выбравший тебя целью, отнимает 5 храбрости в секунду. Это касается и духов-защитников, призванных другими игроками. Храбрость восстанавливается на 5 в секунду, кроме случаев, когда тебя преследуют, ты в темноте или защищаешься рогами.",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Запах добычи",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Дикие волки и белые медведи выслеживают тебя. Душистый узелок сокращает дальность обнаружения.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Волки на охоте",

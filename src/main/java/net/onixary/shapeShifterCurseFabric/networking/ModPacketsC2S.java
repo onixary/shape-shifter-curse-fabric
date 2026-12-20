@@ -67,6 +67,9 @@ public class ModPacketsC2S {
             });
         });
 
+        ServerPlayNetworking.registerGlobalReceiver(RELEASE_ANTLER_BLOCK, (server, player, handler, buf, responseSender) ->
+                server.execute(() -> AdditionalPowers.releaseAntlerBlock(player)));
+
         // jump_event condition handle
         ServerPlayNetworking.registerGlobalReceiver(JUMP_EVENT_ID, (server, player, handler, buf, responseSender) -> {
             server.execute(() -> {

@@ -34,11 +34,40 @@
                 }
               },
               {
-                "type": "apoli:target_condition",
-                "condition": {
-                  "type": "apoli:in_tag",
-                  "tag": "shape-shifter-curse:deer_predators"
-                }
+                "type": "apoli:or",
+                "conditions": [
+                  {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                      "type": "apoli:in_tag",
+                      "tag": "shape-shifter-curse:deer_predators"
+                    }
+                  },
+                  {
+                    "type": "apoli:and",
+                    "conditions": [
+                      {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                          "type": "apoli:and",
+                          "conditions": [
+                            {
+                              "type": "apoli:entity_type",
+                              "entity_type": "shape-shifter-curse:anubis_wolf_minion"
+                            },
+                            {
+                              "type": "apoli:tamed"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "type": "apoli:owner",
+                        "inverted": true
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },

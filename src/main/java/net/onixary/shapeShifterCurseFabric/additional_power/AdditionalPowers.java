@@ -1,10 +1,13 @@
 package net.onixary.shapeShifterCurseFabric.additional_power;
 
+import io.github.apace100.apoli.component.PowerHolderComponent;
+import io.github.apace100.apoli.power.CooldownPower;
 import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.apoli.power.PowerTypeReference;
 import io.github.apace100.apoli.power.ValueModifyingPower;
 import io.github.apace100.apoli.power.factory.PowerFactory;
 import io.github.apace100.apoli.registry.ApoliRegistries;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registry;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.integration.origins.Origins;
@@ -20,7 +23,16 @@ public class AdditionalPowers {
     public static final PowerType<?> CAT_FRIENDLY = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("cat_friendly"));
     public static final PowerType<?> TOGGLE_CLIP_AT_LEDGE = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("toggle_clip_at_ledge"));
     public static final PowerType<?> NO_CLIMB = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("no_climb"));
+    public static final PowerType<?> ANTLER_BLOCK_HELD = new PowerTypeReference<>(ShapeShifterCurseFabric.identifier("form_sika_deer_3_antler_block_held"));
 
+    public static void releaseAntlerBlock(PlayerEntity player) {
+        if (!(ANTLER_BLOCK_HELD.get(player) instanceof CooldownPower held)) return;
+        int remaining = held.getRemainingTicks();
+        if (remaining <= 0) return;
+        // Apoli 的 setCooldown(0) 会重新开始冷却，扣掉剩余时间才是立即结束。
+        held.modify(-remaining);
+        if (!player.getWorld().isClient) PowerHolderComponent.syncPower(player, held.getType());
+    }
 
     public static void register() {
         register(ImmuneFreezePower.createFactory());

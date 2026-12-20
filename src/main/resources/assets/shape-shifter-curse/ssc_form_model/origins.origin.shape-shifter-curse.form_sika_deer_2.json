@@ -9,6 +9,7 @@
 
   "model": "shape-shifter-curse:geo/form/form_sika_deer_2.geo.json",
   "texture": "shape-shifter-curse:textures/form/form_sika_deer_2/form_sika_deer_2.png",
+  "texture_mask": "shape-shifter-curse:textures/form/form_sika_deer_2/form_sika_deer_2_colormask.png",
   "hidden": [
     "leftLeg",
     "rightLeg",

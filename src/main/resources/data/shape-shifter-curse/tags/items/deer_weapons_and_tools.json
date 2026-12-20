@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#shape-shifter-curse:melee_weapons",
+    "#shape-shifter-curse:ranged_weapons",
+    "#shape-shifter-curse:tools",
+    "#minecraft:tools",
+    "minecraft:shears",
+    "minecraft:fishing_rod",
+    "minecraft:flint_and_steel",
+    "minecraft:brush"
+  ]
+}

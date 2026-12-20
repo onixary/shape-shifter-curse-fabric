@@ -54,9 +54,10 @@ public class AltarShapedCategory extends AbstractRecipeCategory<AltarShapedRecip
                 int x = 26 + col * 18;
                 int y = 17 + row * 18;
                 if (row < recipe.height && col < recipe.width) {
-                    Ingredient ing = recipe.input.get(col + row * recipe.width);
+                    int index = col + row * recipe.width;
+                    Ingredient ing = recipe.input.get(index);
                     if (!ing.isEmpty()) {
-                        builder.addInputSlot(x, y).addIngredients(ing);
+                        builder.addInputSlot(x, y).addItemStacks(AltarIngredientExamples.forSlot(ing, index));
                         continue;
                     }
                 }

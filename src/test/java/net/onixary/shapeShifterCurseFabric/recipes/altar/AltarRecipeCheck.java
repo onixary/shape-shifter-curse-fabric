@@ -7,8 +7,11 @@ import net.minecraft.test.GameTest;
 import net.minecraft.test.TestContext;
 import net.minecraft.inventory.SidedInventory;
 import net.minecraft.inventory.SimpleInventory;
+import net.minecraft.item.EnchantedBookItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.enchantment.EnchantmentLevelEntry;
 import net.minecraft.enchantment.Enchantments;
 import net.onixary.shapeShifterCurseFabric.recipes.RecipeUtils;
 import net.minecraft.network.PacketByteBuf;
@@ -18,9 +21,13 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.text.Text;
 import net.onixary.shapeShifterCurseFabric.blocks.RegCustomBlock;
 import net.onixary.shapeShifterCurseFabric.blocks.block_entity.AltarBlockEntity;
+import net.onixary.shapeShifterCurseFabric.integration.jei.AltarIngredientExamples;
 import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
 import io.github.apace100.apoli.power.PowerTypeRegistry;
+
+import java.util.Arrays;
+import java.util.List;
 
 /** Runs inside Fabric's existing GameTest server: ./gradlew checkAltarRecipes */
 public final class AltarRecipeCheck {
@@ -65,6 +72,74 @@ public final class AltarRecipeCheck {
         check(altar.getStack(9).isOf(RegCustomItem.MORPHSCALE_CATALYST_CORE), "Morphscale catalyst retained");
         altar.setStack(0, output);
         check(!recipe.matches(altar, context.getWorld()), "Already upgraded equipment is rejected");
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void fragrantKnotMixedFlowers(TestContext context) {
+        var world = context.getWorld();
+        var altar = new AltarBlockEntity(BlockPos.ORIGIN, RegCustomBlock.ALTAR_BLOCK.getDefaultState());
+        altar.setWorld(world);
+        altar.fuelTime = 4000;
+        altar.setStack(1, new ItemStack(RegCustomItem.MOONDUST_CRYSTAL_SHARD));
+        int[] slots = {0, 2, 3, 5, 6, 7, 8};
+        for (int slot : slots) altar.setStack(slot, new ItemStack(Items.POPPY));
+        var knot = altar.nowRecipe;
+        check(knot != null && knot.getOutput(world.getRegistryManager()).isOf(RegCustomItem.FRAGRANT_KNOT),
+                "Seven of the same flower still work");
+        long distinct = Arrays.stream(slots)
+                .mapToObj(slot -> AltarIngredientExamples.forSlot(knot.getIngredients().get(slot), slot).get(0).getItem())
+                .distinct().count();
+        check(distinct == slots.length, "Recipe examples show seven different flowers at once");
+        altar.setStack(0, new ItemStack(Items.STICK));
+        check(altar.nowRecipe == null, "A non-flower cannot replace a flower");
+
+        var flowers = List.of(Items.POPPY, Items.DANDELION, Items.ALLIUM, Items.CORNFLOWER,
+                Items.SUNFLOWER, Items.LILAC, Items.PEONY);
+        for (int i = 0; i < slots.length; i++) altar.setStack(slots[i], new ItemStack(flowers.get(i)));
+        for (int tick = 0; tick < 100; tick++) altar.tick(world, BlockPos.ORIGIN, altar.getCachedState(), altar);
+        check(altar.getStack(11).isOf(RegCustomItem.FRAGRANT_KNOT), "Small and tall flowers can be mixed");
+        for (int slot : slots) check(altar.getStack(slot).isEmpty(), "Each flower is consumed");
+        context.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void thornAntlerRingBooks(TestContext context) {
+        var world = context.getWorld();
+        var altar = new AltarBlockEntity(BlockPos.ORIGIN, RegCustomBlock.ALTAR_BLOCK.getDefaultState());
+        altar.setWorld(world);
+        altar.fuelTime = 4000;
+        for (int slot : new int[]{3, 5, 7}) altar.setStack(slot, new ItemStack(Items.VINE));
+        altar.setStack(4, new ItemStack(RegCustomItem.MOONDUST_CRYSTAL_SHARD));
+        ItemStack book = EnchantedBookItem.forEnchantment(new EnchantmentLevelEntry(Enchantments.MENDING, 1));
+        altar.setStack(1, new ItemStack(Items.STRING));
+        check(altar.nowRecipe == null, "String no longer makes the ring");
+        altar.setStack(1, book);
+        check(altar.nowRecipe == null, "A book without Thorns is rejected");
+        for (int level = 1; level <= 3; level++) {
+            altar.setStack(1, EnchantedBookItem.forEnchantment(new EnchantmentLevelEntry(Enchantments.THORNS, level)));
+            check(altar.nowRecipe instanceof AltarShapedRecipe, "Thorns level " + level + " matches");
+        }
+        var recipe = (AltarShapedRecipe) altar.nowRecipe;
+        var serializer = new AltarShapedRecipe.Serializer();
+        PacketByteBuf buf = new PacketByteBuf(Unpooled.buffer());
+        try {
+            serializer.write(buf, recipe);
+            var synced = serializer.read(recipe.getId(), buf);
+            var levels = AltarIngredientExamples.forSlot(synced.input.get(1), 1).stream()
+                    .map(stack -> EnchantmentHelper.get(stack).get(Enchantments.THORNS)).toList();
+            check(levels.equals(List.of(1, 2, 3)), "Synced examples show all three Thorns levels, not level zero");
+            altar.setStack(1, book);
+            check(!synced.matches(altar, world), "Synced recipe still checks stored enchantments");
+            EnchantedBookItem.addEnchantment(book, new EnchantmentLevelEntry(Enchantments.THORNS, 2));
+            altar.setStack(1, book);
+            check(synced.matches(altar, world), "Thorns need not be the only or first enchantment");
+        } finally {
+            buf.release();
+        }
+        for (int tick = 0; tick < 100; tick++) altar.tick(world, BlockPos.ORIGIN, altar.getCachedState(), altar);
+        check(altar.getStack(11).isOf(RegCustomItem.THORN_ANTLER_RING) && altar.getStack(1).isEmpty(),
+                "The altar consumes the enchanted book and produces the ring");
         context.complete();
     }
 

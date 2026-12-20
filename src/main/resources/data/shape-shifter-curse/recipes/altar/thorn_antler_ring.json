@@ -1,13 +1,22 @@
 {
   "type": "shape-shifter-curse:altar_shaped",
   "pattern": [
-    " S ",
+    " B ",
     "AMA",
     " A "
   ],
   "key": {
-    "S": {
-      "item": "minecraft:string"
+    "B": {
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "minecraft:enchanted_book"
+      },
+      "nbt": {
+        "StoredEnchantments": [
+          { "id": "minecraft:thorns" }
+        ]
+      },
+      "strict": false
     },
     "M": {
       "item": "shape-shifter-curse:moondust_crystal_shard"

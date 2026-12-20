@@ -25,7 +25,7 @@
   "animation_system_config": {
     "tail": {
       "chain": {
-        "tail": [0, 1, 2, 3, 4]
+        "tail": [0]
       }
     },
     "head_tail": {

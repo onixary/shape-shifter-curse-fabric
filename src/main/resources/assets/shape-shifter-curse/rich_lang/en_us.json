@@ -10025,14 +10025,14 @@
         "text": "enhance your running speed and jumping ability",
         "color": "#0000aa"
       },
-      ", and when your ",
+      ".\nWhen your ",
       {
         "text": "courage is above 1/2",
         "color": "#0000aa"
       },
-      ", your ",
+      " and you hold no weapon or tool in your main hand, your ",
       {
-        "text": "attacks also strike harder",
+        "text": "melee attacks hit harder",
         "color": "#0000aa"
       },
       ".\nYour body absorbs ",
@@ -10099,6 +10099,11 @@
       " and ",
       {
         "text": "Speed I",
+        "color": "#aa0000"
+      },
+      ".\nUnless you hold a weapon or tool in your main hand, your ",
+      {
+        "text": "attack speed is fixed at 1.6",
         "color": "#aa0000"
       },
       "."
@@ -10178,14 +10183,14 @@
         "text": "protect you from being burned by magma blocks",
         "color": "#0000aa"
       },
-      ", and when your ",
+      ".\nWhen your ",
       {
         "text": "courage is above 1/2",
         "color": "#0000aa"
       },
-      ", your ",
+      " and you hold no weapon or tool in your main hand, your ",
       {
-        "text": "attacks also strike harder",
+        "text": "melee attacks hit harder",
         "color": "#0000aa"
       },
       ".\nA deer's constitution ",
@@ -10279,6 +10284,11 @@
         "text": "nauseous",
         "color": "#aa0000"
       },
+      ".\nUnless you hold a weapon or tool in your main hand, your ",
+      {
+        "text": "attack speed is fixed at 1.2",
+        "color": "#aa0000"
+      },
       "."
     ]
   },
@@ -10365,9 +10375,9 @@
         "text": "courage is above 1/2",
         "color": "#0000aa"
       },
-      ", you can deliver ",
+      " and you hold no weapon or tool in your main hand, your ",
       {
-        "text": "powerful charged forehoof kicks for heavy damage",
+        "text": "forehoof kicks deal extra damage",
         "color": "#0000aa"
       },
       ".\nA deer's constitution ",
@@ -10506,25 +10516,17 @@
         "text": "nauseous",
         "color": "#aa0000"
       },
-      "."
-    ]
-  },
-  "codex.form.shape-shifter-curse.sika_deer_3.instincts": {
-    "text": "",
-    "extra": [
-      "Looking inward, you sense that the shifting magic once flowing through you has settled into a new, stable state—not even the ",
+      ".\nUnless you hold a weapon or tool in your main hand, your ",
       {
-        "text": "Cursed Moon",
-        "color": "#aa00aa"
-      },
-      " can stir it in the slightest.\nYour form has changed ",
-      {
-        "text": "permanently",
-        "color": "#aa00aa"
+        "text": "attack speed is fixed at 1.0",
+        "color": "#aa0000"
       },
       "."
     ]
   },
+  "codex.form.shape-shifter-curse.sika_deer_3.instincts": [
+    ""
+  ],
   "entity.shape-shifter-curse.t_deer": "Cursed Deer Spirit",
   "item.shape-shifter-curse.custom_deer_spawn_egg": "Cursed Deer Spirit Spawn Egg",
   "info.shape-shifter-curse.deer_resonance": "The magic within you seems to resonate with the creature before you. Perhaps you could [touch] it by right-clicking with an empty hand...",
@@ -10565,7 +10567,7 @@
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.name": "Panic",
   "power.shape-shifter-curse.form_sika_deer_1_brave_fear.description": "Below 5 courage, gain Weakness I and Speed I for 20 s, refreshed every second.",
   "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.name": "Hoof Strike",
-  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "Above 50 courage, melee attacks deal 6 extra damage, even with an item in hand.",
+  "power.shape-shifter-curse.form_sika_deer_1_brave_melee_up.description": "Above 50 courage, you deal 4 extra melee damage unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Gain 0.06 instinct per meal. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_1_eat_flora_item.name": "Edible Forage",
@@ -10575,13 +10577,13 @@
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.name": "Bounding Leap",
   "power.shape-shifter-curse.form_sika_deer_1_jump_high.description": "Jump 25% higher while sprinting.",
   "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.name": "Measured Blows",
-  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.description": "Attack speed is set to 2.0.",
+  "power.shape-shifter-curse.form_sika_deer_1_melee_speed_down.description": "Your attack speed is fixed at 1.6 unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.name": "Fleet of Hoof",
   "power.shape-shifter-curse.form_sika_deer_1_sprint_speed.description": "Sprint 20% faster.",
   "power.shape-shifter-curse.form_sika_deer_2_brave_fear.name": "Panic",
   "power.shape-shifter-curse.form_sika_deer_2_brave_fear.description": "Below 5 courage, gain Weakness II and Speed I for 20 s, refreshed every second.",
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Hoof Strike",
-  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Above 50 courage, melee attacks deal 8 extra damage, even with an item in hand.",
+  "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Above 50 courage, you deal 6 extra melee damage unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Fear of the Dark",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "Grazing",
@@ -10591,7 +10593,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.name": "Bounding Leap",
   "power.shape-shifter-curse.form_sika_deer_2_jump_high.description": "Jump 50% higher while sprinting.",
   "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.name": "Measured Blows",
-  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.description": "Attack speed is set to 1.6.",
+  "power.shape-shifter-curse.form_sika_deer_2_melee_speed_down.description": "Your attack speed is fixed at 1.2 unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.name": "Gathering Speed",
   "power.shape-shifter-curse.form_sika_deer_2_sprint_speed_accelerate.description": "Sprint speed builds from 120% to 140% over 1 s. Stop sprinting to reset it.",
   "power.shape-shifter-curse.form_sika_deer_3_antler_block.name": "Antler Guard",
@@ -10601,7 +10603,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.name": "Panic",
   "power.shape-shifter-curse.form_sika_deer_3_brave_fear.description": "Below 5 courage, gain Weakness II and Speed I for 20 s, refreshed every second. You cannot eat while panicking.",
   "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.name": "Hoof Strike",
-  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "Above 50 courage, melee attacks deal 10 extra damage, even with an item in hand.",
+  "power.shape-shifter-curse.form_sika_deer_3_brave_melee_up.description": "Above 50 courage, you deal 8 extra melee damage unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Shares a 1 s cooldown with eating forage items.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Edible Forage",
@@ -10613,7 +10615,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_jump_high.name": "Bounding Leap",
   "power.shape-shifter-curse.form_sika_deer_3_jump_high.description": "Jump 100% higher while sprinting.",
   "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.name": "Measured Blows",
-  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.description": "Attack speed is set to 1.2.",
+  "power.shape-shifter-curse.form_sika_deer_3_melee_speed_down.description": "Your attack speed is fixed at 1.0 unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.name": "Gathering Speed",
   "power.shape-shifter-curse.form_sika_deer_3_sprint_speed_accelerate.description": "Sprint speed builds from 120% to 200% over 2 s. Stop sprinting to reset it.",
   "power.shape-shifter-curse.form_sika_deer_3_step_height.name": "Long Stride",
@@ -10627,7 +10629,7 @@
   "power.shape-shifter-curse.form_sika_deer_night_vision.name": "Moonlit Sight",
   "power.shape-shifter-curse.form_sika_deer_night_vision.description": "At night, you can see clearly under open sky or beneath leaves up to 16 blocks overhead. Night vision switches on or off only after conditions have changed for 5 seconds.",
   "power.shape-shifter-curse.form_sika_deer_predator_brave_down.name": "Under Pursuit",
-  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Each pursuing predator drains 5 courage per second. You recover 5 courage per second unless pursued, affected by darkness or guarding with your antlers.",
+  "power.shape-shifter-curse.form_sika_deer_predator_brave_down.description": "Each predator targeting you drains 5 courage per second, including Jackal Wraith Guards summoned by other players. You recover 5 courage per second unless pursued, affected by darkness or guarding with your antlers.",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Scent of Prey",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Wild wolves and polar bears seek you out. The Fragrant Knot shortens their detection range.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Wolves on the Prowl",
