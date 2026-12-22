@@ -17,6 +17,7 @@ import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.additional_power.NoRenderArmPower;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.player_form.skin.RegPlayerSkinComponent;
+import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.render.form_render.FormRenderFeature;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import org.spongepowered.asm.mixin.Mixin;
@@ -42,7 +43,7 @@ public abstract class PlayerEntityRendererMixin extends LivingEntityRenderer<Abs
     // 在玩家本体和形态层共用的矩阵上抵消原版缩放，不改变实体尺寸。
     @Inject(method = "scale(Lnet/minecraft/client/network/AbstractClientPlayerEntity;Lnet/minecraft/client/util/math/MatrixStack;F)V", at = @At("TAIL"))
     private void shape_shifter_curse$compensateDeerScale(AbstractClientPlayerEntity player, MatrixStack matrices, float tickDelta, CallbackInfo ci) {
-        if (FormTextureUtils.getPlayerForm_Render(player).getFormGroup() == RegPlayerForms.SIKA_DEER_FORM) {
+        if (FormUtils.NoVanillaScaleModify.hasFlag(FormTextureUtils.getPlayerForm_Render(player))) {
             float scale = 1.0f / 0.9375f;
             matrices.scale(scale, scale, scale);
         }

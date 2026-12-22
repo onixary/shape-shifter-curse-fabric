@@ -24,6 +24,7 @@ import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
+import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.util.ClientUtils;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import virtuoel.pehkui.api.ScaleTypes;
@@ -82,7 +83,7 @@ public class ExtraItemFeatureRenderer <T extends LivingEntity, M extends EntityM
                     if (ShapeShifterCurseFabric.clientConfig.enableChangeFPMConfig && !IS_FIRST_PERSON_MOD_VERSION_CHECK_FAIL) {
                         int defaultOffset = IS_FIRST_PERSON_MOD_NEW_VERSION ? 12 : -25;
                         // 梅花鹿低头时，通用四足偏移会让胸背和前腿挡住视野。
-                        int offset = curForm.isEquals(RegPlayerForms.SIKA_DEER_3) ? 0 : defaultOffset;
+                        int offset = FormUtils.EIFNoModifyFPMConfigInFeral.hasFlag(curForm) ? 0 : defaultOffset;
                         var config = fpm.getConfig();
                         config.xOffset = offset;
                         config.sitXOffset = offset;
