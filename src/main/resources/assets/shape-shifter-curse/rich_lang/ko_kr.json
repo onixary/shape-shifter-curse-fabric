@@ -29,6 +29,36 @@
   "advancements.shape-shifter-curse.on_first_transform_enable_form_list.title": [
     "가능성이 이렇게나 많다니..."
   ],
+  "advancements.shape-shifter-curse.on_get_altar.description": [
+    "달먼지의 마법이 나만 바꾸는 건 아니었구나"
+  ],
+  "advancements.shape-shifter-curse.on_get_altar.title": [
+    "물질 변환"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.description": [
+    "내 형태와 깊은 관련이 있는 것 같아. 이 핵의 영향으로 새로운 물질이 생겨날 거야"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.title": [
+    "촉매 핵?"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.description": [
+    "신호기의 에너지 흐름을 바꿔 형태를 조율하고 새로운 힘을 깨우세요"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.title": [
+    "영혼의 조율"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.description": [
+    "핵에서 달먼지의 마법이 넘쳐흐른다. 그 힘이 깃든 물질은 내 안의 마법에 맞춰 변한다"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.title": [
+    "변형비늘 촉매 핵"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.description": [
+    "일그러진 거울에 낯선 모습이 비친다... 저게 정말 나야?"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.title": [
+    "거울에 비친 모습"
+  ],
   "advancements.shape-shifter-curse.on_get_transform_effect.description": [
     "저주의 문양을 내뿜는 생물에게 다가가 그 효과를 얻어 보세요"
   ],
@@ -166,6 +196,18 @@
   ],
   "advancements.shape-shifter-curse.on_transform_ocelot_3.title": [
     "정글의 포식자"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.description": [
+    "숲속에 하얀 사슴 정령이...?"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.title": [
+    "꽃사슴"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.description": [
+    "숲을 사뿐히 누비는 그림자가 하나 더 늘었다"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.title": [
+    "숲속의 빛무늬"
   ],
   "advancements.shape-shifter-curse.on_transform_snow_fox_0.description": [
     "마녀의 이상한 물약을 정화했더니...?"
@@ -8640,6 +8682,7 @@
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[사슴 형태] 어둠 속에서 초당 잃는 용기가 1.5에서 0.6으로 줄어든다.",
   "item.shape-shifter-curse.thorn_antler_ring": "가시 뿔고리",
   "item.shape-shifter-curse.thorn_antler_ring.tooltip": "[사슴 형태] 뿔로 공격을 막을 때마다 45% 확률로 공격자에게 1~4의 피해를 준다(가시 III).",
+  "codex.form_group.shape-shifter-curse.sika_deer_form.commission": "이 형태는 [익명을 원하신 의문의 후원자] 덕분에 탄생했습니다!",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "꽃사슴 형태 (초기 단계)",
   "origin.shape-shifter-curse.form_sika_deer_0.name": "꽃사슴 형태 (초기 단계)",
   "origin.shape-shifter-curse.form_sika_deer_0.description": "저주가 네 몸에 영향을 미치기 시작했다. 싱싱한 풀 냄새가 전보다 더 매력적으로 느껴진다.",

@@ -29,6 +29,36 @@
   "advancements.shape-shifter-curse.on_first_transform_enable_form_list.title": [
     "˙˙˙sǝᴉʇᴉꞁᴉqᴉssoԀ ʎuɐW oS"
   ],
+  "advancements.shape-shifter-curse.on_get_altar.description": [
+    "ǝᵷuɐɥɔ uɐɔ ʇsnpuooW ᵷuᴉɥʇ ʎꞁuo ǝɥʇ ʇou ǝɹ,noʎ oS"
+  ],
+  "advancements.shape-shifter-curse.on_get_altar.title": [
+    "uoᴉʇɐʇnɯsuɐɹ⟘"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.description": [
+    "sꞁɐᴉɹǝʇɐɯ ʍǝu ǝʇɐǝɹɔ uɐɔ noʎ 'ʇᴉ ɥʇᴉM ˙ɯɹoɟ ɹnoʎ oʇ pǝunʇʇɐ sɯǝǝs ǝɹoɔ sᴉɥ⟘"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.title": [
+    "¿ǝɹoƆ ʇsʎꞁɐʇɐƆ Ɐ"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.description": [
+    "sɹǝʍod ʍǝu ʞɔoꞁun puɐ ɯɹoɟ ɹnoʎ ǝunʇʇɐ oʇ ʎᵷɹǝuǝ s,uoɔɐǝq ɐ ʇɔǝɹᴉpǝᴚ"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.title": [
+    "ʇuǝɯǝunʇʇⱯ ꞁnoS"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.description": [
+    "noʎ uᴉɥʇᴉʍ ɔᴉᵷɐɯ ǝɥʇ ɥɔʇɐɯ oʇ ɹǝʇʇɐɯ ᵷuᴉdɐɥs 'ǝɹoɔ ǝɥʇ ɯoɹɟ sꞁꞁᴉds ɔᴉᵷɐɯ ʇsnpuooW"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.title": [
+    "ǝɹoƆ ʇsʎꞁɐʇɐƆ ǝꞁɐɔsɥdɹoW"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.description": [
+    "¿noʎ ʎꞁꞁɐǝɹ ʇɐɥʇ sI ˙˙˙ɹoɹɹᴉɯ pǝdɹɐʍ ǝɥʇ ɯoɹɟ ʞɔɐq sǝɹɐʇs ɹǝᵷuɐɹʇs Ɐ"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.title": [
+    "ssɐꞁ⅁ ᵷuᴉʞooꞀ ǝɥʇ uI"
+  ],
   "advancements.shape-shifter-curse.on_get_transform_effect.description": [
     "sʇɔǝɟɟǝ ɹᴉǝɥʇ uᴉɐʇqo puɐ sꞁᴉᵷᴉs pǝsɹnɔ ᵷuᴉʇɐuɐɯǝ sǝɹnʇɐǝɹɔ ɥɔɐoɹddɐ oʇ ʇdɯǝʇʇⱯ"
   ],
@@ -166,6 +196,18 @@
   ],
   "advancements.shape-shifter-curse.on_transform_ocelot_3.title": [
     "ɹoʇɐpǝɹԀ ǝꞁᵷunՐ"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.description": [
+    "¿˙˙˙spooʍ ǝɥʇ uᴉ ʇᴉɹᴉds ɹǝǝp ǝʇᴉɥʍ Ɐ"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.title": [
+    "ɹǝǝᗡ ɐʞᴉS"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.description": [
+    "sǝǝɹʇ ǝɥʇ ɥᵷnoɹɥʇ spunoq ǝʇʇǝnoɥꞁᴉs ʍǝu Ɐ"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.title": [
+    "ʇɥᵷᴉꞀ pǝꞁddɐᗡ"
   ],
   "advancements.shape-shifter-curse.on_transform_snow_fox_0.description": [
     "¿˙˙˙pǝᴉɟᴉɹnd 'ɥɔʇᴉM ɐ ɯoɹɟ uoᴉʇod ǝᵷuɐɹʇs Ɐ"
@@ -10215,6 +10257,7 @@
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "˙puoɔǝs ɹǝd 9˙0 oʇ ϛ˙⥝ ɯoɹɟ ssǝuʞɹɐp uᴉ ʇsoꞁ ǝᵷɐɹnoɔ sǝɔnpǝᴚ [ɯɹoℲ ɹǝǝᗡ]",
   "item.shape-shifter-curse.thorn_antler_ring": "ᵷuᴉᴚ ɹǝꞁʇuⱯ uɹoɥ⟘",
   "item.shape-shifter-curse.thorn_antler_ring.tooltip": "˙(III suɹoɥ⟘) ɹǝʞɔɐʇʇɐ ǝɥʇ oʇ ǝᵷɐɯɐp ㄣ–⥝ ꞁɐǝp oʇ ǝɔuɐɥɔ %ϛㄣ ɐ sɐɥ ʞɔoꞁq ɹǝꞁʇuɐ ɥɔɐƎ [ɯɹoℲ ɹǝǝᗡ]",
+  "codex.form_group.shape-shifter-curse.sika_deer_form.commission": "¡[snoɯʎuouɐ uᴉɐɯǝɹ oʇ sǝɥsᴉʍ oɥʍ ɹoʇɔɐɟǝuǝq snoᴉɹǝʇsʎɯ ɐ] ʎq pǝɹosuods sɐʍ ɯɹoɟ sᴉɥ⟘",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "(ꞁɐᴉʇᴉuI ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_0.name": "(ꞁɐᴉʇᴉuI ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_0.description": "˙ǝɹoɟǝq uɐɥʇ ʎꞁᵷuoɹʇs ǝɹoɯ noʎ sʍɐɹp ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ǝɥ⟘ ˙ʎpoq ɹnoʎ ǝᵷuɐɥɔ oʇ unᵷǝq sɐɥ ǝsɹnɔ ǝɥ⟘",

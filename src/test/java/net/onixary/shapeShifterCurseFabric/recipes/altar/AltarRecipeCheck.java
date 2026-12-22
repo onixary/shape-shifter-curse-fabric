@@ -150,7 +150,7 @@ public final class AltarRecipeCheck {
             var json = JsonParser.parseString("""
                     {"ingredients":[{"item":"minecraft:diamond_pickaxe"}],
                      "pattern":["P"],"key":{"P":{"item":"minecraft:diamond_pickaxe"}},
-                     "copy_enchantments_from":{"item":"minecraft:diamond_pickaxe"},
+                     "transfer_nbt":{"pattern":"P","index":0,"transfer_all_nbt":false,"transfer_nbt_keys":["Enchantments"]},
                      "result":{"item":"minecraft:netherite_pickaxe"}}
                     """).getAsJsonObject();
             AltarRecipe recipe = shaped ? new AltarShapedRecipe.Serializer().read(ID, json)
@@ -180,7 +180,7 @@ public final class AltarRecipeCheck {
             inventory.setStack(8, new ItemStack(Items.DIAMOND_PICKAXE));
             inventory.setStack(9, tool);
             check(!recipe.craft(inventory, registries).hasEnchantments(), "Unenchanted inputs and catalysts do not leak enchantments");
-            json.remove("copy_enchantments_from");
+            json.remove("transfer_nbt");
             recipe = shaped ? new AltarShapedRecipe.Serializer().read(ID, json)
                     : new AltarShapelessRecipe.Serializer().read(ID, json);
             inventory.setStack(8, tool);

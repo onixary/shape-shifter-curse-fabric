@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "shape-shifter-curse:jungle_catalyst_core"
+    },
+    "title": {
+      "translate": "advancements.shape-shifter-curse.on_get_catalyst_core.title"
+    },
+    "description": {
+      "translate": "advancements.shape-shifter-curse.on_get_catalyst_core.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "shape-shifter-curse:on_get_altar",
+  "criteria": {
+    "on_get_catalyst_core": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "shape-shifter-curse:jungle_catalyst_core",
+              "shape-shifter-curse:web_catalyst_core",
+              "shape-shifter-curse:frost_catalyst_core",
+              "shape-shifter-curse:foxfire_catalyst_core",
+              "shape-shifter-curse:surge_catalyst_core",
+              "shape-shifter-curse:dune_catalyst_core",
+              "shape-shifter-curse:night_catalyst_core",
+              "shape-shifter-curse:morphscale_catalyst_core"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": []
+}

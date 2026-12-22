@@ -29,6 +29,36 @@
   "advancements.shape-shifter-curse.on_first_transform_enable_form_list.title": [
     "So Many Possibilities..."
   ],
+  "advancements.shape-shifter-curse.on_get_altar.description": [
+    "So you're not the only thing Moondust can change"
+  ],
+  "advancements.shape-shifter-curse.on_get_altar.title": [
+    "Transmutation"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.description": [
+    "This core seems attuned to your form. With it, you can create new materials"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.title": [
+    "A Catalyst Core?"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.description": [
+    "Redirect a beacon's energy to attune your form and unlock new powers"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.title": [
+    "Soul Attunement"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.description": [
+    "Moondust magic spills from the core, shaping matter to match the magic within you"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.title": [
+    "Morphscale Catalyst Core"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.description": [
+    "A stranger stares back from the warped mirror... Is that really you?"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.title": [
+    "In the Looking Glass"
+  ],
   "advancements.shape-shifter-curse.on_get_transform_effect.description": [
     "Attempt to approach creatures emanating cursed sigils and obtain their effects"
   ],
@@ -166,6 +196,18 @@
   ],
   "advancements.shape-shifter-curse.on_transform_ocelot_3.title": [
     "Jungle Predator"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.description": [
+    "A white deer spirit in the woods...?"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.title": [
+    "Sika Deer"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.description": [
+    "A new silhouette bounds through the trees"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.title": [
+    "Dappled Light"
   ],
   "advancements.shape-shifter-curse.on_transform_snow_fox_0.description": [
     "A strange potion from a Witch, purified...?"
@@ -10536,6 +10578,7 @@
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[Deer Form] Reduces courage lost in darkness from 1.5 to 0.6 per second.",
   "item.shape-shifter-curse.thorn_antler_ring": "Thorn Antler Ring",
   "item.shape-shifter-curse.thorn_antler_ring.tooltip": "[Deer Form] Each antler block has a 45% chance to deal 1–4 damage to the attacker (Thorns III).",
+  "codex.form_group.shape-shifter-curse.sika_deer_form.commission": "This form was sponsored by [a mysterious benefactor who wishes to remain anonymous]!",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "Sika Deer Form (Phase Initial)",
   "origin.shape-shifter-curse.form_sika_deer_0.name": "Sika Deer Form (Phase Initial)",
   "origin.shape-shifter-curse.form_sika_deer_0.description": "The curse has begun to affect your body; the scent of fresh grass draws you more than before.",

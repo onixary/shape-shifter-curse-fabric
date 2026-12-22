@@ -11,11 +11,14 @@
       "net.onixary.shapeShifterCurseFabric.screen_effect.DepthPulseCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.SnowFoxPerkCheck",
       "net.onixary.shapeShifterCurseFabric.recipes.altar.AltarRecipeCheck",
+      "net.onixary.shapeShifterCurseFabric.integration.rei.AltarTransferCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.DisableHurtCameraPowerCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.FormPerkCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.FamiliarFoxPerkCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.WolfSpiderPerkCheck",
-      "net.onixary.shapeShifterCurseFabric.additional_power.SubformPerkCheck"
+      "net.onixary.shapeShifterCurseFabric.additional_power.SubformPerkCheck",
+      "net.onixary.shapeShifterCurseFabric.status_effects.TransformativeEffectCheck",
+      "net.onixary.shapeShifterCurseFabric.advancement.AdvancementCheck"
     ]
   }
 }

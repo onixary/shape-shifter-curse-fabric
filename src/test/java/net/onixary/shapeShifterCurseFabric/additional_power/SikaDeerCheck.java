@@ -33,6 +33,7 @@ import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableTextContent;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
@@ -56,6 +57,7 @@ import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistry;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.IPlayerAnimController;
 import net.onixary.shapeShifterCurseFabric.player_form.NormalForm;
+import net.onixary.shapeShifterCurseFabric.player_form.NormalGroup;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
 import net.onixary.shapeShifterCurseFabric.player_form.forms.Form_SikaDeer3;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
@@ -63,10 +65,29 @@ import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent
 import net.onixary.shapeShifterCurseFabric.status_effects.RegTStatusEffect;
 import virtuoel.pehkui.api.ScaleTypes;
 
+import java.util.List;
+
 import static net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric.T_DEER;
 import static net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric.identifier;
 
 public class SikaDeerCheck {
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void deerStagesShareCommissionCredit(TestContext c) {
+        var credit = Text.translatableWithFallback("codex.form_group.shape-shifter-curse.sika_deer_form.commission", "");
+        c.assertTrue(RegPlayerForms.SIKA_DEER_FORM.isCommisionForm(), "The sika deer group is commissioned");
+        for (var form : List.of(RegPlayerForms.SIKA_DEER_0, RegPlayerForms.SIKA_DEER_1,
+                RegPlayerForms.SIKA_DEER_2, RegPlayerForms.SIKA_DEER_3)) {
+            c.assertTrue(form.getFormGroup() == RegPlayerForms.SIKA_DEER_FORM && credit.equals(form.getCommissionText()),
+                    "Expected the shared sika deer credit for " + form.getFormID());
+        }
+        var ordinary = new NormalForm(identifier("commission_test_form"));
+        c.assertTrue(Text.empty().equals(ordinary.getCommissionText()), "Ungrouped forms have no commission credit");
+        var group = new NormalGroup(identifier("commission_test_group")).registerForm(1, 1, ordinary);
+        c.assertTrue(!group.isCommisionForm() && Text.empty().equals(ordinary.getCommissionText()),
+                "A new group has no commission credit by default");
+        c.complete();
+    }
+
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void spiritIgnoresCombatButAllowsCleanup(TestContext c) {
         var deer = c.spawnEntity(T_DEER, new BlockPos(2, 1, 2));
@@ -238,14 +259,14 @@ public class SikaDeerCheck {
             RegPlayerForms.SIKA_DEER_2.applyScale(player);
             c.assertTrue(Math.abs(player.getDimensions(EntityPose.STANDING).height - 2.3f) < 1e-5f,
                     "Stage 2 standing hitbox is 2.3 blocks tall");
-            c.assertTrue(Math.abs(player.getEyeHeight(EntityPose.STANDING) - 1.62f) < 1e-5f, "Stage 2 eye height");
+            c.assertTrue(Math.abs(player.getEyeHeight(EntityPose.STANDING) - 1.62f * 1.1f) < 1e-5f, "Stage 2 eye height");
 
             RegPlayerForms.SIKA_DEER_3.applyScale(player);
             c.assertTrue(Math.abs(player.getDimensions(EntityPose.STANDING).height - 2.0f) < 1e-5f,
                     "Stage 3 standing hitbox is 2 blocks tall");
-            c.assertTrue(eyes.getBaseScale() == 0.87f && RegPlayerForms.SIKA_DEER_3.getEyeScale() == 0.87f,
+            c.assertTrue(eyes.getBaseScale() == 0.93f && RegPlayerForms.SIKA_DEER_3.getEyeScale() == 0.93f,
                     "Stage 3 uses the same Pehkui and first-person eye scale");
-            c.assertTrue(Math.abs(player.getEyeHeight(EntityPose.STANDING) - 1.62f * 0.87f) < 1e-5f, "Stage 3 eye height");
+            c.assertTrue(Math.abs(player.getEyeHeight(EntityPose.STANDING) - 1.62f * 0.93f) < 1e-5f, "Stage 3 eye height");
             c.assertTrue(ScaleTypes.WIDTH.getScaleData(player).getBaseScale() == 1f
                     && ScaleTypes.HEIGHT.getScaleData(player).getBaseScale() == 1f
                     && Math.abs(player.getDimensions(EntityPose.STANDING).width - 0.6f) < 1e-5f,
@@ -874,8 +895,8 @@ public class SikaDeerCheck {
                         var strength = wolf.getStatusEffect(StatusEffects.STRENGTH);
                         c.assertTrue(absorption != null && absorption.isInfinite() && absorption.getAmplifier() == 2
                                 && wolf.getAbsorptionAmount() == 12, "Absorption III must grant 12 absorption points at spawn");
-                        c.assertTrue(strength != null && strength.isInfinite() && strength.getAmplifier() == 1,
-                                "Each ambusher must have permanent Strength II");
+                        c.assertTrue(strength != null && strength.isInfinite() && strength.getAmplifier() == 0,
+                                "Each ambusher must have permanent Strength I");
                     }
                     c.assertTrue(wolves.get(0).getStatusEffect(StatusEffects.STRENGTH) != wolves.get(1).getStatusEffect(StatusEffects.STRENGTH),
                             "Pack members must have independent effect instances");

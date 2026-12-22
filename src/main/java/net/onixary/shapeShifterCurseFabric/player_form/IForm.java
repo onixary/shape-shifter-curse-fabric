@@ -60,6 +60,13 @@ public interface IForm {
         return Text.translatable("codex.form." + this.getFormID().getNamespace() + "." + this.getFormID().getPath() + "." + type.toString().toLowerCase());
     }
 
+    // 同组各阶段共用一条约稿文案，未配置文案时不显示署名。
+    public default @NotNull Text getCommissionText() {
+        IFormGroup group = getFormGroup();
+        if (group == null || !group.isCommisionForm()) return Text.empty();
+        return Text.translatableWithFallback(group.getGroupID().toTranslationKey("codex.form_group", "commission"), "");
+    }
+
     // 变形系统
     public default @NotNull IForm _getNextForm(PlayerEntity player, ITransformReason reason) {
         IForm nextForm = getNextForm(player, reason);

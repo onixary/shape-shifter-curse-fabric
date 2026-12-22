@@ -71,13 +71,15 @@ public class RegPlayerForms {
     public static IForm SPIDER_3 = registerPlayerForm(new Form_Spider3(ShapeShifterCurseFabric.identifier("spider_3")).formFlag(FinalForm, InhibitorImmune, NoInstinct, NoCursedMoonEffect).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(0.9f,1.0f)).perkTree(RegPerks.T_Spider3PerkTree));
     public static IFormGroup SPIDER_FORM = registerPlayerFormGroup(new NormalGroup(ShapeShifterCurseFabric.identifier("spider_form")).registerForm(1, 1, SPIDER_0).registerForm(2, 1, SPIDER_1).registerForm(3, 1, SPIDER_2).registerForm(4, 1, SPIDER_3));
     // Sika Deer
-    private static final float SIKA_DEER_3_EYE_SCALE = 0.87f;
+    private static final float SIKA_DEER_3_EYE_SCALE = 0.93f;
     public static IForm SIKA_DEER_0 = registerPlayerForm(new NormalForm(ShapeShifterCurseFabric.identifier("sika_deer_0")).formFlag(StarterForm, InitialForm, NoVanillaScaleModify).applyScaleFunc(NormalForm.RESET_SCALE_FUNC));
     public static IForm SIKA_DEER_1 = registerPlayerForm(new NormalForm(ShapeShifterCurseFabric.identifier("sika_deer_1")).formFlag(NoVanillaScaleModify).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(1.0f, 2.0f / 1.8f)));
     // 鹿形态只在渲染时补偿原版缩放，碰撞箱倍率仍以 1.8 格为基准。
-    public static IForm SIKA_DEER_2 = registerPlayerForm(new Form_SikaDeer2(ShapeShifterCurseFabric.identifier("sika_deer_2")).formFlag(InhibitorResist, LockInstinct, CursedMoonFinalForm, CatalystResist, CanTFToFinalForm, NoVanillaScaleModify).applyScaleFunc(1.0f, 1.0f, 2.3f / 1.8f));
+    public static IForm SIKA_DEER_2 = registerPlayerForm(new Form_SikaDeer2(ShapeShifterCurseFabric.identifier("sika_deer_2")).formFlag(InhibitorResist, LockInstinct, CursedMoonFinalForm, CatalystResist, CanTFToFinalForm, NoVanillaScaleModify).applyScaleFunc(1.0f, 1.1f, 2.3f / 1.8f));
     public static IForm SIKA_DEER_3 = registerPlayerForm(new Form_SikaDeer3(ShapeShifterCurseFabric.identifier("sika_deer_3")).formFlag(FinalForm, InhibitorImmune, NoInstinct, NoCursedMoonEffect, NoVanillaScaleModify, EIFNoModifyFPMConfigInFeral).bodyType(PlayerFormBodyType.FERAL).applyScaleFunc(1.0f, SIKA_DEER_3_EYE_SCALE, 2.0f / 1.8f).OverwriteEyeScale(SIKA_DEER_3_EYE_SCALE));
-    public static IFormGroup SIKA_DEER_FORM = registerPlayerFormGroup(new NormalGroup(ShapeShifterCurseFabric.identifier("sika_deer_form")).registerForm(1, 1, SIKA_DEER_0).registerForm(2, 1, SIKA_DEER_1).registerForm(3, 1, SIKA_DEER_2).registerForm(4, 1, SIKA_DEER_3));
+    public static IFormGroup SIKA_DEER_FORM = registerPlayerFormGroup(new NormalGroup(ShapeShifterCurseFabric.identifier("sika_deer_form"))
+            .isCommisionForm(true)
+            .registerForm(1, 1, SIKA_DEER_0).registerForm(2, 1, SIKA_DEER_1).registerForm(3, 1, SIKA_DEER_2).registerForm(4, 1, SIKA_DEER_3));
     // ALLAY_SP
     public static IForm ALLAY_SP = registerPlayerForm(new Form_Allay(ShapeShifterCurseFabric.identifier("allay_sp")).formFlag(NoInstinct, NoCursedMoonEffect, SpecialForm).applyScaleFunc(NORMAL_SCALE_FUNC_BUILDER.apply(0.55f,1.0f)));
     public static IFormGroup ALLAY_FORM = registerPlayerFormGroup(new NormalGroup(ShapeShifterCurseFabric.identifier("allay_form")).registerForm(1, 1, ALLAY_SP));

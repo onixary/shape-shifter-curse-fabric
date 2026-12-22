@@ -1567,7 +1567,8 @@ public class FormColorSelectMenu extends Screen implements FormTextureUtils.Temp
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (super.keyPressed(keyCode, scanCode, modifiers)) {
             return true;
-        } else if (this.client.options.inventoryKey.matchesKey(keyCode, scanCode)) {
+        } else if (this.client.options.inventoryKey.matchesKey(keyCode, scanCode)
+                && !(this.getFocused() instanceof TextFieldWidget field && field.isActive())) {
             this.close();
             return true;
         }

@@ -29,6 +29,36 @@
   "advancements.shape-shifter-curse.on_first_transform_enable_form_list.title": [
     "如此多的可能性…"
   ],
+  "advancements.shape-shifter-curse.on_get_altar.description": [
+    "看来月尘的魔力不止会对你自己生效"
+  ],
+  "advancements.shape-shifter-curse.on_get_altar.title": [
+    "物质嬗变"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.description": [
+    "它似乎与你的形态有密切的关联，新的物质会在它的影响下诞生"
+  ],
+  "advancements.shape-shifter-curse.on_get_catalyst_core.title": [
+    "催化核心？"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.description": [
+    "重定向信标的能量，调谐形态解锁新的力量"
+  ],
+  "advancements.shape-shifter-curse.on_get_form_attuner.title": [
+    "灵魂调谐"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.description": [
+    "充沛的月尘魔力从中溢出，受其影响的物质会契合你体内的魔力"
+  ],
+  "advancements.shape-shifter-curse.on_get_morphscale_catalyst_core.title": [
+    "塑形催化核心"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.description": [
+    "扭曲的镜面中映射出了陌生的身影…那是你自己么？"
+  ],
+  "advancements.shape-shifter-curse.on_get_ripple_mirror.title": [
+    "镜中倒影"
+  ],
   "advancements.shape-shifter-curse.on_get_transform_effect.description": {
     "text": "",
     "extra": [
@@ -177,6 +207,18 @@
   ],
   "advancements.shape-shifter-curse.on_transform_ocelot_3.title": [
     "密林猎手"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.description": [
+    "林间的白色鹿灵…?"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_0.title": [
+    "梅花鹿"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.description": [
+    "森林之中多出了一抹灵动的身影"
+  ],
+  "advancements.shape-shifter-curse.on_transform_sika_deer_3.title": [
+    "林间光斑"
   ],
   "advancements.shape-shifter-curse.on_transform_snow_fox_0.description": [
     "净化后的女巫的奇怪药水…？"
@@ -12926,6 +12968,7 @@
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "[鹿形态] 黑暗中每秒流失的勇气由 1.5 降至 0.6。",
   "item.shape-shifter-curse.thorn_antler_ring": "荆棘角环",
   "item.shape-shifter-curse.thorn_antler_ring.tooltip": "[鹿形态] 每次鹿角格挡成功时，有 45% 的概率对攻击者造成 1–4 点反伤（荆棘 III）。",
+  "codex.form_group.shape-shifter-curse.sika_deer_form.commission": "这一形态由[不愿透露姓名的神秘人]赞助制作！",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "梅花鹿形态(初始阶段)",
   "origin.shape-shifter-curse.form_sika_deer_0.name": "梅花鹿形态(初始阶段)",
   "origin.shape-shifter-curse.form_sika_deer_0.description": "诅咒对你的身体产生了一些影响，青草的气味更加吸引你",

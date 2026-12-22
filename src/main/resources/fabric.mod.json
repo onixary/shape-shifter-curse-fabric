@@ -110,6 +110,9 @@
     ],
     "jei_mod_plugin": [
       "net.onixary.shapeShifterCurseFabric.integration.jei.SSC_JEI_Plugin"
+    ],
+    "rei_client": [
+      "net.onixary.shapeShifterCurseFabric.integration.rei.SSC_REI_Plugin"
     ]
   },
 

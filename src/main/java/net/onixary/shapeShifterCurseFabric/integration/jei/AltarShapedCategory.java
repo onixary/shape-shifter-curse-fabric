@@ -7,17 +7,15 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import net.minecraft.advancement.Advancement;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
-import net.minecraft.item.ItemStack;
 import net.minecraft.recipe.Ingredient;
 import net.minecraft.registry.DynamicRegistryManager;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.blocks.RegCustomBlock;
-import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
+import net.onixary.shapeShifterCurseFabric.integration.AltarRecipeInfo;
 import net.onixary.shapeShifterCurseFabric.recipes.altar.AltarShapedRecipe;
 import org.jetbrains.annotations.NotNull;
 
@@ -72,7 +70,7 @@ public class AltarShapedCategory extends AbstractRecipeCategory<AltarShapedRecip
         }
 
         if (recipe.totalFuelUsage() > 0) {
-            builder.addInputSlot(84, 53).addItemStack(new ItemStack(RegCustomItem.UNTREATED_MOONDUST, Math.max(1, (recipe.totalFuelUsage() + 799) / 800)));
+            builder.addInputSlot(84, 53).addItemStack(AltarRecipeInfo.fuelStack(recipe));
         } else {
             builder.addInputSlot(84, 53);
         }
@@ -86,23 +84,7 @@ public class AltarShapedCategory extends AbstractRecipeCategory<AltarShapedRecip
     @Override
     public void getTooltip(@NotNull ITooltipBuilder tooltip, @NotNull AltarShapedRecipe recipe, @NotNull IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX >= 84 && mouseX <= 127 && mouseY >= 39 && mouseY <= 48) {
-            tooltip.add(Text.translatable("gui.shape_shifter_curse.jei.altar.recipe_id", recipe.getId().toString()));
-            tooltip.add(Text.translatable("gui.shape_shifter_curse.jei.altar.time", recipe.recipeTime() / 20.0));
-            tooltip.add(Text.translatable("gui.shape_shifter_curse.jei.altar.moondust", recipe.totalFuelUsage() / 800.0));
-            if (recipe.requireAdvancement != null) {
-                tooltip.add(Text.translatable("gui.shape_shifter_curse.jei.altar.requires_advancement", getAdvancementName(recipe.requireAdvancement)));
-            }
+            AltarRecipeInfo.processTooltip(recipe, recipe.requireAdvancement).forEach(tooltip::add);
         }
-    }
-
-    private Text getAdvancementName(Identifier id) {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.getNetworkHandler() != null) {
-            Advancement adv = client.getNetworkHandler().getAdvancementHandler().getManager().get(id);
-            if (adv != null && adv.getDisplay() != null) {
-                return adv.getDisplay().getTitle();
-            }
-        }
-        return Text.literal(id.toString());
     }
 }

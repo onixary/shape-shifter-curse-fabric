@@ -132,6 +132,10 @@ repositories {
         url = "https://maven.shedaniel.me"
     }
     maven {
+        url = "https://maven.architectury.dev"
+        content { includeGroup "dev.architectury" }
+    }
+    maven {
         url = "https://maven.terraformersmc.com"
     }
 
@@ -277,9 +281,12 @@ dependencies {
 
     // modCompileOnly "curse.maven:biomes-o-plenty-220318:6364066"
 
-    // 官方Maven仓库速度太慢 改为CurseMaven的源
-    // modImplementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
-    modImplementation "curse.maven:jei-238222:8622779"
+    // 仅编译配方查看器的兼容代码，开发客户端通过 run/client/mods 切换。
+    // modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    modCompileOnly "curse.maven:jei-238222:8622779"
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}") { transitive = false }
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}") { transitive = false }
+    modCompileOnly("dev.architectury:architectury-fabric:9.2.14") { transitive = false }
     // 调用频率有点高 所以直接项目依赖吧
     modImplementation "curse.maven:carry-on-274259:4882498"
     // Accessories

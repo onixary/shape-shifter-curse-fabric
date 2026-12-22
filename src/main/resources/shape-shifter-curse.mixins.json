@@ -73,6 +73,7 @@
     "ShearsItemMixin",
     "SmithingScreenHandlerMixin",
     "AdvancementFixMixin",
+    "AdvancementDisplaysMixin",
     "mob.ScareCreeperMixin",
     "mob.CatEntityMixin",
     "mob.OcelotEntityMixin",
