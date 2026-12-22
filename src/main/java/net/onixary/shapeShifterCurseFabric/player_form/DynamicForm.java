@@ -27,6 +27,7 @@ import net.onixary.shapeShifterCurseFabric.render.form_render.FormRenderUtils;
 // import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import virtuoel.pehkui.api.ScaleTypes;
 
 import java.util.*;
 
@@ -194,7 +195,8 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
 
     @Override
     public void applyScale(PlayerEntity player) {
-        // NormalForm.RESET_SCALE_FUNC.accept(player);
+        // 动态形态的其余缩放由 Power 管理，不继承静态形态的额外碰撞箱宽度。
+        ScaleTypes.HITBOX_WIDTH.getScaleData(player).setScale(1.0f);
     }
 
     @Override

@@ -41,24 +41,6 @@
     "hunger": 2,
     "saturation_modifier": 0.25
   },
-  "safe_finish": {
-    "type": "apoli:action_on_item_use",
-    "item_condition": {
-      "type": "apoli:ingredient",
-      "ingredient": {
-        "tag": "shape-shifter-curse:deer_forage_safe"
-      }
-    },
-    "entity_action": {
-      "type": "apoli:and",
-      "actions": [
-        {
-          "type": "apoli:trigger_cooldown",
-          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
-        }
-      ]
-    }
-  },
   "poison": {
     "type": "shape-shifter-curse:custom_edible",
     "item_id_list": [
@@ -77,22 +59,13 @@
       }
     },
     "entity_action": {
-      "type": "apoli:and",
-      "actions": [
-        {
-          "type": "apoli:trigger_cooldown",
-          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
-        },
-        {
-          "type": "apoli:apply_effect",
-          "effect": {
-            "effect": "minecraft:poison",
-            "duration": 80,
-            "amplifier": 0,
-            "show_particles": false
-          }
-        }
-      ]
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:poison",
+        "duration": 80,
+        "amplifier": 0,
+        "show_particles": false
+      }
     }
   },
   "wither": {
@@ -112,38 +85,13 @@
       }
     },
     "entity_action": {
-      "type": "apoli:and",
-      "actions": [
-        {
-          "type": "apoli:trigger_cooldown",
-          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
-        },
-        {
-          "type": "apoli:apply_effect",
-          "effect": {
-            "effect": "minecraft:wither",
-            "duration": 80,
-            "amplifier": 0,
-            "show_particles": false
-          }
-        }
-      ]
-    }
-  },
-  "cooldown": {
-    "type": "apoli:prevent_item_use",
-    "item_condition": {
-      "type": "apoli:ingredient",
-      "ingredient": {
-        "tag": "shape-shifter-curse:deer_forage"
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:wither",
+        "duration": 80,
+        "amplifier": 0,
+        "show_particles": false
       }
-    },
-    "condition": {
-      "type": "apoli:resource",
-      "resource": "shape-shifter-curse:form_sika_deer_forage_cooldown",
-      "comparison": "==",
-      "compare_to": 0,
-      "inverted": true
     }
   }
 }

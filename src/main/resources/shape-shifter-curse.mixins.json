@@ -27,6 +27,7 @@
     "PlayerEntityPoseMixin",
     "PlayerEntitySprintSwimmingMixin",
     "PotionStackMixin",
+    "ServerPlayerAbilitiesMixin",
     "ServerPlayerEntityForceInputMixin",
     "SneakEdgeCheckMixin",
     "StatusEffectMixin",

@@ -39,8 +39,17 @@
                   {
                     "type": "apoli:target_condition",
                     "condition": {
-                      "type": "apoli:in_tag",
-                      "tag": "shape-shifter-curse:deer_predators"
+                      "type": "apoli:and",
+                      "conditions": [
+                        {
+                          "type": "apoli:in_tag",
+                          "tag": "shape-shifter-curse:deer_predators"
+                        },
+                        {
+                          "type": "apoli:tamed",
+                          "inverted": true
+                        }
+                      ]
                     }
                   },
                   {

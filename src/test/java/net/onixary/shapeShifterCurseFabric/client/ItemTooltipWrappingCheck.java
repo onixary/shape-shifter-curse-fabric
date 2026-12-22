@@ -5,6 +5,8 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /** ./gradlew checkTooltipWrapping; fixed glyph widths avoid requiring a running client. */
@@ -37,6 +39,16 @@ public final class ItemTooltipWrappingCheck {
         Text shortLine = Text.literal("short");
         check(ItemTooltipWrapping.wrap(handler, shortLine, 220).get(0) == shortLine, "Retain short lines");
         check(ItemTooltipWrapping.wrap(handler, Text.empty(), 220).size() == 1, "Retain blank separators");
+        Text name = Text.literal("Inedible");
+        Text single = Text.translatable("tooltip.apoli.unusable.eat.single", Text.literal("Vegetarian")).formatted(Formatting.GRAY);
+        Text multiple = Text.translatable("tooltip.apoli.unusable.eat.multiple", Text.literal("2"));
+        Text drink = Text.translatable("tooltip.apoli.unusable.drink.single", Text.literal("Power"));
+        Text lore = Text.literal("Inedible (Vegetarian)");
+        for (boolean modItem : new boolean[]{false, true}) {
+            var tooltip = new ArrayList<>(List.of(name, single, multiple, drink, lore));
+            ItemTooltipWrapping.formatLines(handler, tooltip, modItem);
+            check(tooltip.equals(List.of(name, drink, lore)), "Remove only Apoli food hints, without blank lines");
+        }
         System.out.println("Tooltip wrapping checks passed.");
     }
 

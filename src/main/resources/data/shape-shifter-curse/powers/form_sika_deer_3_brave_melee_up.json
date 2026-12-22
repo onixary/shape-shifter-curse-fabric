@@ -3,7 +3,7 @@
   "attribute": "minecraft:generic.attack_damage",
   "modifier": {
     "operation": "add_base_late",
-    "value": 8
+    "value": 10
   },
   "condition": {
     "type": "apoli:and",

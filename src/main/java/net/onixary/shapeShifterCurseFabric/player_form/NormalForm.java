@@ -29,16 +29,17 @@ public class NormalForm implements IForm {
     private Identifier perkTreeID = RegPerks.EMPTY_PERK_TREE;
 
     public static final BiFunction<Float, Float, Consumer<PlayerEntity>> NORMAL_SCALE_FUNC_BUILDER =
-            (scale, eyeScale) -> buildScaleFunc(scale, eyeScale, eyeScale);
+            (scale, eyeScale) -> buildScaleFunc(scale, eyeScale, eyeScale, 1.0f);
 
     public static final Consumer<PlayerEntity> RESET_SCALE_FUNC = NORMAL_SCALE_FUNC_BUILDER.apply(1.0f, 1.0f);
 
-    private static Consumer<PlayerEntity> buildScaleFunc(float scale, float eyeScale, float hitboxHeightScale) {
+    private static Consumer<PlayerEntity> buildScaleFunc(float scale, float eyeScale, float hitboxHeightScale, float hitboxWidthScale) {
         return player -> {
             setPersistentScale(ScaleTypes.WIDTH.getScaleData(player), scale);
             setPersistentScale(ScaleTypes.HEIGHT.getScaleData(player), scale);
             setPersistentScale(ScaleTypes.EYE_HEIGHT.getScaleData(player), eyeScale);
             setPersistentScale(ScaleTypes.HITBOX_HEIGHT.getScaleData(player), hitboxHeightScale);
+            setPersistentScale(ScaleTypes.HITBOX_WIDTH.getScaleData(player), hitboxWidthScale);
         };
     }
 
@@ -145,7 +146,12 @@ public class NormalForm implements IForm {
 
     /** 视线和碰撞箱高度倍率分别作用于整体缩放后的高度。 */
     public NormalForm applyScaleFunc(float scale, float eyeScale, float hitboxHeightScale) {
-        return applyScaleFunc(buildScaleFunc(scale, eyeScale, hitboxHeightScale));
+        return applyScaleFunc(scale, eyeScale, hitboxHeightScale, 1.0f);
+    }
+
+    /** 碰撞箱宽高倍率叠加在整体缩放上，不影响模型。站立宽度为 0.6 × scale × hitboxWidthScale 格。 */
+    public NormalForm applyScaleFunc(float scale, float eyeScale, float hitboxHeightScale, float hitboxWidthScale) {
+        return applyScaleFunc(buildScaleFunc(scale, eyeScale, hitboxHeightScale, hitboxWidthScale));
     }
 
     public NormalForm OverwriteEyeScale(float eyeScale) {

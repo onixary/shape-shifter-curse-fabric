@@ -32,8 +32,9 @@ public class TransformativeEntitySpawning {
     public static void addEntitySpawns() {
         SpawnRestriction.register(ShapeShifterCurseFabric.T_DEER, SpawnRestriction.Location.ON_GROUND,
                 Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, AnimalEntity::isValidNaturalSpawn);
+        // 普通森林每 12×12 个新区块约抽中 1.9 次鹿灵（144 × 1/9 × 6/51），落点仍须满足动物生成条件。
         BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_FOREST).and(BiomeSelectors.tag(BiomeTags.IS_JUNGLE).negate()),
-                SpawnGroup.CREATURE, ShapeShifterCurseFabric.T_DEER, 2, 1, 1);
+                SpawnGroup.CREATURE, ShapeShifterCurseFabric.T_DEER, 6, 1, 1);
         // T_OCELOT
         SpawnRestriction.register(
                 ShapeShifterCurseFabric.T_OCELOT,

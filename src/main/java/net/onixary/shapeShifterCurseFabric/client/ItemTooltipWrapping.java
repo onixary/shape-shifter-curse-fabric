@@ -25,20 +25,25 @@ public final class ItemTooltipWrapping {
         ItemTooltipCallback.EVENT.register((stack, context, lines) -> {
             boolean modItem = Registries.ITEM.getId(stack.getItem()).getNamespace()
                     .equals(ShapeShifterCurseFabric.MOD_ID);
-            TextHandler handler = MinecraftClient.getInstance().textRenderer.getTextHandler();
-            // Keep the item name intact; wrap descriptions, including our potion/tool annotations.
-            for (var iterator = lines.listIterator(Math.min(1, lines.size())); iterator.hasNext();) {
-                Text line = iterator.next();
-                boolean modDescription = line.getContent() instanceof TranslatableTextContent translation
-                        && (translation.getKey().startsWith("tooltip.shape_shifter_curse.")
-                        || translation.getKey().startsWith("item.shape-shifter-curse."));
-                if (modItem || modDescription) {
-                    List<Text> wrapped = wrap(handler, line, StaticParams.ITEM_TOOLTIP_MAX_WIDTH);
-                    iterator.remove();
-                    wrapped.forEach(iterator::add);
-                }
-            }
+            formatLines(MinecraftClient.getInstance().textRenderer.getTextHandler(), lines, modItem);
         });
+    }
+
+    static void formatLines(TextHandler handler, List<Text> lines, boolean modItem) {
+        // Keep the item name intact. Filter Apoli hints before wrapping flattens translation keys.
+        for (var iterator = lines.listIterator(Math.min(1, lines.size())); iterator.hasNext();) {
+            Text line = iterator.next();
+            String key = line.getContent() instanceof TranslatableTextContent translation ? translation.getKey() : "";
+            if (key.equals("tooltip.apoli.unusable.eat.single") || key.equals("tooltip.apoli.unusable.eat.multiple")) {
+                iterator.remove();
+                continue;
+            }
+            if (modItem || key.startsWith("tooltip.shape_shifter_curse.") || key.startsWith("item.shape-shifter-curse.")) {
+                List<Text> wrapped = wrap(handler, line, StaticParams.ITEM_TOOLTIP_MAX_WIDTH);
+                iterator.remove();
+                wrapped.forEach(iterator::add);
+            }
+        }
     }
 
     static List<Text> wrap(TextHandler handler, Text text, int maxWidth) {

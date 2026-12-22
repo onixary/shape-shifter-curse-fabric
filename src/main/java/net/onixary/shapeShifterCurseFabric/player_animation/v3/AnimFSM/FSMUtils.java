@@ -72,7 +72,7 @@ public class FSMUtils {
 
     // 祖传代码 从第1代修改攀爬条件时就开始使用了 从v2上复制的
     public static boolean IsPlayerClimbing(PlayerEntity player, AnimSystem.AnimSystemData animSystemData) {
-        if (!player.isClimbing() || player.isOnGround() || player.getAbilities().flying || player.isFallFlying()) {
+        if (!player.isClimbing() || player.isOnGround() || animSystemData.isFlying || player.isFallFlying()) {
             return false;
         }
         // 检测碰撞箱 防止出现身体与地面穿模 如果卡顿可以直接可以修改为 return true

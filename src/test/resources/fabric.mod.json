@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateController.TransformAnimationCheck",
+      "net.onixary.shapeShifterCurseFabric.player_animation.v3.FlightAnimationCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.SikaDeerCheck",
       "net.onixary.shapeShifterCurseFabric.screen_effect.DepthPulseCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.SnowFoxPerkCheck",
