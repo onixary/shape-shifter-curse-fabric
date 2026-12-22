@@ -62,6 +62,8 @@ public class FormUtils {
     public static final FlagData CanHaveTransformEffect = new FlagData("can_have_transform_effect"); // 可以拥有变形效果
     public static final FlagData TransformEffectCanApply = new FlagData("transform_effect_can_apply"); // 可以被变形效果修改形态
     public static final FlagData LockPoseToStand = new FlagData("lock_pose_to_stand"); // 锁定姿态为站立
+    public static final FlagData NoVanillaScaleModify = new FlagData("no_vanilla_scale_modify"); // 禁用原版0.9375f的scale修改
+    public static final FlagData EIFNoModifyFPMConfigInFeral = new FlagData("eif_no_modify_fpm_config_in_feral"); // ExtraItemFeatureRenderer中如果形态为Feral并带上这个Flag 会对FPM配置还原为0
     public static final FlagData InitialForm = new FlagData("initial_form"); // 初始阶段Flag
 
     // 在此解释一下为什么要先变TechnicalFormOrigin后变目标Origin 因为形态能力还原依赖于不同Origin切换时的清除旧Power+添加新Power 如果Origin一样 就会导致饰品/子形态/额外能力挂载系统添加/删除的能力无法还原
