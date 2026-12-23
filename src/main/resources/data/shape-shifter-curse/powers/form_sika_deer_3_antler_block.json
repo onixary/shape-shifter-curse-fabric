@@ -36,6 +36,7 @@
   },
   "guard": {
     "type": "shape-shifter-curse:virtual_shield",
+    "action_cooldown_entity": 15,
     "lock_interactions": true,
     "thorns_level": 3,
     "thorns_condition": {
