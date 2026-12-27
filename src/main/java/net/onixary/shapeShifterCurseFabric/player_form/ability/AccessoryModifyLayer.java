@@ -19,9 +19,8 @@ public class AccessoryModifyLayer implements IModifyLayer {
 
     @Override
     public void modify(PowerCalcContext context, PlayerEntity player) {
-        List<Identifier> layerIDs = AccessoryUtils.calc(player);
-        for (Identifier layerID : layerIDs) {
-            @Nullable IModifyLayer modifyLayer = RegModifyLayers.get(layerID);
+        List<IModifyLayer> layerIDs = AccessoryUtils.calc(player);
+        for (IModifyLayer modifyLayer : layerIDs) {
             if (modifyLayer != null) {
                 modifyLayer.modify(context, player);
             }

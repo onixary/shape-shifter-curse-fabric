@@ -4,8 +4,14 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Pair;
+import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
+import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
+import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -78,6 +84,36 @@ public class AccessoryUtils {
         }
     }
 
+    // NBT伪代码(给CustomTrinket的)
+    /*
+    {
+        "ssc_accessory_id": "example_namespace:example"
+        "ssc_accessory_slots": [
+            "example_namespace:example_slot"
+        ]
+        "ssc_accessory_layers": [
+            {
+                "example_namespace:example_power": 1,
+                "example_namespace:example_power2": -1,
+            }
+        ]
+    }
+     */
+
+    public static interface DynamicAccessoryIDItem {
+        Identifier getAccessoryID(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form);
+
+        // 为True时 忽略getAccessoryID的结果
+        default boolean isOverrideLayerAccessory(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+            return false;
+        }
+
+        // 毕竟都准备用NBT改Power也没法挂数据包了
+        default @NotNull List<IModifyLayer> getOverrideLayers(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+            return new ArrayList<>();
+        }
+    }
+
     public static Map<Identifier, AccessoryData> accessoryDataMap = new HashMap<>();
     public static Map<Identifier, AccessoryData> accessoryDataMapDP = new HashMap<>();
 
@@ -132,9 +168,35 @@ public class AccessoryUtils {
         return result;
     }
 
-    public static List<Identifier> calc(PlayerEntity player) {
-        // TODO 还得实现一个类CustomPowerTrinketInterface
-        return new ArrayList<>();
+    public static List<IModifyLayer> calc(PlayerEntity player) {
+        IForm form = FormUtils.getPlayerForm(player);
+        List<Pair<AccessoryItem.SlotData, ItemStack>> accessoryList = TrinketUtils.getAllAccessory(player);
+        HashMap<Identifier, Integer> contextMap = new HashMap<>();
+        List<IModifyLayer> finalResult = new ArrayList<>();
+        for (Pair<AccessoryItem.SlotData, ItemStack> pair : accessoryList) {
+            AccessoryItem.SlotData slot = pair.getLeft();
+            ItemStack stack = pair.getRight();
+            boolean shouldApplyAccessoryID = true;
+            Identifier stackID = Registries.ITEM.getId(stack.getItem());
+            if (stack.getItem() instanceof DynamicAccessoryIDItem dynamicAccessoryIDItem) {
+                Identifier dynamicID = dynamicAccessoryIDItem.getAccessoryID(stack, slot, player, form);
+                boolean overrideLayer = dynamicAccessoryIDItem.isOverrideLayerAccessory(stack, slot, player, form);
+                shouldApplyAccessoryID = !overrideLayer;
+                if (overrideLayer) {
+                    finalResult.addAll(dynamicAccessoryIDItem.getOverrideLayers(stack, slot, player, form));
+                }
+            }
+            if (shouldApplyAccessoryID) {
+                mergeLayer(contextMap, stackID, form);
+            }
+        }
+        List<Identifier> result = collectResult(contextMap);
+        for (Identifier id : result) {
+            IModifyLayer layer = RegModifyLayers.get(id);
+            if (layer == null) continue;
+            finalResult.add(layer);
+        }
+        return finalResult;
     }
 }
 
