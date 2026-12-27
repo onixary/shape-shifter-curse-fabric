@@ -1,0 +1,18 @@
+{
+    "data": {
+        "shape-shifter-curse:no_render_arm": 1,
+        "shape-shifter-curse:disable_player_rotation": 1,
+        "shape-shifter-curse:no_render_tp_item": 1,
+        "shape-shifter-curse:form_spider_1_speed_down": 1,
+        "shape-shifter-curse:form_spider_1_jump_height": 1,
+        "shape-shifter-curse:form_spider_1_darkness": 1,
+        "shape-shifter-curse:form_spider_1_particle": 1,
+        "shape-shifter-curse:prevent_sprinting": 1,
+        "shape-shifter-curse:form_spider_1_in_cocoon_features": 1,
+        "shape-shifter-curse:form_spider_1_instinct_max_particle": 1,
+        "shape-shifter-curse:form_spider_1_cocoon_instinct": 1,
+        "shape-shifter-curse:form_spider_1_base_instinct": 1
+    },
+    "priority": 0,
+    "override": true
+}

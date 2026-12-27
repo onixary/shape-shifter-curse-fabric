@@ -1,0 +1,14 @@
+{
+    "data": {
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_meat_food_down": 1,
+        "shape-shifter-curse:form_sika_deer_0_sprint_speed": 1,
+        "shape-shifter-curse:form_sika_deer_vegetarian_food_up_half": 1,
+        "shape-shifter-curse:form_sika_deer_forage_cooldown": 1,
+        "shape-shifter-curse:form_sika_deer_0_eat_flora": 1,
+        "shape-shifter-curse:form_sika_deer_0_eat_flora_item": 1
+    },
+    "priority": 0,
+    "override": true
+}

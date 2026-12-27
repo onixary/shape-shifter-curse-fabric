@@ -1,0 +1,23 @@
+{
+    "data": {
+        "shape-shifter-curse:form_familiar_fox_0_sprint_speed_up": 1,
+        "shape-shifter-curse:form_familiar_fox_1_looting": 1,
+        "shape-shifter-curse:form_familiar_fox_1_use_normal_creature": 1,
+        "shape-shifter-curse:form_familiar_fox_1_dizzy_when_attack_illager": 1,
+        "shape-shifter-curse:form_familiar_fox_use_entity_cooldown": 1,
+        "shape-shifter-curse:form_all_food_down": 1,
+        "shape-shifter-curse:form_familiar_fox_0_water_speed_down": 1,
+        "shape-shifter-curse:form_familiar_fox_1_health": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_in_berry_bush": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_looking_witch": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_biome": 1,
+        "shape-shifter-curse:witch_friendly": 1,
+        "shape-shifter-curse:prevent_berry_effect": 1,
+        "shape-shifter-curse:pillager_friendly": 1,
+        "shape-shifter-curse:form_familiar_fox_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

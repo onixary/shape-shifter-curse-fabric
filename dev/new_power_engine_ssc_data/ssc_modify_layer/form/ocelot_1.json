@@ -1,0 +1,29 @@
+{
+    "data": {
+        "shape-shifter-curse:scare_creepers": 1,
+        "shape-shifter-curse:sneaking_speed_up": 1,
+        "shape-shifter-curse:fall_immunity": 1,
+        "shape-shifter-curse:barehand_attack_up": 1,
+        "shape-shifter-curse:form_ocelot_1_health": 1,
+        "shape-shifter-curse:form_raw_meat_food_up": 1,
+        "shape-shifter-curse:form_carnivore": 1,
+        "shape-shifter-curse:form_ocelot_2_light_armor": 1,
+        "shape-shifter-curse:sprint_speed_down": 1,
+        "shape-shifter-curse:velvet_paws": 1,
+        "shape-shifter-curse:form_ocelot_2_climb_wood": 1,
+        "shape-shifter-curse:hunger_immunity": 1,
+        "shape-shifter-curse:form_ocelot_1_sneaking_jump_far": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_ocelot_instinct_on_leaf": 1,
+        "shape-shifter-curse:form_ocelot_instinct_attack_barepaw": 1,
+        "shape-shifter-curse:form_ocelot_instinct_eat_raw_meat": 1,
+        "shape-shifter-curse:form_ocelot_instinct_biome": 1,
+        "shape-shifter-curse:form_ocelot_hiss_phantom": 1,
+        "shape-shifter-curse:form_ocelot_sound_key": 1,
+        "shape-shifter-curse:cat_friendly": 1,
+        "shape-shifter-curse:toggle_clip_at_ledge": 1
+    },
+    "priority": 0,
+    "override": true
+}

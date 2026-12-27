@@ -1,0 +1,25 @@
+{
+    "data": {
+        "shape-shifter-curse:aquatic": 1,
+        "shape-shifter-curse:form_axolotl_1_swim_speed": 1,
+        "shape-shifter-curse:breathing_under_water": 1,
+        "shape-shifter-curse:form_raw_fish_food_up": 1,
+        "shape-shifter-curse:jump_out_water": 1,
+        "shape-shifter-curse:form_axolotl_2_regeneration": 1,
+        "shape-shifter-curse:form_axolotl_1_new_water_flexibility": 1,
+        "shape-shifter-curse:form_axolotl_0_new_puff_speed_down": 1,
+        "shape-shifter-curse:form_disable_head_armor": 1,
+        "shape-shifter-curse:form_carnivore": 1,
+        "shape-shifter-curse:form_axolotl_instinct_in_water": 1,
+        "shape-shifter-curse:form_axolotl_instinct_eat_fish": 1,
+        "shape-shifter-curse:form_axolotl_instinct_biome": 1,
+        "shape-shifter-curse:form_axolotl_instinct_near_dripleaf": 1,
+        "shape-shifter-curse:form_axolotl_instinct_attack_fish": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_axolotl_sound_key": 1,
+        "shape-shifter-curse:form_tan_prevent_dirty_water_thirst": 1
+    },
+    "priority": 0,
+    "override": true
+}

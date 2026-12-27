@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/axolotl_wave_efficiency": 1,
+        "shape-shifter-curse:form_axolotl_3_sprinting_cost_oxygen": -1
+    },
+    "priority": 0,
+    "override": true
+}
