@@ -310,6 +310,10 @@ public class ShapeShifterCurseCommand {
     private static int setPlayerSkin(CommandContext<ServerCommandSource> commandContext) {
         try {
             ServerPlayerEntity player = commandContext.getSource().getPlayer();
+            if (player == null) {
+                commandContext.getSource().sendError(Text.translatable("command.shape_shifter_curse.must_be_player"));
+                return 0;
+            }
             boolean newSetting = BoolArgumentType.getBool(commandContext, "value");
             RegPlayerSkinComponent.SKIN_SETTINGS.get(player).setKeepOriginalSkin(newSetting);
             RegPlayerSkinComponent.SKIN_SETTINGS.sync(player);
