@@ -5400,7 +5400,6 @@
     "\n¿ʎʇᴉunʇɹoddo sᴉɥʇ ǝsᴉꞁᴉʇn pꞁnoɥs noʎ sdɐɥɹǝd ˙˙˙ʇnᗺ ˙uʍɐp ʇɐ ǝpɐɟ sʇɔǝɟɟǝ sʇI\n˙˙˙ʎpoq ɹnoʎ sɹǝʇꞁɐ uooW pǝsɹnƆ ǝɥ⟘"
   ],
   "command.shape_shifter_curse.no_permission_dynamic_form": "ɯɹoɟ sᴉɥʇ ǝsn oʇ uoᴉssᴉɯɹǝd ǝʌɐɥ ʇ,uop no⅄",
-  "command.shape_shifter_curse.target_transforming": "˙ᵷuᴉɯɹoɟsuɐɹʇ ɥsᴉuᴉɟ oʇ ɹǝʎɐꞁd ʇǝᵷɹɐʇ ǝɥʇ ɹoɟ ʇᴉɐM",
   "command.shape_shifter_curse.no_permission_form": "ɯɹoɟ sᴉɥʇ ǝsn oʇ uoᴉssᴉɯɹǝd ǝʌɐɥ ʇ,uop no⅄",
   "command.shape_shifter_curse.no_permission_sub_form": "ɯɹoɟ sᴉɥʇ ǝsn oʇ uoᴉssᴉɯɹǝd ǝʌɐɥ ʇ,uop no⅄",
   "command.shape_shifter_curse.perk.empty": [
@@ -9918,6 +9917,8 @@
   "command.shape_shifter_curse.location_adjusted": "%3$s :Xuoᴉʇɐʇoᴚ '%2$s :ʇǝsɟɟO '%1$s :ǝɹʇuǝƆ ¡pǝʇsnɾpɐ uoᴉʇɐɔoꞀ",
   "command.shape_shifter_curse.error_change_skin": "%s :uᴉʞs ɹǝʎɐꞁd ǝᵷuɐɥɔ uǝɥʍ ɹoɹɹƎ",
   "command.shape_shifter_curse.must_be_player": "¡ɹǝʎɐꞁd ɐ ǝq ʇsnW",
+  "command.shape_shifter_curse.keep_original_skin_enabled": "¡uᴉʞs ꞁɐuᴉᵷᴉɹo ɹnoʎ ǝsn oʇ ʇǝs ʎꞁꞁnɟssǝɔɔnS",
+  "command.shape_shifter_curse.keep_original_skin_disabled": "¡uᴉʞs uᴉ-ʇꞁᴉnq ǝsn oʇ ʇǝs ʎꞁꞁnɟssǝɔɔnS",
   "command.shape_shifter_curse.error_log_form_color": "%s :ɹoꞁoɔ ɯɹoɟ ɹǝʎɐꞁd ᵷoꞁ uǝɥʍ ɹoɹɹƎ",
   "command.shape_shifter_curse.error_change_form_color": "%s :ɹnoꞁoɔ ɯɹoɟ ɹǝʎɐꞁd ǝᵷuɐɥɔ uǝɥʍ ɹoɹɹƎ",
   "command.shape_shifter_curse.invalid_color_format": "¡ʇɐɯɹoɟ ɹnoꞁoɔ pᴉꞁɐʌuI",
@@ -9933,60 +9934,120 @@
   "codex.form.shape-shifter-curse.sika_deer_0.title": {
     "text": "",
     "extra": [
-      "˙ǝɹoɟǝq uɐɥʇ ʎꞁᵷuoɹʇs ǝɹoɯ noʎ sʍɐɹp ",
+      "˙ǝɹoɟǝq uɐɥʇ ǝɹoɯ noʎ sʍɐɹp ",
       {
         "color": "#aa00aa",
         "text": "ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs"
       },
-      " ǝɥ⟘ ˙ʎpoq ɹnoʎ ǝᵷuɐɥɔ oʇ unᵷǝq sɐɥ ǝsɹnɔ ǝɥ⟘"
+      " ǝɥʇ ⸵ʎpoq ɹnoʎ ʇɔǝɟɟɐ oʇ unᵷǝq sɐɥ ǝsɹnɔ ǝɥ⟘"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_0.equip": [
     "ǝuoN"
   ],
-  "codex.form.shape-shifter-curse.sika_deer_0.appearance": [
-    "˙ɥɔʇᴉ sᴉ op oʇ sɯǝǝs ʇᴉ ꞁꞁɐ 'ɥᵷnoɥʇ 'ɹɐɟ oS\n˙ʎpoq ɹnoʎ uo ʍoɹᵷ oʇ unᵷǝq sɐɥ ǝʇᴉɥʍ ɥʇᴉʍ pǝʞɔǝꞁɟ ɹnɟ ʇɹoɥS\n˙pɐǝɥ ɹnoʎ uo uǝsᴉɹ ǝʌɐɥ sdɯnq ʇɔuᴉʇsᴉp oʍ⟘\n˙ʇno ʇᴉ ǝʞɐɯ ǝʇᴉnb ʇouuɐɔ noʎ ɯɹoɟ ʇuǝsǝɹd ɹnoʎ uI ˙ǝʌᴉsnꞁǝ sᴉ ʇᴉ ʇnq 'ǝɔᴉoʌ ʇuᴉɐɟ ɐ ɹɐǝɥ noʎ ʞuᴉɥʇ no⅄"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.appearance": {
+    "text": "",
+    "extra": [
+      "˙ɥɔʇᴉ noʎ ǝʞɐɯ oʇ ɯǝǝs ʎꞁuo ʎǝɥʇ 'ɥᵷnoɥʇ 'ʍou ɹoℲ\n˙ʎpoq ɹnoʎ uo ʍoɹᵷ oʇ unᵷǝq sɐɥ sʇods ǝʇᴉɥʍ ɥʇᴉʍ pǝuɹǝʇʇɐd ɹnɟ ʇɹoɥS\n˙pɐǝɥ ɹnoʎ uo uǝsᴉɹ ǝʌɐɥ sdɯnq ʇɔuᴉʇsᴉp oʍ⟘\n˙ʇᴉ ǝʌᴉǝɔɹǝd ʎꞁnɹʇ ʇouuɐɔ noʎ 'ɯɹoɟ ʇuǝɹɹnɔ ɹnoʎ uᴉ—ꞁɐǝɹǝɥʇǝ puɐ ǝʌᴉsnꞁǝ sᴉ ʇᴉ ʇǝʎ '",
+      {
+        "color": "#aa00aa",
+        "text": "ǝɔᴉoʌ ʇuᴉɐɟ"
+      },
+      " ɐ ɹɐǝɥ oʇ ɯǝǝs no⅄"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_0.pros": {
     "text": "",
     "extra": [
-      "˙sʇɔǝɟɟǝ ǝpᴉs ǝʌɐɥ ǝɯoS ˙puɐɥ ɹnoʎ uᴉ sɯǝʇᴉ sɐ ɹo pꞁɹoʍ ǝɥʇ uᴉ sʞɔoꞁq sɐ ɹǝɥʇᴉǝ 'sǝʌɐǝꞁ puɐ sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ",
+      "˙sʇɔǝɟɟǝ ǝpᴉs ʎɹɹɐɔ ǝɯos ɥᵷnoɥʇ '",
       {
-        "color": "#4a7298",
-        "text": "ʞɔᴉꞁɔ-ʇɥᵷᴉᴚ"
+        "color": "#0000aa",
+        "text": "sɯǝʇᴉ sɐ puɐ sʞɔoꞁq pǝɔɐꞁd sɐ ɥʇoq sǝʌɐǝꞁ puɐ 'sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ʞɔᴉꞁɔ-ʇɥᵷᴉɹ"
       },
-      "\n˙ɹǝᵷunɥ ǝɹoɯ ʎɟsᴉʇɐs ʍou ʎǝɥ⟘ ˙ʇɐǝɯ uɐɥʇ ɹǝɥʇo spooɟ ɯoɹɟ ʇuǝɯɥsᴉɹnou ǝɹoɯ sʍɐɹp ʎpoq ɹno⅄\n˙ɹǝʇsɐɟ ǝꞁʇʇᴉꞁ ɐ unɹ no⅄"
+      " uɐɔ no⅄\n˙ɯǝɥʇ ɯoɹɟ ",
+      {
+        "color": "#0000aa",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ɹǝɥᵷᴉɥ"
+      },
+      " ᵷuᴉuᴉɐᵷ 'ʎꞁʇuǝᴉɔᴉɟɟǝ ǝɹoɯ ",
+      {
+        "color": "#0000aa",
+        "text": "spooɟ ʇɐǝɯ-uou"
+      },
+      " sqɹosqɐ ʎpoq ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "pǝsɐǝɹɔuᴉ ʎꞁʇɥᵷᴉꞁs sɐɥ pǝǝds ᵷuᴉuunɹ"
+      },
+      " ɹno⅄"
     ]
   },
-  "codex.form.shape-shifter-curse.sika_deer_0.cons": [
-    "˙ɹǝᵷunɥ ssǝꞁ sǝᴉɟsᴉʇɐs ʇI ˙ʇɐǝɯ ᵷuᴉʇsǝᵷᴉp oʇ pǝʇᴉns ssǝꞁ sɯǝǝs ʎpoq ɹno⅄"
-  ],
-  "codex.form.shape-shifter-curse.sika_deer_0.instincts": [
-    "…ꞁꞁɐ ɹǝʇɟɐ ɥɔɐɯoʇs oʇ pɹɐɥ os ǝq ʇ,upꞁnoʍ ʇɐɥʇ ǝqʎɐW ˙noʎ ɟo ʇuoɹɟ uᴉ ǝɹǝɥʇ ʇɥᵷᴉɹ ᵷuᴉʍoɹᵷ sʇuɐꞁd ǝɥʇ ᵷuᴉʇɐǝ ʎɹʇ oʇ ʇuɐʍ ʎꞁuǝppns no⅄"
-  ],
-  "codex.form.shape-shifter-curse.sika_deer_1.title": [
-    "˙ooʇ ǝʌᴉʇᴉsuǝs ǝɹoɯ ʎpoq ɹnoʎ sǝʞɐɯ ǝɹnʇɐu snoᴉʇnɐɔ 'pᴉɯᴉʇ s,ɹǝǝp ɐ ʇǝ⅄\n˙ɥʇᵷuǝɹʇs ɹǝʇɐǝɹᵷ noʎ sǝʌᴉᵷ pꞁᴉnq ʍǝu ɹno⅄"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_0.cons": {
+    "text": "",
+    "extra": [
+      "˙",
+      {
+        "color": "#aa0000",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ssǝꞁ"
+      },
+      " sǝpᴉʌoɹd ʇᴉ ⸵",
+      {
+        "color": "#aa0000",
+        "text": "ʇɐǝɯ ᵷuᴉʇsǝᵷᴉp oʇ pǝʇᴉns ɹǝᵷuoꞁ ou"
+      },
+      " sɯǝǝs ʎpoq ɹno⅄"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_0.instincts": {
+    "text": "",
+    "extra": [
+      "˙˙˙ꞁꞁɐ ɹǝʇɟɐ ʇdǝɔɔɐ oʇ pɹɐɥ os ǝq ʇ,upꞁnoʍ ʇɐɥʇ sdɐɥɹǝd—",
+      {
+        "color": "#aa00aa",
+        "text": "noʎ ɟo ʇuoɹɟ uᴉ ʇɥᵷᴉɹ ᵷuᴉʍoɹᵷ sʇuɐꞁd ǝɥʇ ᵷuᴉʇɐǝ"
+      },
+      " ʎɹʇ oʇ pǝʇdɯǝʇ ꞁǝǝɟ ʎꞁuǝppns no⅄"
+    ]
+  },
+  "codex.form.shape-shifter-curse.sika_deer_1.title": {
+    "text": "",
+    "extra": [
+      "˙ǝʌᴉʇᴉsuǝs ǝɹoɯ ʎpoq ɹnoʎ sǝʌɐǝꞁ ",
+      {
+        "color": "#aa00aa",
+        "text": "ɹǝǝp ɟo ǝɹnʇɐu snoᴉʇnɐɔ 'pᴉɯᴉʇ"
+      },
+      " ǝɥʇ ʇǝ⅄\n˙",
+      {
+        "color": "#aa00aa",
+        "text": "ɹǝᵷuoɹʇs"
+      },
+      " noʎ sǝʞɐɯ ǝɹnʇɔnɹʇs ʎpoq ʍǝu ɹno⅄"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_1.equip": {
     "text": "",
     "extra": [
-      "[",
       {
-        "color": "#006600",
-        "text": "ʇouꞰ ʇuɐɹᵷɐɹℲ"
-      },
-      "]"
+        "color": "#0000aa",
+        "text": "[ʇouꞰ ʇuɐɹᵷɐɹℲ]"
+      }
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_1.appearance": {
     "text": "",
     "extra": [
-      "˙ʎpoq ɹnoʎ ɟo ʇsoɯ sɹǝʌoɔ ʍou sʇods ǝʇᴉɥʍ ɥʇᴉʍ pǝuɹǝʇʇɐd ɹnɟ ʇɹoɥS\n˙ǝuoqꞁᴉɐʇ ɹnoʎ ʇɐ pǝʇnoɹds sɐɥ ɥsǝꞁɟ ɟo qnu ʇɟos ɐ puɐ 'pǝuǝɥʇᵷuǝꞁ ǝʌɐɥ sɹɐǝ ɹno⅄\n˙ǝɹoɯ ǝɥʇ ꞁꞁɐ unɹ oʇ ʇuɐʍ noʎ sǝʞɐɯ ʇᴉ puɐ 'ʎꞁǝɹᴉʇuǝ sdᴉʇ ɹᴉǝɥʇ ɹǝʌoɔ sꞁᴉɐN ˙uɹoɥ oʇuᴉ uǝpɹɐɥ oʇ ᵷuᴉuuᴉᵷǝq ǝɹɐ sǝoʇ puɐ sɹǝᵷuᴉɟ ɹno⅄\n˙ʇǝʌꞁǝʌ uᴉ sɹǝꞁʇuɐ ǝᵷuɐɹo-ʍoꞁꞁǝʎ 'ʇɹoɥs oʇuᴉ uʍoɹᵷ ǝʌɐɥ pɐǝɥ ɹnoʎ uo sʇuᴉod ǝɥ⟘\n˙pǝɔunouoɹd ǝɹoɯ ǝɹɐ ǝɔuɐɹɐǝddɐ ɹnoʎ uᴉ sǝᵷuɐɥɔ ǝɥʇ puɐ '",
+      "˙ʎpoq ɹnoʎ ɟo ʇsoɯ sɹǝʌoɔ ʍou sʇods ǝʇᴉɥʍ ɥʇᴉʍ pǝuɹǝʇʇɐd ɹnɟ ʇɹoɥS\n˙ǝuoqꞁᴉɐʇ ɹnoʎ ʇɐ pǝʇnoɹds sɐɥ ɥsǝꞁɟ ɟo pnq ʇɟos ɐ puɐ 'pǝʇɐᵷuoꞁǝ ǝʌɐɥ sɹɐǝ ɹno⅄\n˙unɹ oʇ ǝᵷɹn ǝɥʇ ɥʇᴉʍ noʎ ᵷuᴉꞁꞁᴉɟ puɐ sdᴉʇ ɹᴉǝɥʇ ᵷuᴉɥʇɐǝɥs sꞁᴉɐu ʞɔᴉɥʇ 'ǝzᴉuᴉʇɐɹǝʞ oʇ unᵷǝq ǝʌɐɥ sǝoʇ puɐ sɹǝᵷuᴉɟ ɹno⅄\n˙ǝnɥ ǝᵷuɐɹo-ʍoꞁꞁǝʎ ɯɹɐʍ ɐ ɟo sɹǝꞁʇuɐ ʇǝʌꞁǝʌ ʇɹoɥs oʇuᴉ pǝdoꞁǝʌǝp ǝʌɐɥ pɐǝɥ ɹnoʎ uo sqnu ǝɥ⟘\n˙pǝɔunouoɹd ǝɹoɯ uʍoɹᵷ ǝʌɐɥ ǝɔuɐɹɐǝddɐ ɹnoʎ oʇ sǝᵷuɐɥɔ ǝɥʇ puɐ '",
       {
         "color": "#aa00aa",
-        "text": "ᵷuᴉꞁꞁɐɔ ʇsǝɹoɟ"
+        "text": "noʎ oʇ ᵷuᴉꞁꞁɐɔ ʇsǝɹoɟ"
       },
-      " ǝɥʇ ꞁǝǝɟ uɐɔ no⅄ ˙ɹǝsoꞁɔ sꞁǝǝɟ ǝɹnʇɐu ɟo ǝɔɹoɟ ʇɐɥ⟘"
+      " ǝɥʇ ꞁǝǝɟ noʎ ⸵ɹǝsoꞁɔ sʍɐɹp ",
+      {
+        "color": "#aa00aa",
+        "text": "ǝɹnʇɐu ɟo ǝɔɹoɟ"
+      },
+      " ʇɐɥ⟘"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_1.pros": {
@@ -9994,20 +10055,40 @@
     "extra": [
       "˙",
       {
-        "color": "#4a7298",
-        "text": "ʇɥᵷᴉꞁuooɯ"
+        "color": "#0000aa",
+        "text": "ʇɥᵷᴉꞁuooɯ ʎq ʎꞁɹɐǝꞁɔ ǝǝs"
       },
-      " ʎq ʎꞁɹɐǝꞁɔ ǝǝs noʎ ʇǝꞁ sǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥɔ ǝɥ⟘\n˙sʇɔǝɟɟǝ ǝpᴉs ǝʌɐɥ ǝɯoS ˙puɐɥ ɹnoʎ uᴉ sɯǝʇᴉ sɐ ɹo pꞁɹoʍ ǝɥʇ uᴉ sʞɔoꞁq sɐ ɹǝɥʇᴉǝ 'sǝʌɐǝꞁ puɐ sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ",
+      " noʎ ʇǝꞁ ǝɹnʇɔnɹʇs ǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥƆ\n˙sʇɔǝɟɟǝ ǝpᴉs ʎɹɹɐɔ ǝɯos ɥᵷnoɥʇ '",
       {
-        "color": "#4a7298",
-        "text": "ʞɔᴉꞁɔ-ʇɥᵷᴉᴚ"
+        "color": "#0000aa",
+        "text": "sɯǝʇᴉ sɐ puɐ sʞɔoꞁq pǝɔɐꞁd sɐ ɥʇoq sǝʌɐǝꞁ puɐ 'sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ʞɔᴉꞁɔ-ʇɥᵷᴉɹ"
       },
-      "\n˙ɹǝᵷunɥ ǝɹoɯ ʎɟsᴉʇɐs ʍou ʎǝɥ⟘ ˙ʇɐǝɯ uɐɥʇ ɹǝɥʇo spooɟ ɯoɹɟ ʇuǝɯɥsᴉɹnou ǝɹoɯ sʍɐɹp ʎpoq ɹno⅄\n˙ɹǝpɹɐɥ ʇᴉɥ sʞɔɐʇʇɐ ǝǝꞁǝɯ ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      " uɐɔ no⅄\n˙ɯǝɥʇ ɯoɹɟ ",
       {
-        "color": "#4a7298",
+        "color": "#0000aa",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ɹǝɥᵷᴉɥ"
+      },
+      " ᵷuᴉuᴉɐᵷ 'ʎꞁʇuǝᴉɔᴉɟɟǝ ǝɹoɯ ",
+      {
+        "color": "#0000aa",
+        "text": "spooɟ ʇɐǝɯ-uou"
+      },
+      " sqɹosqɐ ʎpoq ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ɹǝpɹɐɥ ʇᴉɥ sʞɔɐʇʇɐ ǝǝꞁǝɯ"
+      },
+      " ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      {
+        "color": "#0000aa",
         "text": "ᘔ/⥝ ǝʌoqɐ sᴉ ǝᵷɐɹnoɔ"
       },
-      " ɹnoʎ uǝɥM ˙unɹ noʎ uǝɥʍ dɯnɾ ɹǝᵷuoɹʇs ɐ puɐ pǝǝds ǝɹoɯ noʎ ǝʌᴉᵷ sǝʌooɥ ɹno⅄"
+      " ɹnoʎ uǝɥM\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ʎʇᴉꞁᴉqɐ ᵷuᴉdɯnɾ puɐ pǝǝds ᵷuᴉuunɹ ɹnoʎ ǝɔuɐɥuǝ"
+      },
+      " sǝʌooɥ ɹno⅄"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_1.cons": {
@@ -10028,81 +10109,164 @@
         "color": "#aa0000",
         "text": "I ssǝuʞɐǝM"
       },
-      " noʎ ᵷuᴉʌᴉᵷ 'ɔᴉuɐd ɐ oʇuᴉ noʎ spuǝs ɹɐǝɟ '",
+      " ɥʇᴉʍ noʎ ᵷuᴉʇɔᴉꞁɟɟɐ 'ǝʇɐʇs pǝʞɔᴉuɐd ɐ oʇuᴉ noʎ sǝʌᴉɹp ɹɐǝɟ '",
       {
         "color": "#aa0000",
-        "text": "0ᘔ/⥝ ʍoꞁǝq sꞁꞁɐɟ ǝᵷɐɹnoɔ"
+        "text": "0ᘔ/⥝ ʍoꞁǝq sdoɹp ǝᵷɐɹnoɔ"
       },
-      " ɹnoʎ uǝɥM\n˙noʎ ǝsɐɥɔ ʎǝɥʇ ǝꞁᴉɥʍ suᴉɐɹp ʎꞁꞁɐnpɐɹᵷ ǝᵷɐɹnoɔ ɹnoʎ puɐ 'pǝʞoʌoɹdun noʎ ʞɔɐʇʇɐ ꞁꞁᴉʍ ",
+      " ɹnoʎ uǝɥM\n˙",
       {
         "color": "#aa0000",
-        "text": "sɹɐǝq ɹɐꞁod puɐ sꞁɐʞɔɐɾ 'sǝʌꞁoM"
+        "text": "ǝᵷɐɹnoɔ ɹnoʎ suᴉɐɹp ʎꞁᴉpɐǝʇs"
       },
-      " ˙sǝɹoʌᴉuɹɐɔ ɟo sǝʇᴉʇǝddɐ ǝɥʇ sɹᴉʇs ʇuǝɔs ʎʞsnɯ ɹno⅄\n˙ɹǝᵷunɥ ssǝꞁ sǝᴉɟsᴉʇɐs ʇI ˙ʇɐǝɯ ᵷuᴉʇsǝᵷᴉp oʇ pǝʇᴉns ssǝꞁ sɯǝǝs ʎpoq ɹno⅄\n˙sɹǝꞁʇuɐ ʇǝʌꞁǝʌ ɹnoʎ uo ꞁnɟuᴉɐd ʎꞁqɐɹɐǝqun sᴉ ʇǝɯꞁǝɥ ɐ ᵷuᴉɹɐǝM"
+      " ɯǝɥʇ ʎq pǝnsɹnd ᵷuᴉǝq puɐ '",
+      {
+        "color": "#aa0000",
+        "text": "noʎ ʞɔɐʇʇɐ ʎꞁǝʌᴉʇɔɐ ꞁꞁᴉʍ sɹɐǝq ɹɐꞁod puɐ 'sꞁɐʞɔɐɾ 'sǝʌꞁoʍ"
+      },
+      "—ʎzuǝɹɟ ɐ oʇuᴉ sǝɹoʌᴉuɹɐɔ sɹᴉʇs ʇuǝɔs ʎʞsnɯ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ssǝꞁ"
+      },
+      " sǝpᴉʌoɹd ʇᴉ ⸵",
+      {
+        "color": "#aa0000",
+        "text": "ʇɐǝɯ ᵷuᴉʇsǝᵷᴉp oʇ pǝʇᴉns ɹǝᵷuoꞁ ou"
+      },
+      " sɯǝǝs ʎpoq ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ʇǝɯꞁǝɥ ɐ ᵷuᴉɹɐǝʍ ɟo uᴉɐd ǝɥʇ ɹɐǝq ʇouuɐɔ"
+      },
+      " sɹǝꞁʇuɐ ʇǝʌꞁǝʌ ɹno⅄"
     ]
   },
-  "codex.form.shape-shifter-curse.sika_deer_1.instincts": [
-    "˙ɯǝɥʇ ʇsᴉsǝɹ oʇ ʎɹʇ pꞁnoɥs noʎ sdɐɥɹǝԀ ˙puᴉɯ ɹnoʎ uᴉ ʎꞁᵷuoɹʇs ǝɹoɯ puɐ ǝɹoɯ ʇꞁǝɟ sǝʌꞁǝsɯǝɥʇ ᵷuᴉʞɐɯ ǝɹɐ sʇɔuᴉʇsuᴉ ,sǝɹnʇɐǝɹɔ ɹǝɥʇO\n˙ʇsǝɹoɟ ǝɥʇ ɥᵷnoɹɥʇ unɹ oʇ ǝᵷɹn ǝɥʇ noʎ sǝʌᴉᵷ ʎpoq ʍǝu ɹno⅄\n˙ɹǝᵷuoɹʇs sʍoɹᵷ ssɐɹᵷ ɥsǝɹɟ ɹoɟ ᵷuᴉʌɐɹɔ ɹno⅄"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_1.instincts": {
+    "text": "",
+    "extra": [
+      "˙ɯǝɥʇ ʇsᴉsǝɹ oʇ ʎɹʇ pꞁnoɥs noʎ sdɐɥɹǝd—puᴉɯ ɹnoʎ uᴉ ɹǝɹɐǝꞁɔ ɹǝʌǝ sʍoɹᵷ sʇɔuᴉʇsuᴉ s,ǝɹnʇɐǝɹɔ ɹǝɥʇouɐ ɟo ǝɔuǝnꞁɟuᴉ ǝɥ⟘\n˙",
+      {
+        "color": "#aa00aa",
+        "text": "ʇsǝɹoɟ ǝɥʇ ɥᵷnoɹɥʇ unɹ"
+      },
+      " oʇ ǝᵷɹn ǝɥʇ ɥʇᴉʍ noʎ sꞁꞁᴉɟ ʎpoq ʍǝu ɹno⅄\n˙ɹǝᵷuoɹʇs sʍoɹᵷ ",
+      {
+        "color": "#aa00aa",
+        "text": "ssɐɹᵷ ɥsǝɹɟ"
+      },
+      " ɹoɟ ᵷuᴉʌɐɹɔ ɹno⅄"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_2.title": {
     "text": "",
     "extra": [
       "˙ɹǝʇɐʍ ɥʇnoɯ ɹnoʎ sǝʞɐɯ ",
       {
         "color": "#aa00aa",
-        "text": "ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs"
+        "text": "ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ʇuɐɹᵷɐɹɟ"
       },
-      " ʇǝǝʍs ǝɥ⟘ ˙ʍou sǝʇɐꞁnᵷun pǝoʇ-uǝʌǝ ǝɥʇ ɟo ǝuo ǝɹɐ no⅄"
+      " ǝɥʇ '",
+      {
+        "color": "#aa00aa",
+        "text": "sǝʇɐꞁnᵷun pǝoʇ-uǝʌǝ"
+      },
+      " ǝɥʇ ɟo ɹǝqɯǝɯ ɐ sⱯ"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.equip": {
     "text": "",
     "extra": [
-      "[",
       {
-        "color": "#006600",
-        "text": "ʇouꞰ ʇuɐɹᵷɐɹℲ"
+        "color": "#0000aa",
+        "text": "[ʇouꞰ ʇuɐɹᵷɐɹℲ]"
       },
-      "][",
       {
-        "color": "#006600",
-        "text": "ʇuɐpuǝԀ ɹǝꞁʇuⱯ ʍoꞁ⅁"
-      },
-      "]"
+        "color": "#0000aa",
+        "text": "[ʇuɐpuǝԀ ɹǝꞁʇuⱯ ʍoꞁ⅁]"
+      }
     ]
   },
-  "codex.form.shape-shifter-curse.sika_deer_2.appearance": [
-    "˙ʎpoq ǝꞁoɥʍ ɹnoʎ sɹǝʌoɔ ʇɐoɔ pǝʇʇods 'uʍoɹq pᴉpuǝꞁds Ɐ\n˙ǝdɐɥs pǝɟooɥ-uǝʌoꞁɔ 'ɹǝᴉpɹnʇs ɐ oʇuᴉ ʞɔɐq puǝq sǝuoq ᵷǝꞁ ɹno⅄ ˙uɹoɥ ɟooɥ ɟo sɥʇɐǝɥs ɥʇooɯs 'pɹɐɥ ǝɯoɔǝq ǝʌɐɥ sɹǝᵷuᴉɟ ɹno⅄\n˙ʎqɹɐǝu sǝɹnʇɐǝɹɔ snoɹǝᵷuɐp ɟo ʇuǝɔs ǝɥʇ dn ʞɔᴉd uɐɔ no⅄ ˙ǝꞁzznɯ ᵷuoꞁ ɐ oʇuᴉ pɹɐʍɹoɟ uʍoɹᵷ sɐɥ ǝɔɐɟ ɹno⅄\n˙uᴉɐᵷɐ ɹǝʌo ꞁꞁɐ ǝɔuɐꞁɐq oʇ uɹɐǝꞁ oʇ ǝʌɐɥ noʎ 'pɐǝɥ ɹnoʎ uo sɹǝꞁʇuɐ snoɯɹouǝ ɥɔns ɥʇᴉM\n˙uʍop ǝʇᴉɥʍ ɥʇᴉʍ pǝꞁꞁᴉɟ ǝɹɐ puɐ ꞁꞁᴉʇs ɹǝᵷuoꞁ uʍoɹᵷ ǝʌɐɥ sɹɐǝ ɹno⅄\n˙ʇɐǝɯ ɟo ꞁꞁǝɯs ǝɥʇ ʇɐ uoᴉsꞁnʌǝɹ ǝʌᴉʇɔuᴉʇsuᴉ uɐ ɥʇᴉʍ noʎ sꞁꞁᴉɟ poᵷ ɹǝǝp ǝɥʇ ɟo ʇᴉɹᴉds ǝɥʇ puɐ 's,ɹǝǝp ɐ ʎꞁɹɐǝu ʎɹǝʌ ʎpɐǝɹꞁɐ sᴉ ʎpoq ɹno⅄ ˙pɹǝɥ ǝɥʇ oʇuᴉ uɹoqʍǝu ɐ ǝɯoɔꞁǝʍ ʇɐɥʇ sꞁꞁɐɔ ᵷuᴉᵷuᴉɹ ʎq pǝpunoɹɹns 'ʍopɐǝɯ ɐ uᴉ puɐʇs noʎ sɯɐǝɹp ɹnoʎ uI"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_2.appearance": {
+    "text": "",
+    "extra": [
+      "˙sʇods ɥʇᴉʍ pǝꞁddɐp ʇɐoɔ uʍoɹq pᴉpuǝꞁds ɐ uᴉ pǝdɐɹp sᴉ ʎpoq ǝɹᴉʇuǝ ɹnoʎ puɐ\n'ǝɹnʇɔnɹʇs pǝɟooɥ-uǝʌoꞁɔ ɹǝᴉpɹnʇs ɐ oʇuᴉ pɹɐʍʞɔɐq puǝq sǝuoq ᵷǝꞁ ɹnoʎ ǝꞁᴉɥʍ 'uɹoɥ ɟooɥ ɟo sɥʇɐǝɥs ɥᵷnoʇ 'ɥʇooɯs oʇuᴉ pǝuǝpɹɐɥ ǝʌɐɥ sɹǝᵷuᴉɟ ɹno⅄\n˙ʎqɹɐǝu sǝɹnʇɐǝɹɔ snoɹǝᵷuɐp ɟo ʇuǝɔs ǝɥʇ ɥɔʇɐɔ noʎ ᵷuᴉʇʇǝꞁ 'ǝꞁzznɯ ᵷuoꞁ ɐ oʇuᴉ pɹɐʍɹoɟ pǝʇɐᵷuoꞁǝ sɐɥ ǝɔɐɟ ɹno⅄\n˙ǝɔuɐꞁɐq ɹnoʎ uɹɐǝꞁǝɹ oʇ noʎ ǝɔɹoɟ pɐǝɥ ɹnoʎ doʇɐ sɹǝꞁʇuɐ ʇɐǝɹᵷ ǝɥ⟘\n˙uʍop ǝʇᴉɥʍ ɥʇᴉʍ ʞɔᴉɥʇ pǝuᴉꞁ 'ꞁꞁᴉʇs ɹǝᵷuoꞁ uʍoɹᵷ ǝʌɐɥ sɹɐǝ ɹno⅄\n˙ʇɐǝɯ ɟo ꞁꞁǝɯs ǝɥʇ pɹɐʍoʇ uoᴉsꞁnʌǝɹ ǝʌᴉʇɔuᴉʇsuᴉ 'ǝɔɹǝᴉɟ ɐ ɥʇᴉʍ noʎ sꞁꞁᴉɟ ",
+      {
+        "color": "#aa00aa",
+        "text": "poᵷ ɹǝǝp ǝɥʇ ɟo ʇᴉɹᴉds"
+      },
+      " ǝɥʇ puɐ 's,ɹǝǝp ɐ oʇ ǝsoꞁɔ ʎɹǝʌ ʎpɐǝɹꞁɐ ǝɹɐ sʇᴉɐɹʇ ꞁɐɔᴉsʎɥd ɹno⅄ ˙puᴉʞ ɹᴉǝɥʇ ɟo uɹoqʍǝu ɐ ᵷuᴉɯoɔꞁǝʍ sꞁꞁɐɔ ᵷuᴉᵷuᴉɹ 'ɥᵷᴉɥ ʎq pǝpunoɹɹns 'ʍopɐǝɯ ɐ uodn puɐʇs noʎ sɯɐǝɹp ɹnoʎ uI"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_2.pros": {
     "text": "",
     "extra": [
-      "˙spuoɔǝs Ɛ ʎɹǝʌǝ sʞɔoꞁq ߈ᘔ uᴉɥʇᴉʍ sǝɹnʇɐǝɹɔ ɹǝɥʇo uᴉɐʇɹǝɔ puɐ sɹoʇɐpǝɹd sʇɔǝʇǝp ʇɐɥʇ uɐɔs ɐ ǝꞁᵷᵷoʇ oʇ ",
+      "˙",
       {
-        "color": "#4a7298",
-        "text": "⥝ ʎǝʞ ʎʇᴉꞁᴉqɐ"
+        "color": "#0000aa",
+        "text": "spuoɔǝs Ɛ ʎɹǝʌǝ sʞɔoꞁq ߈ᘔ uᴉɥʇᴉʍ sǝɹnʇɐǝɹɔ ɹǝɥʇo uᴉɐʇɹǝɔ puɐ sɹoʇɐpǝɹd sǝsuǝs"
       },
-      " ssǝɹԀ\n˙",
+      " ʇɐɥʇ ",
       {
-        "color": "#4a7298",
-        "text": "ʇɥᵷᴉꞁuooɯ"
+        "color": "#0000aa",
+        "text": "uɐɔs ᵷuᴉpɐǝɹds ɐ ǝꞁᵷᵷoʇ oʇ (⥝) ɹǝʍoԀ ǝʌᴉʇɔⱯ ssǝɹd"
       },
-      " ʎq ʎꞁɹɐǝꞁɔ ǝǝs noʎ ʇǝꞁ sǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥɔ ǝɥ⟘\n˙sʇɔǝɟɟǝ ǝpᴉs ǝʌɐɥ ǝɯoS ˙puɐɥ ɹnoʎ uᴉ sɯǝʇᴉ sɐ ɹo pꞁɹoʍ ǝɥʇ uᴉ sʞɔoꞁq sɐ ɹǝɥʇᴉǝ 'sǝʌɐǝꞁ puɐ sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ",
+      " :sǝɔuǝsǝɹd snoɹǝᵷuɐp ʇɔǝʇǝp noʎ sʇǝꞁ ꞁꞁǝɯs ɟo ǝsuǝs uǝǝʞ ɹno⅄\n˙",
       {
-        "color": "#4a7298",
-        "text": "ʞɔᴉꞁɔ-ʇɥᵷᴉᴚ"
+        "color": "#0000aa",
+        "text": "ʇɥᵷᴉꞁuooɯ ʎq ʎꞁɹɐǝꞁɔ ǝǝs"
       },
-      "\n˙ɹǝᵷunɥ ǝɹoɯ ʎɟsᴉʇɐs ʍou ʎǝɥ⟘ ˙ʇɐǝɯ uɐɥʇ ɹǝɥʇo spooɟ ɯoɹɟ ʇuǝɯɥsᴉɹnou ǝɹoɯ sʍɐɹp ʎpoq ɹno⅄\n˙",
+      " noʎ ʇǝꞁ ǝɹnʇɔnɹʇs ǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥƆ\n˙sʇɔǝɟɟǝ ǝpᴉs ʎɹɹɐɔ ǝɯos ɥᵷnoɥʇ '",
       {
-        "color": "#4a7298",
-        "text": "I uoᴉʇɐɹǝuǝᵷǝᴚ ɟo ǝʇɐɹ ǝɥʇ ɟꞁɐɥ"
+        "color": "#0000aa",
+        "text": "sɯǝʇᴉ sɐ puɐ sʞɔoꞁq pǝɔɐꞁd sɐ ɥʇoq sǝʌɐǝꞁ puɐ 'sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ʞɔᴉꞁɔ-ʇɥᵷᴉɹ"
       },
-      " ʇɐ ɥʇꞁɐǝɥ uᴉɐᵷǝɹ no⅄ ˙ɹǝʇsɐɟ ɹǝʌoɔǝɹ noʎ sdꞁǝɥ uoᴉʇnʇᴉʇsuoɔ s,ɹǝǝp Ɐ\n˙ɹǝpɹɐɥ ʇᴉɥ sʞɔɐʇʇɐ ǝǝꞁǝɯ ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      " uɐɔ no⅄\n˙ɯǝɥʇ ɯoɹɟ ",
       {
-        "color": "#4a7298",
+        "color": "#0000aa",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ɹǝɥᵷᴉɥ"
+      },
+      " ᵷuᴉuᴉɐᵷ 'ʎꞁʇuǝᴉɔᴉɟɟǝ ǝɹoɯ ",
+      {
+        "color": "#0000aa",
+        "text": "spooɟ ʇɐǝɯ-uou"
+      },
+      " sqɹosqɐ ʎpoq ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "I uoᴉʇɐɹǝuǝᵷǝᴚ ɟo ǝʇɐɹ ǝɥʇ Ɛ/ᘔ"
+      },
+      " ʎꞁɥᵷnoɹ ʇɐ ɥʇꞁɐǝɥ ᵷuᴉɹoʇsǝɹ '",
+      {
+        "color": "#0000aa",
+        "text": "ʎɹǝʌoɔǝɹ ɹnoʎ suǝɥʇᵷuǝɹʇs"
+      },
+      " uoᴉʇnʇᴉʇsuoɔ s,ɹǝǝp Ɐ\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ɹǝpɹɐɥ ʇᴉɥ sʞɔɐʇʇɐ ǝǝꞁǝɯ"
+      },
+      " ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      {
+        "color": "#0000aa",
         "text": "ᘔ/⥝ ǝʌoqɐ sᴉ ǝᵷɐɹnoɔ"
       },
-      " ɹnoʎ uǝɥM ˙sʞɔoꞁq ɐɯᵷɐɯ uo suɹnq ɯoɹɟ noʎ ʇɔǝʇoɹd sǝʌooɥ ɹno⅄\n˙ɹǝɥᵷᴉɥ dɯnɾ puɐ ɹǝʇsɐɟ ǝʌoɯ noʎ 'unɹ noʎ uǝɥM"
+      " ɹnoʎ uǝɥM\n˙",
+      {
+        "color": "#0000aa",
+        "text": "sʞɔoꞁq ɐɯᵷɐɯ ʎq pǝuɹnq ᵷuᴉǝq ɯoɹɟ noʎ ʇɔǝʇoɹd"
+      },
+      " sǝʌooɥ ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ɹǝɥᵷᴉɥ dɯnɾ"
+      },
+      " puɐ ",
+      {
+        "color": "#0000aa",
+        "text": "ɹǝʇsɐɟ uǝʌǝ ǝʌoɯ"
+      },
+      " noʎ 'ᵷuᴉʇuᴉɹds ǝꞁᴉɥM"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.cons": {
@@ -10118,96 +10282,208 @@
         "color": "#aa0000",
         "text": "snoǝsnɐu"
       },
-      " noʎ sǝʞɐɯ ꞁꞁǝɯs ǝɥʇ uǝʌƎ ˙ʇɐǝɯ ʍǝɥɔ ʇouuɐɔ sɹɐꞁoɯ ɹno⅄\n˙ɯᴉɐ oʇ ʇꞁnɔᴉɟɟᴉp ʇᴉ ǝʞɐɯ sꞁᴉdnd ꞁɐʇuozᴉɹoɥ ɹno⅄\n˙ǝɔᴉ ǝɥʇ puɐ sǝʌooɥ ɥʇooɯs ɹnoʎ uǝǝʍʇǝq uoᴉʇɔᴉɹɟ ou ʇsoɯꞁɐ sᴉ ǝɹǝɥ⟘\n˙ꞁꞁǝʍ sɐ ʞɹɐp ǝɥʇ uᴉ sqqǝ ʎꞁʍoꞁs ǝᵷɐɹnoɔ ɹnoʎ puɐ 'ɹǝᵷuoɹʇs sᴉ ɔᴉuɐd ɐ uᴉ ɹǝɟɟns noʎ ssǝuʞɐǝM ǝɥʇ 'noʎ ɹǝʇɟɐ ǝɯoɔ ꞁꞁᴉʍ sǝʌꞁoʍ ǝɹoW ˙ǝɹoɟǝq uɐɥʇ ǝɹoɯ noʎ uǝʇɥᵷᴉɹɟ sɹoʇɐpǝɹԀ\n˙",
+      " noʎ sǝʞɐɯ ꞁꞁǝɯs ǝɥʇ uǝʌǝ puɐ '",
       {
         "color": "#aa0000",
-        "text": "sǝuᴉʌ ɹo sɹǝppɐꞁ"
+        "text": "ʇɐǝɯ ʍǝɥɔ ʇouuɐɔ"
       },
-      " qɯᴉꞁɔ ɹǝᵷuoꞁ ou uɐɔ no⅄ ˙dᴉɹᵷ ɹᴉǝɥʇ ʇsoꞁ ʇnq ꞁꞁɐ ǝʌɐɥ sqɯᴉꞁǝɹoɟ pǝɟooɥ ɹno⅄\n˙sʇooq ɹo sᵷuᴉᵷᵷǝꞁ 'sʇǝɯꞁǝɥ ᵷuᴉɹɐǝʍ ɯoɹɟ noʎ dǝǝʞ ʍou sǝʌooɥ puɐ sɹǝꞁʇuɐ ɹno⅄"
+      " sɹɐꞁoɯ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ɯᴉɐ oʇ ɹǝpɹɐɥ ʇᴉ ǝʞɐɯ"
+      },
+      " sꞁᴉdnd ꞁɐʇuozᴉɹoɥ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ǝɔᴉ uo uoᴉʇɔᴉɹɟ ou ʇsoɯꞁɐ"
+      },
+      " ǝʌɐɥ sǝʌooɥ ɥʇooɯs ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "sʇuǝɯuoɹᴉʌuǝ ʞɹɐp uᴉ suᴉɐɹp ʎꞁʍoꞁs ǝᵷɐɹnoɔ"
+      },
+      " ɹnoʎ puɐ '",
+      {
+        "color": "#aa0000",
+        "text": "ɹǝᵷuoɹʇs sᴉ pǝʞɔᴉuɐd ǝꞁᴉɥʍ ɹǝɟɟns noʎ ssǝuʞɐǝM"
+      },
+      " ǝɥʇ '",
+      {
+        "color": "#aa0000",
+        "text": "noʎ ʇunɥ oʇ ǝɯoɔ ꞁꞁᴉʍ sǝʌꞁoʍ ǝɹoɯ"
+      },
+      "—ǝɹoɯ uǝʌǝ noʎ ǝʇɐpᴉɯᴉʇuᴉ sɹoʇɐpǝɹԀ\n˙",
+      {
+        "color": "#aa0000",
+        "text": "sǝuᴉʌ ɹo sɹǝppɐꞁ qɯᴉꞁɔ oʇ ǝꞁqɐun"
+      },
+      " noʎ ᵷuᴉʞɐɯ 'dᴉɹᵷ oʇ ʎʇᴉꞁᴉqɐ ꞁꞁɐ ʇsoꞁ ʎꞁɹɐǝu ǝʌɐɥ sqɯᴉꞁǝɹoɟ pǝɟooɥ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "sʇooq puɐ 'sᵷuᴉᵷᵷǝꞁ 'sʇǝɯꞁǝɥ ᵷuᴉddᴉnbǝ ɯoɹɟ noʎ ʇuǝʌǝɹd"
+      },
+      " ʍou sǝʌooɥ puɐ sɹǝꞁʇuɐ ɹno⅄"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_2.instincts": {
     "text": "",
     "extra": [
-      "¿noʎ ǝɹɐ 'ʇᴉ ᵷuᴉɹǝpᴉsuoɔ ʎꞁꞁɐǝɹ ʇou ǝɹ,no⅄\n˙",
+      "¿noʎ ǝɹɐ 'sᴉɥʇ ",
+      {
+        "color": "#aa00aa",
+        "text": "ᵷuᴉɹǝpᴉsuoɔ ʎꞁꞁɐnʇɔɐ"
+      },
+      " ʇou ǝɹ,no⅄\n˙",
       {
         "color": "#aa00aa",
         "text": "ʇuǝuɐɯɹǝd"
       },
-      " ǝq ʎꞁǝʞᴉꞁ ʎɹǝʌ pꞁnoʍ ǝᵷuɐɥɔ ǝɥʇ ʇnq …ǝᵷɐʇs ʇxǝu ǝɥʇ oʇ uoᴉʇɐɯɹoɟsuɐɹʇ ɹnoʎ ǝʞɐʇ pꞁnoɔ ",
+      " ǝq ʎꞁǝʞᴉꞁ ꞁꞁᴉʍ ssǝɔoɹd sᴉɥʇ ɥᵷnoɥʇ ˙˙˙ǝᵷɐʇs ʇxǝu ǝɥʇ oʇ uoᴉʇɐɯɹoɟsuɐɹʇ ɹnoʎ ǝʞɐʇ uɐɔ ",
       {
         "color": "#aa00aa",
         "text": "ʇsʎꞁɐʇɐƆ oɥɔƎ"
       },
-      " ɟo ǝsop Ɐ\n˙ǝsɹnoɔ ɹᴉǝɥʇ unɹ ʇǝʎ ʇou ǝʌɐɥ ʎpoq ɹnoʎ uᴉ sǝᵷuɐɥɔ ǝɥʇ :noʎ ǝpᴉsuᴉ dǝǝp ʎꞁʇuᴉɐɟ sɹᴉʇs ᵷuᴉɥʇǝɯoS\n˙ʍou noʎ ɟo ʇɹɐd ɐ ʎꞁꞁoɥʍ ǝɹɐ ʎǝɥ⟘ ˙noʎ ǝꞁqnoɹʇ ɹǝᵷuoꞁ ou sʇɔuᴉʇsuᴉ ɹno⅄"
+      " ɟo ǝsop Ɐ\n˙puǝ sʇᴉ pǝɥɔɐǝɹ ʇǝʎ ʇou sɐɥ uoᴉʇɐɯɹoɟsuɐɹʇ ɹnoʎ :",
+      {
+        "color": "#aa00aa",
+        "text": "sɹᴉʇs ʎꞁʇuᴉɐɟ"
+      },
+      " ᵷuᴉɥʇǝɯos 'noʎ uᴉɥʇᴉʍ dǝǝᗡ\n˙noʎ ɟo ʇɹɐd ɐ ǝɯoɔǝq ʎꞁꞁnɟ ǝʌɐɥ ʎǝɥʇ—noʎ ǝꞁqnoɹʇ ɹǝᵷuoꞁ ou sʇɔuᴉʇsuᴉ ɹno⅄"
     ]
   },
-  "codex.form.shape-shifter-curse.sika_deer_3.title": [
-    "˙ʍou sɹoʇɐpǝɹd ɹoɟ ʇno ǝʎǝ ʎɹɐʍ ɐ dǝǝʞ ɹǝʇʇǝq pɐɥ no⅄"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_3.title": {
+    "text": "",
+    "extra": [
+      "˙",
+      {
+        "color": "#aa00aa",
+        "text": "sɹoʇɐpǝɹd"
+      },
+      " ɟo ʎɹɐʍ ʎɐʇs ʇsǝq pɐɥ noʎ 'ʍou ɹoℲ"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_3.equip": {
     "text": "",
     "extra": [
-      "[",
       {
-        "color": "#006600",
-        "text": "ʇouꞰ ʇuɐɹᵷɐɹℲ"
+        "color": "#0000aa",
+        "text": "[ʇouꞰ ʇuɐɹᵷɐɹℲ]"
       },
-      "][",
       {
-        "color": "#006600",
-        "text": "ʇuɐpuǝԀ ɹǝꞁʇuⱯ ʍoꞁ⅁"
+        "color": "#0000aa",
+        "text": "[ʇuɐpuǝԀ ɹǝꞁʇuⱯ ʍoꞁ⅁]"
       },
-      "][",
       {
-        "color": "#006600",
-        "text": "ᵷuᴉᴚ ɹǝꞁʇuⱯ uɹoɥ⟘"
-      },
-      "]"
+        "color": "#0000aa",
+        "text": "[ᵷuᴉᴚ ɹǝꞁʇuⱯ uɹoɥ⟘]"
+      }
     ]
   },
-  "codex.form.shape-shifter-curse.sika_deer_3.appearance": [
-    "˙ᵷuᴉɹɐǝq ꞁnɟǝɔɐɹᵷ ɹnoʎ noʎ ǝʌᴉᵷ ʎǝɥʇ ɹǝɥʇǝᵷoʇ …ᵷuᴉsʍoɹq ɹoɟ ǝpɐɯ ʞɔǝu ᵷuoꞁ ɐ 'sɹǝꞁʇuɐ pᴉpuǝꞁds 'ʇɐǝɹᵷ ǝsoɥʇ 'ǝʇᴉɥʍ ɥʇᴉʍ pǝꞁddɐp ʇɐoɔ uʍoɹq ʇɹoɥs ɐ 'ᵷuᴉuunɹ ɹoɟ ʇꞁᴉnq sᵷǝꞁ puᴉɥ ʎpɹnʇs puɐ sǝʌooɥǝɹoɟ ɹǝpuǝꞁs 'ᵷuoꞀ\n˙ɹǝǝp ɐʞᴉs ꞁnɟᴉʇnɐǝq ɐ ɟo ʇɐɥʇ :ʎpoq ʇɔǝɟɹǝd ɐ noʎ pǝʇuɐɹᵷ puɐ oʇ noʎ pǝꞁ sʇɔuᴉʇsuᴉ ɹnoʎ ǝʇɐɟ ǝɥʇ ǝɔɐɹqɯǝ oʇ noʎ pǝpᴉnᵷ sɐɥ ʇᴉɹᴉds ɹǝǝp ǝɥ⟘"
-  ],
+  "codex.form.shape-shifter-curse.sika_deer_3.appearance": {
+    "text": "",
+    "extra": [
+      "˙ǝɹnʇsod ʇuɐᵷǝꞁǝ ɹnoʎ ɯɹoɟ ʎǝɥʇ ɹǝɥʇǝᵷoʇ ˙˙˙ᵷuᴉsʍoɹq ɹoɟ pǝʇᴉns ʞɔǝu ᵷuoꞁ ɐ puɐ 'sɹǝꞁʇuɐ ɟo ɹᴉɐd pᴉpuǝꞁds 'puɐɹᵷ ʇɐɥʇ 'sʇods ǝʇᴉɥʍ ɥʇᴉʍ pǝꞁddɐp ɹnɟ uʍoɹq ʇɹoɥs 'ᵷuᴉuunɹ ɹoɟ ʇꞁᴉnq sᵷǝꞁ puᴉɥ ʎpɹnʇs puɐ sǝʌooɥǝɹoɟ ɹǝpuǝꞁs ɟo ɹᴉɐd Ɐ\n˙",
+      {
+        "color": "#aa00aa",
+        "text": "ɹǝǝp ɐʞᴉs ꞁnɟǝɔɐɹᵷ"
+      },
+      " ɐ—ʎpoq ʇɔǝɟɹǝd ɐ noʎ uodn pǝʍoʇsǝq puɐ sʇɔuᴉʇsuᴉ ɹnoʎ ɟo ʎuᴉʇsǝp ǝɥʇ ʇdǝɔɔɐ oʇ noʎ pǝpᴉnᵷ sɐɥ ",
+      {
+        "color": "#aa00aa",
+        "text": "ʇᴉɹᴉdS ɹǝǝᗡ"
+      },
+      " ǝɥ⟘"
+    ]
+  },
   "codex.form.shape-shifter-curse.sika_deer_3.pros": {
     "text": "",
     "extra": [
-      "˙noʎ uɹnq ʇouuɐɔ sʞɔoꞁq ɐɯᵷɐɯ puɐ 'ᵷuᴉʞꞁɐʍ ǝꞁᴉɥʍ ʞɔoꞁq ꞁꞁnɟ ɐ dn dǝʇs sʎɐʍꞁɐ uɐɔ noʎ 'sǝʌooɥ puɐ sᵷǝꞁ ᵷuoꞁ ɹnoʎ oʇ sʞuɐɥ⟘\n˙",
+      "˙",
       {
-        "color": "#4a7298",
-        "text": "ǝᵷɐɹnoɔ 0⥝"
+        "color": "#0000aa",
+        "text": "sʞɔoꞁq ɐɯᵷɐɯ ʎq pǝuɹnq ǝq ʇouuɐɔ"
       },
-      " sǝɹoʇsǝɹ ʞɔoꞁq ꞁnɟssǝɔɔns Ɐ ˙ɯǝɥʇ ǝꞁqɐsᴉp uɐɔ ǝxɐ uɐ uǝʌǝ ʇoN ˙ǝᵷɐɯɐp ʞɔoꞁq oʇ ǝᵷɐɹnoɔ ᵷuᴉpuǝds ʎꞁᴉpɐǝʇs 'pꞁǝᴉɥs ɐ ǝʞᴉꞁ sɹǝꞁʇuɐ pɹɐɥ ɹnoʎ ǝɔɐɹq oʇ ",
+      " puɐ ",
       {
-        "color": "#4a7298",
-        "text": "ᘔ ʎǝʞ ʎʇᴉꞁᴉqɐ"
+        "color": "#0000aa",
+        "text": "ʎꞁssǝꞁʇɹoɟɟǝ sʇɥᵷᴉǝɥ ʞɔoꞁq-⥝ ꞁꞁnɟ dn dǝʇs"
       },
-      " pꞁoH\n˙spuoɔǝs Ɛ ʎɹǝʌǝ sʞɔoꞁq ߈ᘔ uᴉɥʇᴉʍ sǝɹnʇɐǝɹɔ ɹǝɥʇo uᴉɐʇɹǝɔ puɐ sɹoʇɐpǝɹd sʇɔǝʇǝp ʇɐɥʇ uɐɔs ɐ ǝꞁᵷᵷoʇ oʇ ",
+      " ʍou uɐɔ noʎ 'sǝʌooɥ ɹǝpuǝꞁs ɹnoʎ oʇ sʞuɐɥ⟘\n˙",
       {
-        "color": "#4a7298",
-        "text": "⥝ ʎǝʞ ʎʇᴉꞁᴉqɐ"
+        "color": "#0000aa",
+        "text": "ǝᵷɐɹnoɔ ɹnoʎ ɟo 0⥝/⥝ sǝɹoʇsǝɹ"
       },
-      " ssǝɹԀ\n˙",
+      " ʞɔoꞁq ꞁnɟssǝɔɔns ɥɔɐǝ puɐ—",
       {
-        "color": "#4a7298",
-        "text": "ʇɥᵷᴉꞁuooɯ"
+        "color": "#0000aa",
+        "text": "sǝxɐ ʎq uǝʌǝ ǝꞁqɐʞɐǝɹqun"
       },
-      " ʎq ʎꞁɹɐǝꞁɔ ǝǝs noʎ ʇǝꞁ sǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥɔ ǝɥ⟘\n˙sʇɔǝɟɟǝ ǝpᴉs ǝʌɐɥ ǝɯoS ˙puɐɥ ɹnoʎ uᴉ sɯǝʇᴉ sɐ ɹo pꞁɹoʍ ǝɥʇ uᴉ sʞɔoꞁq sɐ ɹǝɥʇᴉǝ 'sǝʌɐǝꞁ puɐ sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ",
+      "—pꞁǝᴉɥs ɐ ǝʞᴉꞁ ",
       {
-        "color": "#4a7298",
-        "text": "ʞɔᴉꞁɔ-ʇɥᵷᴉᴚ"
+        "color": "#0000aa",
+        "text": "sɹǝꞁʇuɐ pɹɐɥ ɹnoʎ ɥʇᴉʍ ǝᵷɐɯɐp ʞɔoꞁq"
       },
-      "\n˙ɹǝᵷunɥ ǝɹoɯ ʎɟsᴉʇɐs ʍou ʎǝɥ⟘ ˙ʇɐǝɯ uɐɥʇ ɹǝɥʇo spooɟ ɯoɹɟ ʇuǝɯɥsᴉɹnou ǝɹoɯ sʍɐɹp ʎpoq ɹno⅄\n˙",
+      " oʇ ǝᵷɐɹnoɔ puǝds ʎꞁsnonuᴉʇuoɔ uɐɔ noʎ '",
       {
-        "color": "#4a7298",
-        "text": "I uoᴉʇɐɹǝuǝᵷǝᴚ ɟo ǝʇɐɹ ǝɥʇ ɟꞁɐɥ"
+        "color": "#0000aa",
+        "text": "(ᘔ) ɹǝʍoԀ ǝʌᴉʇɔⱯ ᵷuᴉpꞁoɥ"
       },
-      " ʇɐ ɥʇꞁɐǝɥ uᴉɐᵷǝɹ no⅄ ˙ɹǝʇsɐɟ ɹǝʌoɔǝɹ noʎ sdꞁǝɥ puɐ ʎʇᴉꞁɐʇᴉʌ ɹǝʇɐǝɹᵷ noʎ sǝʌᴉᵷ uoᴉʇnʇᴉʇsuoɔ s,ɹǝǝp Ɐ\n˙ǝᵷɐɯɐp ɐɹʇxǝ ꞁɐǝp sʞɔᴉʞ ɟooɥǝɹoɟ ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      " ʎᗺ\n˙",
       {
-        "color": "#4a7298",
+        "color": "#0000aa",
+        "text": "spuoɔǝs Ɛ ʎɹǝʌǝ sʞɔoꞁq ߈ᘔ uᴉɥʇᴉʍ sǝɹnʇɐǝɹɔ ɹǝɥʇo uᴉɐʇɹǝɔ puɐ sɹoʇɐpǝɹd sǝsuǝs"
+      },
+      " ʇɐɥʇ ",
+      {
+        "color": "#0000aa",
+        "text": "uɐɔs ᵷuᴉpɐǝɹds ɐ ǝꞁᵷᵷoʇ oʇ (⥝) ɹǝʍoԀ ǝʌᴉʇɔⱯ ssǝɹd"
+      },
+      " :sǝɔuǝsǝɹd snoɹǝᵷuɐp ʇɔǝʇǝp noʎ sʇǝꞁ ꞁꞁǝɯs ɟo ǝsuǝs uǝǝʞ ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ʇɥᵷᴉꞁuooɯ ʎq ʎꞁɹɐǝꞁɔ ǝǝs"
+      },
+      " noʎ ʇǝꞁ ǝɹnʇɔnɹʇs ǝʎǝ ɹnoʎ uᴉ sǝᵷuɐɥƆ\n˙sʇɔǝɟɟǝ ǝpᴉs ʎɹɹɐɔ ǝɯos ɥᵷnoɥʇ '",
+      {
+        "color": "#0000aa",
+        "text": "sɯǝʇᴉ sɐ puɐ sʞɔoꞁq pǝɔɐꞁd sɐ ɥʇoq sǝʌɐǝꞁ puɐ 'sǝssɐɹᵷ 'sɹǝʍoꞁɟ ʇɐǝ oʇ ʞɔᴉꞁɔ-ʇɥᵷᴉɹ"
+      },
+      " uɐɔ no⅄\n˙ɯǝɥʇ ɯoɹɟ ",
+      {
+        "color": "#0000aa",
+        "text": "ǝnꞁɐʌ ɹǝᵷunɥ ɹǝɥᵷᴉɥ"
+      },
+      " ᵷuᴉuᴉɐᵷ 'ʎꞁʇuǝᴉɔᴉɟɟǝ ǝɹoɯ ",
+      {
+        "color": "#0000aa",
+        "text": "spooɟ ʇɐǝɯ-uou"
+      },
+      " sqɹosqɐ ʎpoq ɹno⅄\n˙",
+      {
+        "color": "#0000aa",
+        "text": "I uoᴉʇɐɹǝuǝᵷǝᴚ ɟo ǝʇɐɹ ǝɥʇ Ɛ/ᘔ"
+      },
+      " ʎꞁɥᵷnoɹ ʇɐ ɥʇꞁɐǝɥ ᵷuᴉɹoʇsǝɹ '",
+      {
+        "color": "#0000aa",
+        "text": "ʎɹǝʌoɔǝɹ puɐ ʎʇᴉꞁɐʇᴉʌ ɹnoʎ suǝɥʇᵷuǝɹʇs"
+      },
+      " uoᴉʇnʇᴉʇsuoɔ s,ɹǝǝp Ɐ\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ǝᵷɐɯɐp ɐɹʇxǝ ꞁɐǝp sʞɔᴉʞ ɟooɥǝɹoɟ"
+      },
+      " ɹnoʎ 'puɐɥ uᴉɐɯ ɹnoʎ uᴉ ꞁooʇ ɹo uodɐǝʍ ou pꞁoɥ noʎ puɐ ",
+      {
+        "color": "#0000aa",
         "text": "ᘔ/⥝ ǝʌoqɐ sᴉ ǝᵷɐɹnoɔ"
       },
-      " ɹnoʎ uǝɥM\n˙unɹ ǝɥʇ uo dɯnɾ uɐɔ noʎ ɥᵷᴉɥ ʍoɥ puɐ pǝǝds ᵷuᴉuunɹ ɹnoʎ sǝsɐǝɹɔuᴉ ʎꞁʇɐǝɹᵷ pꞁᴉnq ɹno⅄"
+      " ɹnoʎ uǝɥM\n˙",
+      {
+        "color": "#0000aa",
+        "text": "ʎʇᴉꞁᴉqɐ ᵷuᴉdɯnɾ puɐ pǝǝds ᵷuᴉuunɹ ɹnoʎ sǝɔuɐɥuǝ ʎꞁʇɐǝɹᵷ"
+      },
+      " ǝɹnʇɔnɹʇs ʎpoq ɹno⅄"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_3.cons": {
@@ -10223,7 +10499,42 @@
         "color": "#aa0000",
         "text": "snoǝsnɐu"
       },
-      " noʎ sǝʞɐɯ ꞁꞁǝɯs ǝɥʇ uǝʌǝ puɐ 'ʇᴉ ʇsǝᵷᴉp oʇ ʎʇᴉꞁᴉqɐ ꞁꞁɐ ʇsoꞁ sɐɥ ʎpoq ɹno⅄ ˙ʎᵷɹǝuǝ noʎ ǝʌᴉᵷ ɹǝᵷuoꞁ ou uɐɔ ʇɐǝW\n˙ɯᴉɐ oʇ ʇꞁnɔᴉɟɟᴉp ʇᴉ ǝʞɐɯ sꞁᴉdnd ꞁɐʇuozᴉɹoɥ ɹno⅄\n˙ǝɔᴉ ǝɥʇ puɐ sǝʌooɥ ɥʇooɯs ɹnoʎ uǝǝʍʇǝq uoᴉʇɔᴉɹɟ ou ʇsoɯꞁɐ sᴉ ǝɹǝɥ⟘\n˙ɥsᴉʍ ɐ uɐɥʇ ǝɹoɯ ǝꞁʇʇᴉꞁ sᴉ ᵷuᴉqɯᴉꞁɔ 'dᴉɹᵷ ʇouuɐɔ ʇɐɥʇ sǝʌooɥǝɹoɟ ɥʇᴉM ˙ʎꞁpɐǝp ʎꞁꞁɐᴉɔǝdsǝ sᵷǝꞁ ɹnoʎ sǝɹnɾuᴉ ʇɐɥʇ ꞁꞁɐɟ ɐ sǝʞɐɯ osꞁɐ ʇI ˙ɹnoɯɹɐ oʇ pǝʇᴉns ʎpoq ɹnoʎ ɟo ʇɹɐd ou sǝʌɐǝꞁ puɐ ǝꞁppɐs ɐ ǝɹᴉnbǝɹ ʇɐɥʇ sꞁɐɯᴉuɐ ᵷuᴉpᴉɹ ʇno sǝꞁnɹ pꞁᴉnq pǝɟooɥ ɹno⅄\n˙",
+      " noʎ sǝʞɐɯ ꞁꞁǝɯs ǝɥʇ uǝʌǝ puɐ '",
+      {
+        "color": "#aa0000",
+        "text": "ʇɐǝɯ ʍǝɥɔ ʇouuɐɔ"
+      },
+      " sɹɐꞁoɯ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ɯᴉɐ oʇ ɹǝpɹɐɥ ʇᴉ ǝʞɐɯ"
+      },
+      " sꞁᴉdnd ꞁɐʇuozᴉɹoɥ ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ǝɔᴉ uo uoᴉʇɔᴉɹɟ ou ʇsoɯꞁɐ"
+      },
+      " ǝʌɐɥ sǝʌooɥ ɥʇooɯs ɹno⅄\n˙",
+      {
+        "color": "#aa0000",
+        "text": "ɥsᴉʍ ʇuɐʇsᴉp ɐ ǝɯoɔǝq sɐɥ ᵷuᴉqɯᴉꞁɔ"
+      },
+      " 'dᴉɹᵷ oʇ ǝꞁqɐun sǝʌooɥǝɹoɟ ɥʇᴉʍ puɐ '",
+      {
+        "color": "#aa0000",
+        "text": "ʎꞁpɐǝp ʎꞁꞁɐᴉɔǝdsǝ ǝɹoɟǝɹǝɥʇ ǝɹɐ sᵷǝꞁ ɹnoʎ oʇ sǝᴉɹnɾuᴉ ꞁꞁɐɟ"
+      },
+      " ⸵",
+      {
+        "color": "#aa0000",
+        "text": "ɹnoɯɹɐ ʎuɐ ɹɐǝʍ oʇ ǝꞁqɐun"
+      },
+      " noʎ sǝʌɐǝꞁ puɐ ",
+      {
+        "color": "#aa0000",
+        "text": "sʇunoɯ ᵷuᴉpᴉɹ ɯoɹɟ noʎ sʇuǝʌǝɹd"
+      },
+      " pꞁᴉnq pǝɟooɥ ɹno⅄\n˙",
       {
         "color": "#aa0000",
         "text": "ʇɐǝ ʇouuɐɔ"
@@ -10238,11 +10549,12 @@
         "color": "#aa0000",
         "text": "II ssǝuʞɐǝM"
       },
-      " uᴉɐᵷ noʎ '",
+      " ɹǝɟɟns noʎ '",
       {
         "color": "#aa0000",
-        "text": "ǝᵷɐɹnoɔ 0ᘔ/⥝ ʍoꞁǝᗺ"
-      }
+        "text": "0ᘔ/⥝ ʍoꞁǝq sdoɹp ǝᵷɐɹnoɔ"
+      },
+      " ɹnoʎ uǝɥM"
     ]
   },
   "codex.form.shape-shifter-curse.sika_deer_3.instincts": [
@@ -10256,23 +10568,23 @@
   "item.shape-shifter-curse.glow_antler_pendant": "ʇuɐpuǝԀ ɹǝꞁʇuⱯ ʍoꞁ⅁",
   "item.shape-shifter-curse.glow_antler_pendant.tooltip": "˙puoɔǝs ɹǝd 9˙0 oʇ ϛ˙⥝ ɯoɹɟ ssǝuʞɹɐp uᴉ ʇsoꞁ ǝᵷɐɹnoɔ sǝɔnpǝᴚ [ɯɹoℲ ɹǝǝᗡ]",
   "item.shape-shifter-curse.thorn_antler_ring": "ᵷuᴉᴚ ɹǝꞁʇuⱯ uɹoɥ⟘",
-  "item.shape-shifter-curse.thorn_antler_ring.tooltip": "˙(III suɹoɥ⟘) ɹǝʞɔɐʇʇɐ ǝɥʇ oʇ ǝᵷɐɯɐp ㄣ–⥝ ꞁɐǝp oʇ ǝɔuɐɥɔ %ϛㄣ ɐ sɐɥ ʞɔoꞁq ɹǝꞁʇuɐ ɥɔɐƎ [ɯɹoℲ ɹǝǝᗡ]",
+  "item.shape-shifter-curse.thorn_antler_ring.tooltip": "˙(III suɹoɥ⟘) ɹǝʞɔɐʇʇɐ ǝɥʇ oʇ ǝᵷɐɯɐp ߈–⥝ ꞁɐǝp oʇ ǝɔuɐɥɔ %ϛ߈ ɐ sɐɥ ʞɔoꞁq ɹǝꞁʇuɐ ɥɔɐƎ [ɯɹoℲ ɹǝǝᗡ]",
   "codex.form_group.shape-shifter-curse.sika_deer_form.commission": "¡[snoɯʎuouɐ uᴉɐɯǝɹ oʇ sǝɥsᴉʍ oɥʍ ɹoʇɔɐɟǝuǝq snoᴉɹǝʇsʎɯ ɐ] ʎq pǝɹosuods sɐʍ ɯɹoɟ sᴉɥ⟘",
   "codex.form.shape-shifter-curse.sika_deer_0.name": "(ꞁɐᴉʇᴉuI ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_0.name": "(ꞁɐᴉʇᴉuI ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
-  "origin.shape-shifter-curse.form_sika_deer_0.description": "˙ǝɹoɟǝq uɐɥʇ ʎꞁᵷuoɹʇs ǝɹoɯ noʎ sʍɐɹp ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ǝɥ⟘ ˙ʎpoq ɹnoʎ ǝᵷuɐɥɔ oʇ unᵷǝq sɐɥ ǝsɹnɔ ǝɥ⟘",
+  "origin.shape-shifter-curse.form_sika_deer_0.description": "˙ǝɹoɟǝq uɐɥʇ ǝɹoɯ noʎ sʍɐɹp ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ǝɥʇ ⸵ʎpoq ɹnoʎ ʇɔǝɟɟɐ oʇ unᵷǝq sɐɥ ǝsɹnɔ ǝɥ⟘",
   "shape-shifter-curse.form_sika_deer_0.model_name": "(ꞁɐᴉʇᴉuI ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "codex.form.shape-shifter-curse.sika_deer_1.name": "(⥝ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_1.name": "(⥝ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
-  "origin.shape-shifter-curse.form_sika_deer_1.description": "˙ooʇ ǝʌᴉʇᴉsuǝs ǝɹoɯ ʎpoq ɹnoʎ sǝʞɐɯ ǝɹnʇɐu snoᴉʇnɐɔ 'pᴉɯᴉʇ s,ɹǝǝp ɐ ʇǝ⅄\n˙ɥʇᵷuǝɹʇs ɹǝʇɐǝɹᵷ noʎ sǝʌᴉᵷ pꞁᴉnq ʍǝu ɹno⅄",
+  "origin.shape-shifter-curse.form_sika_deer_1.description": "˙ǝʌᴉʇᴉsuǝs ǝɹoɯ ʎpoq ɹnoʎ sǝʌɐǝꞁ ɹǝǝp ɟo ǝɹnʇɐu snoᴉʇnɐɔ 'pᴉɯᴉʇ ǝɥʇ ʇǝ⅄\n˙ɹǝᵷuoɹʇs noʎ sǝʞɐɯ ǝɹnʇɔnɹʇs ʎpoq ʍǝu ɹno⅄",
   "shape-shifter-curse.form_sika_deer_1.model_name": "(⥝ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "codex.form.shape-shifter-curse.sika_deer_2.name": "(ᘔ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_2.name": "(ᘔ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
-  "origin.shape-shifter-curse.form_sika_deer_2.description": "˙ɹǝʇɐʍ ɥʇnoɯ ɹnoʎ sǝʞɐɯ ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ʇǝǝʍs ǝɥ⟘ ˙ʍou sǝʇɐꞁnᵷun pǝoʇ-uǝʌǝ ǝɥʇ ɟo ǝuo ǝɹɐ no⅄",
+  "origin.shape-shifter-curse.form_sika_deer_2.description": "˙ɹǝʇɐʍ ɥʇnoɯ ɹnoʎ sǝʞɐɯ ssɐɹᵷ ɥsǝɹɟ ɟo ʇuǝɔs ʇuɐɹᵷɐɹɟ ǝɥʇ 'sǝʇɐꞁnᵷun pǝoʇ-uǝʌǝ ǝɥʇ ɟo ɹǝqɯǝɯ ɐ sⱯ",
   "shape-shifter-curse.form_sika_deer_2.model_name": "(ᘔ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "codex.form.shape-shifter-curse.sika_deer_3.name": "(ʇuǝuɐɯɹǝԀ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "origin.shape-shifter-curse.form_sika_deer_3.name": "(ʇuǝuɐɯɹǝԀ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
-  "origin.shape-shifter-curse.form_sika_deer_3.description": "˙ʍou sɹoʇɐpǝɹd ɹoɟ ʇno ǝʎǝ ʎɹɐʍ ɐ dǝǝʞ ɹǝʇʇǝq pɐɥ no⅄",
+  "origin.shape-shifter-curse.form_sika_deer_3.description": "˙sɹoʇɐpǝɹd ɟo ʎɹɐʍ ʎɐʇs ʇsǝq pɐɥ noʎ 'ʍou ɹoℲ",
   "shape-shifter-curse.form_sika_deer_3.model_name": "(ʇuǝuɐɯɹǝԀ ǝsɐɥԀ) ɯɹoℲ ɹǝǝᗡ ɐʞᴉS",
   "item.minecraft.potion.effect.to_sika_deer_0_potion": "uoᴉʇoԀ ǝsɹnƆ ɹǝǝᗡ ɐʞᴉS",
   "item.minecraft.splash_potion.effect.to_sika_deer_0_potion": "uoᴉʇoԀ ǝsɹnƆ ɹǝǝᗡ ɐʞᴉS ɥsɐꞁdS",
