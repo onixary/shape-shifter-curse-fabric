@@ -772,15 +772,7 @@
         "text": "inflict the target with 1 second of Wither III",
         "color": "#0000aa"
       },
-      {
-        "text": "\nYour undead power h"
-      },
-      {
-        "text": "as further strengt"
-      },
-      {
-        "text": "hened. "
-      },
+      "\nYour undead power has further strengthened. ",
       {
         "text": "When afflicted with Wither, your attacks spread the Wither effect",
         "color": "#0000aa"
@@ -1233,36 +1225,24 @@
       }
     ]
   },
-  "codex.form.shape-shifter-curse.anubis_wolf_3.title": {
-    "text": "",
-    "extra": [
-      "\nYour ",
-      {
-        "text": "soul",
-        "color": "#aa00aa"
-      },
-      {
-        "text": " is intertwined seamles"
-      },
-      {
-        "text": "s"
-      },
-      {
-        "text": "ly with the pack's;"
-      },
-      {
-        "text": " l"
-      },
-      {
-        "text": "eading the "
-      },
-      {
-        "text": "reborn pack",
-        "color": "#aa00aa"
-      },
-      " forward is your mission"
-    ]
-  },
+  "codex.form.shape-shifter-curse.anubis_wolf_3.title": [
+    {
+      "text": "",
+      "extra": [
+        "\nYour ",
+        {
+          "text": "soul",
+          "color": "#aa00aa"
+        },
+        " is intertwined seamlessly with the pack's; leading the ",
+        {
+          "text": "reborn pack",
+          "color": "#aa00aa"
+        },
+        " forward is your mission"
+      ]
+    }
+  ],
   "codex.form.shape-shifter-curse.axolotl_0.appearance": [
     "Pale red frond-like structures have grown on both sides of your cheeks. They remain constantly moist and seem to supplement your oxygen supply\n",
     "You notice wavy translucent fins forming at your extremities and on the newly grown tail\nYour skin has begun to feel noticeably damp"
@@ -1298,18 +1278,7 @@
   "codex.form.shape-shifter-curse.axolotl_0.pros": {
     "text": "",
     "extra": [
-      {
-        "text": "Thanks to additional oxyg"
-      },
-      {
-        "text": "e"
-      },
-      {
-        "text": "n absorption"
-      },
-      {
-        "text": ", you can "
-      },
+      "Thanks to additional oxygen absorption, you can ",
       {
         "text": "stay underwater longer",
         "color": "#0000aa"
