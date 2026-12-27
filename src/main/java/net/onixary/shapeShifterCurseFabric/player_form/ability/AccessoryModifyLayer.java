@@ -9,6 +9,7 @@ import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -18,15 +19,11 @@ public class AccessoryModifyLayer implements IModifyLayer {
 
     @Override
     public void modify(PowerCalcContext context, PlayerEntity player) {
-        IForm form = FormUtils.getPlayerForm(player);
-        List<Pair<AccessoryItem.SlotData, ItemStack>> allAccessory = TrinketUtils.getAllAccessory(player);
-        for (Pair<AccessoryItem.SlotData, ItemStack> accessoryPair : allAccessory) {
-            AccessoryItem.SlotData slot = accessoryPair.getLeft();
-            ItemStack stack = accessoryPair.getRight();
-            if (stack.getItem() instanceof TrinketUtils.CustomPowerTrinketInterface cpti) {
-
-            } else {
-
+        List<Identifier> layerIDs = AccessoryUtils.calc(player);
+        for (Identifier layerID : layerIDs) {
+            @Nullable IModifyLayer modifyLayer = RegModifyLayers.get(layerID);
+            if (modifyLayer != null) {
+                modifyLayer.modify(context, player);
             }
         }
     }
