@@ -36,6 +36,7 @@ public class NormalModifyLayer implements IModifyLayer, PriorityLoadableData<Nor
     // 上面之后写差不多的可以直接CV 下面的复制后得改
 
     protected final HashMap<Identifier, Integer> powerMap = new HashMap<>();
+    protected final HashMap<Identifier, Integer> otherLayerMap = new HashMap<>();
 
     @Override
     public NormalModifyLayer createBase(@Nullable Identifier id) {
@@ -49,6 +50,10 @@ public class NormalModifyLayer implements IModifyLayer, PriorityLoadableData<Nor
         for (Identifier id : powerMap.keySet()) {
             context.powerMap.put(id, powerMap.get(id) + context.powerMap.getOrDefault(id, 0));
         }
+        for (Identifier id : otherLayerMap.keySet()) {
+            IModifyLayer layer = RegModifyLayers.get(id);
+            if (layer != null && otherLayerMap.get(id) > 0) layer.modify(context, player);
+        }
     }
 
     /*
@@ -56,7 +61,8 @@ public class NormalModifyLayer implements IModifyLayer, PriorityLoadableData<Nor
         "id": "shape-shifter-curse:example",
         "data": {
             "shape-shifter-curse:no_render_arm": 1,
-            "shape-shifter-curse:form_meat_food_down": -1
+            "shape-shifter-curse:form_meat_food_down": -1,
+            "#shape-shifter-curse:example2": 1
         },
         "priority": 0,
         "override": false
@@ -66,14 +72,27 @@ public class NormalModifyLayer implements IModifyLayer, PriorityLoadableData<Nor
     public void loadData(@NotNull JsonObject json) throws JsonParseException {
         if (!json.has("data")) throw new JsonParseException("data is not found");
         powerMap.clear();  // 其实理论上不用写这个
-        for (String id : json.get("data").getAsJsonObject().keySet()) {
-            powerMap.put(new Identifier(id), json.get("data").getAsJsonObject().get(id).getAsInt());
+        otherLayerMap.clear();
+        JsonObject data = json.get("data").getAsJsonObject();
+        for (String id : data.keySet()) {
+            if (id.startsWith("#")) {
+                Identifier idReal = Identifier.tryParse(id.substring(1));
+                if (idReal == null) throw new JsonParseException("invalid id: " + id);
+                otherLayerMap.put(idReal, data.get(id).getAsInt());
+            } else {
+                Identifier idReal = Identifier.tryParse(id);
+                if (idReal == null) throw new JsonParseException("invalid id: " + id);
+                powerMap.put(idReal, data.get(id).getAsInt());
+            }
         }
     }
 
     public void applyNonOverride(NormalModifyLayer other) {
         for (Identifier id : other.powerMap.keySet()) {
             powerMap.put(id, powerMap.getOrDefault(id, 0) + other.powerMap.get(id));
+        }
+        for (Identifier id : other.otherLayerMap.keySet()) {
+            otherLayerMap.put(id, otherLayerMap.getOrDefault(id, 0) + other.otherLayerMap.get(id));
         }
     }
 }
