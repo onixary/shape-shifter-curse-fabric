@@ -1,0 +1,160 @@
+{
+  "FormID": "example_namespace:example",
+  "masterFormID": "shape-shifter-curse:feral_cat_sp",
+  "fallbackFormID": "shape-shifter-curse:allay_sp",
+  "bodyType": "FERAL",
+  "group": "example_namespace:example_group",
+  "renderFormID": "example_namespace:example",
+  "groupWeight": 1,
+  "tier": 1,
+  "modifyLayerID": "example_namespace:form_example",
+  "modifyLayerRaw": {
+    "example_namespace:extraRegPower": 1
+  },
+  "extraPowerRegister": {
+    "example_namespace:extraRegPower": {
+      "type": "origins:attribute",
+      "modifier": {
+        "name": "Nine lives health reduction",
+        "attribute": "minecraft:generic.max_health",
+        "value": -10.0,
+        "operation": "addition"
+      }
+    }
+  },
+  "PerkTreeID": "shape-shifter-curse:empty",
+  "eyeScale": 0.6,
+  "flag": [
+    "no_instinct",
+    "no_cursed_moon_effect",
+    "special_form"
+  ],
+  "anim": {
+    "shape-shifter-curse:transform_in_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:player_on_transform_feral_before"
+      }
+    },
+    "shape-shifter-curse:transform_out_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:player_on_transform_feral_after"
+      }
+    },
+    "shape-shifter-curse:idle_state": {
+      "controllerType": "shape-shifter-curse:sneak_anim_controller",
+      "anim": {
+        "animID": "example_namespace:form_example_idle"
+      },
+      "sneakAnim": {
+        "animID": "shape-shifter-curse:form_feral_common_sneak_idle"
+      }
+    },
+    "shape-shifter-curse:ride_state": {
+      "controllerType": "shape-shifter-curse:ride_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_sneak_idle"
+      },
+      "rideVehicleAnim": {
+        "animID": "shape-shifter-curse:feral_cat_sp_riding"
+      }
+    },
+    "shape-shifter-curse:walk_state": {
+      "controllerType": "shape-shifter-curse:sneak_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_walk",
+        "speed": 1.2,
+        "fade": 2
+      },
+      "sneakAnim": {
+        "animID": "shape-shifter-curse:form_feral_common_sneak_walk"
+      }
+    },
+    "shape-shifter-curse:sprint_state": {
+      "controllerType": "shape-shifter-curse:sneak_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_run",
+        "speed": 2.3
+      },
+      "sneakAnim": {
+        "animID": "shape-shifter-curse:form_feral_common_sneak_walk"
+      }
+    },
+    "shape-shifter-curse:swim_state": {
+      "controllerType": "shape-shifter-curse:swim_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_float"
+      },
+      "swimAnim": {
+        "animID": "shape-shifter-curse:form_feral_common_swim"
+      }
+    },
+    "shape-shifter-curse:mining_state": {
+      "controllerType": "shape-shifter-curse:sneak_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_dig"
+      },
+      "sneakAnim": {
+        "animID": "shape-shifter-curse:form_feral_common_sneak_dig"
+      }
+    },
+    "shape-shifter-curse:jump_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_jump"
+      }
+    },
+    "shape-shifter-curse:climb_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_climb"
+      }
+    },
+    "shape-shifter-curse:fall_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_fall"
+      }
+    },
+    "shape-shifter-curse:sleep_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_sleep"
+      }
+    },
+    "shape-shifter-curse:attack_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_attack"
+      }
+    },
+    "shape-shifter-curse:fall_flying_state": {
+      "controllerType": "shape-shifter-curse:one_anim_controller",
+      "anim": {
+        "animID": "shape-shifter-curse:form_feral_common_elytra_fly"
+      }
+    },
+    "shape-shifter-curse:flying_state": {
+      "controllerType": "shape-shifter-curse:use_other_state_anim_controller",
+      "StateControllerId": "shape-shifter-curse:fall_flying_state"
+    }
+  },
+  "animDefault": {
+    "controllerType": "shape-shifter-curse:sneak_anim_controller",
+    "anim": {
+      "animID": "example_namespace:form_example_idle"
+    },
+    "sneakAnim": {
+      "animID": "shape-shifter-curse:form_feral_common_sneak_idle"
+    }
+  },
+  "powerAnim": {
+    "shape-shifter-curse:attach_side": {
+      "animID": "shape-shifter-curse:bat_3_attach_side"
+    },
+    "shape-shifter-curse:attach_bottom": {
+      "animID": "shape-shifter-curse:attach_bottom"
+    }
+  }
+}

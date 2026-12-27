@@ -69,6 +69,7 @@ public class FormUtils {
     // 在此解释一下为什么要先变TechnicalFormOrigin后变目标Origin 因为形态能力还原依赖于不同Origin切换时的清除旧Power+添加新Power 如果Origin一样 就会导致饰品/子形态/额外能力挂载系统添加/删除的能力无法还原
     public static Origin TechnicalFormOrigin = null;
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static record ExtraPower(@NotNull Identifier LayerID, @NotNull Identifier FormID, @NotNull List<Identifier> PowerIDs) {
         public @NotNull Identifier getLayerID() { return LayerID; }
         public @NotNull Identifier getFormID() { return FormID; }
@@ -123,11 +124,15 @@ public class FormUtils {
         }
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static final HashMap<Identifier, ExtraPower> extraPowerRegistry = new HashMap<>();
+
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void registerExtraPower(Identifier identifier, ExtraPower extraPower) {
         extraPowerRegistry.put(identifier, extraPower);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void applyExtraPower(PlayerEntity player, Pair<Identifier, Identifier> layerData) {
         extraPowerRegistry.forEach((id, extraPower) -> {
             if (extraPower.canApply(layerData.getLeft(), layerData.getRight())) {
@@ -136,6 +141,7 @@ public class FormUtils {
         });
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void applyLayer(PlayerEntity player, Pair<Identifier, Identifier> layerData, boolean shouldReload) {
         // 临时 等移除Origins后再重新这部分
         OriginComponent component = ModComponents.ORIGIN.get(player);
@@ -221,6 +227,7 @@ public class FormUtils {
     }
 
     // 这个函数性能占用比较大 不要频繁调用
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void reApplyPower(PlayerEntity player) {
         PlayerFormComponent playerFormComponent = PlayerFormComponent.COMPONENT.get(player);
         IForm form = playerFormComponent.nowForm;

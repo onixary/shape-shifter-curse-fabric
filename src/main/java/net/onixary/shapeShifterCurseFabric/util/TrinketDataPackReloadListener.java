@@ -9,6 +9,7 @@ import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 
 import java.io.IOException;
 
+@Deprecated(since = "After Origins Dependent Removed")
 public class TrinketDataPackReloadListener implements SimpleSynchronousResourceReloadListener {
     @Override
     public Identifier getFabricId() {

@@ -19,8 +19,7 @@ public class SubFormModifyLayer implements IModifyLayer {
         if (!(form instanceof ISubForm subForm) || !subForm.isSubForm()) {
             return;
         }
-        Identifier layerID = subForm.getSubFormModifyLayers(player);
-        @Nullable IModifyLayer layer = RegModifyLayers.get(layerID);
+        @Nullable IModifyLayer layer = subForm.getSubFormModifyLayers(player);
         if (layer != null) {
             layer.modify(context, player);
         }

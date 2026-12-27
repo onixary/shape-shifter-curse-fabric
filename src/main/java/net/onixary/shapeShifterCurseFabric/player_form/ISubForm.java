@@ -3,6 +3,8 @@ package net.onixary.shapeShifterCurseFabric.player_form;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent;
 import org.jetbrains.annotations.NotNull;
@@ -60,7 +62,7 @@ public interface ISubForm extends IForm {
     }
 
     @Override
-    default Identifier getModifyLayers(PlayerEntity player) {
+    default @Nullable IModifyLayer getModifyLayers(PlayerEntity player) {
         IForm masterForm = this.getMasterForm();
         if (masterForm != null) {
             return masterForm.getModifyLayers(player);
@@ -68,8 +70,10 @@ public interface ISubForm extends IForm {
         throw new RuntimeException("Master form is null");
     }
 
-    default Identifier getSubFormModifyLayers(PlayerEntity player) {
+    default @Nullable IModifyLayer getSubFormModifyLayers(PlayerEntity player) {
         Identifier formID = this.getFormID();
-        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+        Identifier layerID = Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+        @Nullable IModifyLayer layer = RegModifyLayers.get(layerID);
+        return layer;
     }
 }

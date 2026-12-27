@@ -13,6 +13,8 @@ import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControllerDP.OneAnimController;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -47,8 +49,10 @@ public interface IForm {
     public void setFormGroup(IFormGroup group, int formTier);
 
     // 临时能力系统 等Origins移除后再写
+    @Deprecated(since = "After Origins Dependent Removed")
     public @NotNull Pair<Identifier, Identifier> getFormLayer();
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public default @Nullable Pair<Identifier, Identifier> getRenderLayerOverride() {
         return null;
     }
@@ -158,6 +162,7 @@ public interface IForm {
     default void onTransform_To(PlayerEntity player, IForm nextForm) { }
 
     // 应用Layer后
+    @Deprecated(since = "After Origins Dependent Removed")
     default void afterApplyLayer(PlayerEntity player) { }
 
     // 所有Power修改结束
@@ -220,9 +225,10 @@ public interface IForm {
         }
     }
 
-    // 改函数会炸 但加函数肯定不会炸
-    default Identifier getModifyLayers(PlayerEntity player) {
+    default @Nullable IModifyLayer getModifyLayers(PlayerEntity player) {
         Identifier formID = this.getFormID();
-        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+        Identifier layerID = Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+        @Nullable IModifyLayer layer = RegModifyLayers.get(layerID);
+        return layer;
     }
 }

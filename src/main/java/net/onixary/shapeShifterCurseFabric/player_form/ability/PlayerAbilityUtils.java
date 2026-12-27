@@ -1,10 +1,18 @@
 package net.onixary.shapeShifterCurseFabric.player_form.ability;
 
+import io.github.apace100.apoli.component.PowerHolderComponent;
+import io.github.apace100.apoli.power.PowerType;
+import io.github.apace100.apoli.power.PowerTypeRegistry;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.resource.ResourceType;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
+import org.jetbrains.annotations.NotNull;
 
 public class PlayerAbilityUtils {
     public static final Identifier PowerSource = ShapeShifterCurseFabric.identifier("form_power_engine");
@@ -53,4 +61,31 @@ public class PlayerAbilityUtils {
                     callback.modifyLayerCalc(context, player);
                 }
             });
+
+    public static void applyPowerSet(@NotNull PlayerEntity player, @NotNull PowerSet powerSet) {
+        PowerSet current = new PowerSet();
+        current.loadFormPlayer(player);
+        Pair<PowerSet, PowerSet> ARData = current.getDiff(powerSet);
+        PowerSet add = ARData.getLeft();
+        PowerSet remove = ARData.getRight();
+        for (Identifier power : add.powers) {
+            FormUtils.applyPower(player, power, PowerSource);
+        }
+        for (Identifier power : remove.powers) {
+            FormUtils.removePower(player, power, PowerSource);
+        }
+    }
+
+    public static void reApplyPower(@NotNull PlayerEntity player) {
+        applyPowerSet(player, PowerCalcContext.calc(player));
+    }
+
+    public static void __mountSSCEvent() {
+        FormModifyLayer.mountEvents();
+        SubFormModifyLayer.mountEvents();
+        PerkModifyLayer.mountEvents();
+        AccessoryModifyLayer.mountEvents();
+        ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new ModifyLayerLoader());
+        ResourceManagerHelper.get(ResourceType.SERVER_DATA).registerReloadListener(new AccessoryDataLoader());
+    }
 }

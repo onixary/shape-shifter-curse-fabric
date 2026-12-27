@@ -163,6 +163,7 @@ public class PerkUtils {
         return true;
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void loadAllPerk(PlayerEntity player, Identifier perkTreeID) {
         if (!(player instanceof ServerPlayerEntity playerEntity)) return;
         removeInValidPerk(player, perkTreeID);
