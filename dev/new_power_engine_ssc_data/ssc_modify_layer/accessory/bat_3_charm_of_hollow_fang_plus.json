@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:form_bat_charm_of_hollow_fang_trinket_plus": 1,
+    "shape-shifter-curse:form_vegetarian": -1,
+    "shape-shifter-curse:form_vegetarian_food_up": -1
+  },
+  "priority": 0,
+  "override": true
+}

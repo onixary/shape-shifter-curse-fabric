@@ -1,0 +1,22 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:amulet_bracelet_plus": {
+      "forms": {
+        "shape-shifter-curse:familiar_fox_0": {
+          "shape-shifter-curse:accessory/familiar_fox_0_amulet_bracelet_plus": 1
+        },
+        "shape-shifter-curse:familiar_fox_1": {
+          "shape-shifter-curse:accessory/familiar_fox_1_amulet_bracelet_plus": 1
+        },
+        "shape-shifter-curse:familiar_fox_2": {
+          "shape-shifter-curse:accessory/familiar_fox_2_amulet_bracelet_plus": 1
+        },
+        "shape-shifter-curse:familiar_fox_3": {
+          "shape-shifter-curse:accessory/familiar_fox_3_amulet_bracelet_plus": 1
+        }
+      }
+    }
+  }
+}

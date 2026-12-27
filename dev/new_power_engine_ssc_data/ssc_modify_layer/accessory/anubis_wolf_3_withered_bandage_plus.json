@@ -1,0 +1,8 @@
+{
+  "data": {
+    "shape-shifter-curse:form_anubis_wolf_3_withered_bandage_trinket_plus": 1,
+    "shape-shifter-curse:form_anubis_wolf_3_wither_on_hit": -1
+  },
+  "priority": 0,
+  "override": true
+}

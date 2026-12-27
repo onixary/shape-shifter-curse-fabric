@@ -1,0 +1,22 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:charm_of_night_crystal": {
+      "forms": {
+        "shape-shifter-curse:bat_0": {
+          "shape-shifter-curse:accessory/bat_0_charm_of_night_crystal": 1
+        },
+        "shape-shifter-curse:bat_1": {
+          "shape-shifter-curse:accessory/bat_1_charm_of_night_crystal": 1
+        },
+        "shape-shifter-curse:bat_2": {
+          "shape-shifter-curse:accessory/bat_2_charm_of_night_crystal": 1
+        },
+        "shape-shifter-curse:bat_3": {
+          "shape-shifter-curse:accessory/bat_3_charm_of_night_crystal": 1
+        }
+      }
+    }
+  }
+}
