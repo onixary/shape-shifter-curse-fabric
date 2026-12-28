@@ -225,10 +225,13 @@ public interface IForm {
         }
     }
 
-    default @Nullable IModifyLayer getModifyLayers(PlayerEntity player) {
+    default @Nullable Identifier getModifyLayerID(PlayerEntity player) {
         Identifier formID = this.getFormID();
-        Identifier layerID = Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
-        @Nullable IModifyLayer layer = RegModifyLayers.get(layerID);
-        return layer;
+        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+    }
+
+    default @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
+        @Nullable Identifier layerID = this.getModifyLayerID(player);
+        return layerID == null ? null : RegModifyLayers.get(layerID);
     }
 }

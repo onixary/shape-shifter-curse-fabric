@@ -14,7 +14,7 @@ public class FormModifyLayer implements IModifyLayer {
     @Override
     public void modify(PowerCalcContext context, PlayerEntity player) {
         IForm form = FormUtils.getPlayerForm(player);
-        @Nullable IModifyLayer layer = form.getModifyLayers(player);
+        @Nullable IModifyLayer layer = form.getModifyLayer(player);
         if (layer != null) {
             layer.modify(context, player);
         }

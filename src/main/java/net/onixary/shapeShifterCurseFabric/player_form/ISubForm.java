@@ -62,10 +62,10 @@ public interface ISubForm extends IForm {
     }
 
     @Override
-    default @Nullable IModifyLayer getModifyLayers(PlayerEntity player) {
+    default @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
         IForm masterForm = this.getMasterForm();
         if (masterForm != null) {
-            return masterForm.getModifyLayers(player);
+            return masterForm.getModifyLayer(player);
         }
         throw new RuntimeException("Master form is null");
     }
