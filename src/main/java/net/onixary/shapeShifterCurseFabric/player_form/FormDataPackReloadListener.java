@@ -13,7 +13,6 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
-@Deprecated(since = "After Origins Dependent Removed")
 public class FormDataPackReloadListener implements SimpleSynchronousResourceReloadListener {
     @Override
     public Identifier getFabricId() {
@@ -42,6 +41,7 @@ public class FormDataPackReloadListener implements SimpleSynchronousResourceRelo
             ShapeShifterCurseFabric.LOGGER.info("Loaded form data for " + formID);
         });
         // origins_power_extra
+        // 这部分才是移除Origins后要删的部分
         FormUtils.extraPowerRegistry.clear();
         manager.findResources("origins_power_extra", identifier -> identifier.getPath().endsWith(".json")).forEach((identifier, resource) -> {
             Identifier ID = new Identifier(identifier.getNamespace(), identifier.getPath().replace(".json", "").substring(20));

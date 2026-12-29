@@ -21,6 +21,7 @@ import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateEnum;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
 import net.onixary.shapeShifterCurseFabric.player_form.ability.SimpleModifyLayer;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.NeedCheckUsableForm;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent;
@@ -207,12 +208,18 @@ public class DynamicFormV2 implements IForm, ISubForm, NeedCheckUsableForm {
 
     private void loadBasicInfo() {
         Identifier groupID = Identifier.tryParse(_Gson_GetString(formData, "group", this.formID.toString()));
+        if (groupID == null) {
+            ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid group id: {}", this.formID, formData.get("group"));
+            groupID = this.formID;
+        }
         int weight = _Gson_GetInt(formData, "groupWeight", 1);
         int tier = _Gson_GetInt(formData, "tier", 1);
-        IFormGroup group = groupID == null ? null : RegPlayerForms.getPlayerFormGroup(groupID);
-        if (group != null) {
-            group.registerForm(tier, weight, this);
+        IFormGroup group = RegPlayerForms.getPlayerFormGroup(groupID);
+        if (group == null) {
+            group = new NormalGroup(groupID);
+            RegPlayerForms.registerDynamicPlayerFormGroup(group);
         }
+        group.registerForm(tier, weight, this);
         String bodyTypeStr = _Gson_GetString(formData, "bodyType", "NORMAL");
         try {
             this.bodyType = PlayerFormBodyType.valueOf(bodyTypeStr);
@@ -224,7 +231,8 @@ public class DynamicFormV2 implements IForm, ISubForm, NeedCheckUsableForm {
         if (Float.isNaN(this.eyeScale)) {
             this.eyeScale = this.bodyType == PlayerFormBodyType.FERAL ? 0.6f : 1.0f;
         }
-        this.modifyLayerID = Identifier.tryParse(_Gson_GetString(formData, "modifyLayerID", null));
+        Identifier modifyLayerIDFromJson = Identifier.tryParse(_Gson_GetString(formData, "modifyLayerID", null));
+        this.modifyLayerID = modifyLayerIDFromJson != null ? modifyLayerIDFromJson : Identifier.of(this.formID.getNamespace(), "form/" + this.formID.getPath());
         this.renderFormID = Identifier.tryParse(_Gson_GetString(formData, "renderFormID", null));
         HashSet<String> flags = new HashSet<>();
         if (this.formData.has("flag")) {
@@ -248,7 +256,6 @@ public class DynamicFormV2 implements IForm, ISubForm, NeedCheckUsableForm {
             this.perkTreeID = RegPerks.EMPTY_PERK_TREE;
         }
     }
-
     private void loadAnimData() {
         this.loadAnims();
         this.loadPowerAnim();
@@ -413,5 +420,29 @@ public class DynamicFormV2 implements IForm, ISubForm, NeedCheckUsableForm {
         }
     }
 
-    // TODO 还差ModifyLayer的挂载
+    private @Nullable IModifyLayer getJsonModifyLayer() {
+        if (this.modifyLayer == null) {
+            @Nullable IModifyLayer layer = RegModifyLayers.get(this.modifyLayerID);
+            return layer;
+        }
+        return this.modifyLayer;
+    }
+
+    @Override
+    public @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
+        if (this.masterForm == null) {
+            return this.getJsonModifyLayer();
+        } else {
+            return this.masterForm.getModifyLayer(player);
+        }
+    }
+
+    @Override
+    public @Nullable IModifyLayer getSubFormModifyLayers(PlayerEntity player) {
+        if (this.masterForm == null) {
+            return null;
+        } else {
+            return this.getJsonModifyLayer();
+        }
+    }
 }

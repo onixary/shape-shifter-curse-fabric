@@ -213,9 +213,11 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
         int weight = _Gson_GetInt(formData, "weight", 1);
         int tier = _Gson_GetInt(formData, "tier", 1);
         IFormGroup group = RegPlayerForms.getPlayerFormGroup(groupID);
-        if (group != null) {
-            group.registerForm(tier, weight, this);
+        if (group == null) {
+            group = new NormalGroup(groupID);
+            RegPlayerForms.registerDynamicPlayerFormGroup(group);
         }
+        group.registerForm(tier, weight, this);
         this.bodyType = PlayerFormBodyType.valueOf(_Gson_GetString(formData, "bodyType", "NORMAL"));
         this.eyeScale = _Gson_GetFloat(formData, "eyeScale", Float.NaN);
         if (Float.isNaN(this.eyeScale)) {
