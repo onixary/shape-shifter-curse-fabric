@@ -46,7 +46,7 @@ public class FormRenderUtils {
     public static boolean isRenderingInWorld = false;
 
     // { "layer(slot)": {"form": formRenderer} }
-    public static final HashMap<Identifier, HashMap<Identifier, FormRenderer>> formRendererRegistry = new HashMap<>();
+    public static final HashMap<Identifier, FormRenderer> formRendererRegistry = new HashMap<>();
 
     public static final Identifier DEFAULT_MAS = register_MAS(ShapeShifterCurseFabric.identifier("default"), DefaultModelAnimationSystem::new);
 
@@ -153,16 +153,12 @@ public class FormRenderUtils {
         return null;
     }
 
-    public static void registerFormRenderer(Identifier slotID, Identifier formID, FormRenderer renderer) {
-        formRendererRegistry.computeIfAbsent(slotID, k -> new HashMap<>()).put(formID, renderer);
+    public static void registerFormRenderer(Identifier formID, FormRenderer renderer) {
+        formRendererRegistry.put(formID, renderer);
     }
 
-    public static @Nullable FormRenderer getFormRenderer(Identifier slotID, Identifier formID) {
-        return formRendererRegistry.getOrDefault(slotID, new HashMap<>()).get(formID);
-    }
-
-    public static void loadFormRenderer(Identifier slotID, Identifier formID, FormRenderer renderer) {
-        formRendererRegistry.computeIfAbsent(slotID, k -> new HashMap<>()).put(formID, renderer);
+    public static @Nullable FormRenderer getFormRenderer(Identifier formID) {
+        return formRendererRegistry.get(formID);
     }
 
     public static Vec3d getPartPosition(ModelPart part) {
@@ -302,13 +298,12 @@ public class FormRenderUtils {
     }
      */
 
-
     // 由于服务器端有时没有同步Origins的数据 所以先临时删掉多重layer的功能 改为直接由Form Class提供数据 但是这个功能后续得加 得等剔除Origins
     public static List<FormRenderer> getPlayerAllFormRenderer(PlayerEntity player) {
         if (FormTextureUtils.useTempFormModel && Objects.equals(player, MinecraftClient.getInstance().player)) {
             List<FormRenderer> formRenderers = new ArrayList<>();
             Identifier formID = FormTextureUtils.tempFormModelProcessor.getLayerID();
-            FormRenderer formRenderer = FormRenderUtils.getFormRenderer(Identifier.of("origins", "origin"), formID);
+            FormRenderer formRenderer = FormRenderUtils.getFormRenderer(formID);
             if (formRenderer == null) {
                 return new ArrayList<>();
             }
@@ -318,23 +313,13 @@ public class FormRenderUtils {
         List<FormRenderer> formRenderers = new ArrayList<>();
         try {
             IForm form = FormUtils.getPlayerForm(player);
-            Pair<Identifier, Identifier> layerOverride = form.getRenderLayerOverride();
-            if (layerOverride != null) {
-                FormRenderer formRenderer = FormRenderUtils.getFormRenderer(layerOverride.getLeft(), layerOverride.getRight());
+            Identifier formLayerID = form.getFormRendererID();
+            if (formLayerID != null) {
+                FormRenderer formRenderer = FormRenderUtils.getFormRenderer(formLayerID);
                 if (formRenderer != null) {
                     formRenderers.add(formRenderer);
                 } else {
-                    ShapeShifterCurseFabric.LOGGER.warn("IForm.layerRenderOverwrite is not null, but the model is not registered: {} - {}", layerOverride.getLeft(), layerOverride.getRight());
-                }
-                return formRenderers;
-            }
-            Pair<Identifier, Identifier> currentLayer = form.getFormLayer();
-            if (currentLayer != null) {
-                FormRenderer formRenderer = FormRenderUtils.getFormRenderer(currentLayer.getLeft(), currentLayer.getRight());
-                if (formRenderer != null) {
-                    formRenderers.add(formRenderer);
-                } else {
-                    ShapeShifterCurseFabric.LOGGER.warn("IForm.formLayer is not null, but the model is not registered: {} - {}", currentLayer.getLeft(), currentLayer.getRight());
+                    ShapeShifterCurseFabric.LOGGER.warn("IForm.getFormRendererID is not null, but the model is not registered: {}", formLayerID);
                 }
                 return formRenderers;
             }

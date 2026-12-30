@@ -1,0 +1,27 @@
+{
+  "data": {
+    "shape-shifter-curse:sub_form_avali_sound_key": 1,
+    "shape-shifter-curse:sub_form_avali_side_block_attach":1,
+    "shape-shifter-curse:sub_form_avali_step_sound": 1,
+    "shape-shifter-curse:sub_form_avali_water_slowness":1,
+    "shape-shifter-curse:sub_form_avali_hot_health_down": 1,
+
+    "shape-shifter-curse:form_bat_3_sky_speed": -1,
+    "shape-shifter-curse:form_bat_3_damage_up_when_no_sun": -1,
+    "shape-shifter-curse:form_bat_3_ground_speed_down": -1,
+    "shape-shifter-curse:prevent_ranged_weapon_use": -1,
+    "shape-shifter-curse:form_vegetarian": -1,
+    "shape-shifter-curse:form_vegetarian_food_up": -1,
+    "shape-shifter-curse:bat_vision": -1,
+    "shape-shifter-curse:form_bat_2_sun_health": -1,
+    "shape-shifter-curse:drop_tool_after_digging": -1,
+    "shape-shifter-curse:drop_weapon_after_hit": -1,
+    "shape-shifter-curse:barehand_digging_speed_up": -1,
+    "shape-shifter-curse:always_harvest": -1,
+    "shape-shifter-curse:form_camera_bobbing_bat": -1,
+    "shape-shifter-curse:form_bat_3_block_attach": -1,
+    "shape-shifter-curse:no_render_arm": -1
+  },
+  "priority": 0,
+  "override": true
+}

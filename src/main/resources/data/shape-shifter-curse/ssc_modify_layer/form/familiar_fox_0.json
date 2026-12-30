@@ -1,0 +1,17 @@
+{
+    "data": {
+        "shape-shifter-curse:form_familiar_fox_0_sprint_speed_up": 1,
+        "shape-shifter-curse:form_familiar_fox_0_looting": 1,
+        "shape-shifter-curse:form_familiar_fox_0_water_speed_down": 1,
+        "shape-shifter-curse:form_familiar_fox_0_dizzy_when_attack_witch": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_moving_on_snow": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_eat_berry": 1,
+        "shape-shifter-curse:form_familiar_fox_instinct_biome": 1,
+        "shape-shifter-curse:witch_friendly": 1,
+        "shape-shifter-curse:form_familiar_fox_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

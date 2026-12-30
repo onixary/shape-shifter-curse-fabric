@@ -19,33 +19,7 @@ public interface ISubForm extends IForm {
 
     @Nullable IForm getMasterForm();
 
-    // 默认使用主形态的能力
-    @Override
-    default @NotNull Pair<Identifier, Identifier> getFormLayer() {
-        IForm masterForm = this.getMasterForm();
-        if (masterForm != null) {
-            return masterForm.getFormLayer();
-        }
-        throw new RuntimeException("Master form is null");
-    }
-
     @Nullable Pair<List<Identifier>, List<Identifier>> getLayerModifier();
-
-    @Override
-    default void afterApplyLayer(PlayerEntity player) {
-        Pair<List<Identifier>, List<Identifier>> modifier = getLayerModifier();
-        if (modifier != null) {
-            Identifier powerSource = getFormLayer().getRight();
-            List<Identifier> addPowerList = modifier.getLeft();
-            List<Identifier> removePowerList = modifier.getRight();
-            for (Identifier powerID : addPowerList) {
-                FormUtils.applyPower(player, powerID, powerSource);
-            }
-            for (Identifier powerID : removePowerList) {
-                FormUtils.removePower(player, powerID, powerSource);
-            }
-        }
-    }
 
     @Override
     default void onTransform_Finish(PlayerEntity player) {

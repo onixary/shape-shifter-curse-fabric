@@ -9,6 +9,7 @@ import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.event.SSCEvent;
 import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.PlayerAbilityUtils;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,7 +41,11 @@ public class AccessoryUtils {
         if (Registries.ITEM.get(itemID) instanceof AccessoryItem && !nowAccessoryModID.equals(pluginID)) {
             return;
         }
-        TrinketUtils.ApplyAccessoryPowerOnEquip(player, itemID);
+        onPlayerEquipForce(player, itemID, pluginID);
+    }
+
+    public static void onPlayerEquipForce(PlayerEntity player, Identifier itemID, String pluginID) {
+        PlayerAbilityUtils.reApplyPower(player);
         SSCEvent.ACCESSORY_EQUIP.invoker().onEvent(player, itemID, pluginID);
     }
 
@@ -48,7 +53,11 @@ public class AccessoryUtils {
         if (Registries.ITEM.get(itemID) instanceof AccessoryItem && !nowAccessoryModID.equals(pluginID)) {
             return;
         }
-        TrinketUtils.ApplyAccessoryPowerOnUnEquip(player, itemID);
+        onPlayerUnEquipForce(player, itemID, pluginID);
+    }
+
+    public static void onPlayerUnEquipForce(PlayerEntity player, Identifier itemID, String pluginID) {
+        PlayerAbilityUtils.reApplyPower(player);
         SSCEvent.ACCESSORY_UNEQUIP.invoker().onEvent(player, itemID, pluginID);
     }
 

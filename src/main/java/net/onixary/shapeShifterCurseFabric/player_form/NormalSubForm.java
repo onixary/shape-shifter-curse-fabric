@@ -151,12 +151,6 @@ public class NormalSubForm extends NormalForm implements ISubForm {
     }
 
     @Override
-    public void afterApplyLayer(PlayerEntity player) {
-        this.getMasterForm().afterApplyLayer(player);
-        ISubForm.super.afterApplyLayer(player);
-    }
-
-    @Override
     public void onApplyPowerEnd(PlayerEntity player) {
         this.getMasterForm().onApplyPowerEnd(player);
     }
@@ -164,11 +158,6 @@ public class NormalSubForm extends NormalForm implements ISubForm {
     @Override
     public void onRegister() {
         ISubForm.super.onRegister();
-    }
-
-    @Override
-    public @NotNull Pair<Identifier, Identifier> getFormLayer() {
-        return ISubForm.super.getFormLayer();
     }
 
     // Perk trees use NormalForm's own configuration; only base powers inherit from the master.

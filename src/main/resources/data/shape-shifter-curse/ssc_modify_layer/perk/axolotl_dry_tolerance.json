@@ -1,0 +1,13 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/axolotl_dry_tolerance": 1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_0": -1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_1": -1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_2": -1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_3": -1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_4": -1,
+        "shape-shifter-curse:form_axolotl_2_new_oxygen_health_5": -1
+    },
+    "priority": 0,
+    "override": true
+}

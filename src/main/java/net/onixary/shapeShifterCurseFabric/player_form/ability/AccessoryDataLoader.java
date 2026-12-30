@@ -6,6 +6,7 @@ import com.google.gson.JsonParseException;
 import net.minecraft.resource.ResourceManager;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
 import net.onixary.shapeShifterCurseFabric.util.util.PriorityLoadableData;
 import net.onixary.shapeShifterCurseFabric.util.util.PriorityLoadableLoader;
 import org.jetbrains.annotations.Nullable;
@@ -26,13 +27,13 @@ public class AccessoryDataLoader extends PriorityLoadableLoader<AccessoryDataLoa
 
     @Override
     public void reload(ResourceManager manager) {
-        AccessoryUtils.accessoryDataMapDP.clear();
+        TrinketUtils.accessoryDataMapDP.clear();
         Map<Identifier, AccessoryDataPack> dps = this.reload(new AccessoryDataPack(), manager);
-        Map<Identifier, AccessoryUtils.AccessoryData> finalData = new HashMap<>();
+        Map<Identifier, TrinketUtils.AccessoryData> finalData = new HashMap<>();
         for (Map.Entry<Identifier, AccessoryDataPack> entry : dps.entrySet()) {
-            for (Map.Entry<Identifier, AccessoryUtils.AccessoryData> dataEntry : entry.getValue().getDataMap().entrySet()) {
+            for (Map.Entry<Identifier, TrinketUtils.AccessoryData> dataEntry : entry.getValue().getDataMap().entrySet()) {
                 Identifier itemID = dataEntry.getKey();
-                AccessoryUtils.AccessoryData accessoryData = dataEntry.getValue();
+                TrinketUtils.AccessoryData accessoryData = dataEntry.getValue();
                 if (finalData.containsKey(itemID)) {
                     finalData.get(itemID).applyNonOverride(accessoryData);
                 } else {
@@ -40,8 +41,8 @@ public class AccessoryDataLoader extends PriorityLoadableLoader<AccessoryDataLoa
                 }
             }
         }
-        for (Map.Entry<Identifier, AccessoryUtils.AccessoryData> entry : finalData.entrySet()) {
-            AccessoryUtils.registerDP(entry.getKey(), entry.getValue());
+        for (Map.Entry<Identifier, TrinketUtils.AccessoryData> entry : finalData.entrySet()) {
+            TrinketUtils.registerDP(entry.getKey(), entry.getValue());
         }
     }
 
@@ -68,9 +69,9 @@ public class AccessoryDataLoader extends PriorityLoadableLoader<AccessoryDataLoa
             else this.override = override;
         }
 
-        protected Map<Identifier, AccessoryUtils.AccessoryData> dataMap = new HashMap<>();
+        protected Map<Identifier, TrinketUtils.AccessoryData> dataMap = new HashMap<>();
 
-        public Map<Identifier, AccessoryUtils.AccessoryData> getDataMap() { return dataMap; }
+        public Map<Identifier, TrinketUtils.AccessoryData> getDataMap() { return dataMap; }
 
         @Override
         public AccessoryDataPack createBase(@Nullable Identifier id) {
@@ -85,7 +86,7 @@ public class AccessoryDataLoader extends PriorityLoadableLoader<AccessoryDataLoa
             for (Map.Entry<String, JsonElement> entry : dataObject.entrySet()) {
                 Identifier key = new Identifier(entry.getKey());
                 JsonObject accessoryDataJson = entry.getValue().getAsJsonObject();
-                AccessoryUtils.AccessoryData accessoryData = new AccessoryUtils.AccessoryData();
+                TrinketUtils.AccessoryData accessoryData = new TrinketUtils.AccessoryData();
                 accessoryData.loadData(accessoryDataJson);
                 dataMap.put(key, accessoryData);
             }
@@ -93,7 +94,7 @@ public class AccessoryDataLoader extends PriorityLoadableLoader<AccessoryDataLoa
 
         @Override
         public void applyNonOverride(AccessoryDataPack other) {
-            for (Map.Entry<Identifier, AccessoryUtils.AccessoryData> entry : other.dataMap.entrySet()) {
+            for (Map.Entry<Identifier, TrinketUtils.AccessoryData> entry : other.dataMap.entrySet()) {
                 if (!dataMap.containsKey(entry.getKey())) {
                     dataMap.put(entry.getKey(), entry.getValue());
                 } else {

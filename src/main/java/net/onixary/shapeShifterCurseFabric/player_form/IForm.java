@@ -48,15 +48,6 @@ public interface IForm {
 
     public void setFormGroup(IFormGroup group, int formTier);
 
-    // 临时能力系统 等Origins移除后再写
-    @Deprecated(since = "After Origins Dependent Removed")
-    public @NotNull Pair<Identifier, Identifier> getFormLayer();
-
-    @Deprecated(since = "After Origins Dependent Removed")
-    public default @Nullable Pair<Identifier, Identifier> getRenderLayerOverride() {
-        return null;
-    }
-
     public @NotNull PlayerFormBodyType getBodyType();
 
     // 将 Name 合并进 ContentType
@@ -161,10 +152,6 @@ public interface IForm {
 
     default void onTransform_To(PlayerEntity player, IForm nextForm) { }
 
-    // 应用Layer后
-    @Deprecated(since = "After Origins Dependent Removed")
-    default void afterApplyLayer(PlayerEntity player) { }
-
     // 所有Power修改结束
     default void onApplyPowerEnd(PlayerEntity player) { }
 
@@ -233,5 +220,9 @@ public interface IForm {
     default @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
         @Nullable Identifier layerID = this.getModifyLayerID(player);
         return layerID == null ? null : RegModifyLayers.get(layerID);
+    }
+
+    default @NotNull Identifier getFormRendererID() {
+        return this.getFormID();
     }
 }

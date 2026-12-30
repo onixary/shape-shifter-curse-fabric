@@ -1,0 +1,18 @@
+{
+    "data": {
+        "shape-shifter-curse:scare_creepers": 1,
+        "shape-shifter-curse:sneaking_speed_up_low": 1,
+        "shape-shifter-curse:form_ocelot_0_health": 1,
+        "shape-shifter-curse:form_vegetarian_food_down": 1,
+        "shape-shifter-curse:hunger_immunity": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_ocelot_instinct_eat_raw_meat": 1,
+        "shape-shifter-curse:form_ocelot_instinct_biome": 1,
+        "shape-shifter-curse:form_ocelot_hiss_phantom": 1,
+        "shape-shifter-curse:form_ocelot_sound_key": 1,
+        "shape-shifter-curse:toggle_clip_at_ledge": 1
+    },
+    "priority": 0,
+    "override": true
+}

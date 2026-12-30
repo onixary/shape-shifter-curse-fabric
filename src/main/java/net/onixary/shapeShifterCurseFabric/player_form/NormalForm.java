@@ -102,11 +102,6 @@ public class NormalForm implements IForm {
     }
 
     @Override
-    public @NotNull Pair<Identifier, Identifier> getFormLayer() {
-        return new Pair<>(Identifier.of("origins", "origin"), Identifier.of(this.FORM_ID.getNamespace(), "form_" + this.FORM_ID.getPath()));
-    }
-
-    @Override
     public @NotNull PlayerFormBodyType getBodyType() {
         return this.bodyType;
     }

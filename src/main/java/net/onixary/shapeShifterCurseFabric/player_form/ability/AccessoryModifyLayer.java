@@ -1,15 +1,9 @@
 package net.onixary.shapeShifterCurseFabric.player_form.ability;
 
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
-import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
-import net.onixary.shapeShifterCurseFabric.player_form.IForm;
-import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -19,7 +13,7 @@ public class AccessoryModifyLayer implements IModifyLayer {
 
     @Override
     public void modify(PowerCalcContext context, PlayerEntity player) {
-        List<IModifyLayer> layerIDs = AccessoryUtils.calc(player);
+        List<IModifyLayer> layerIDs = TrinketUtils.calc(player);
         for (IModifyLayer modifyLayer : layerIDs) {
             if (modifyLayer != null) {
                 modifyLayer.modify(context, player);

@@ -1,0 +1,8 @@
+{
+  "data": {
+    "shape-shifter-curse:can_eat_amethyst_shard": -1,
+    "shape-shifter-curse:form_allay_sp_resonant_core_trinket": 1
+  },
+  "priority": 0,
+  "override": true
+}

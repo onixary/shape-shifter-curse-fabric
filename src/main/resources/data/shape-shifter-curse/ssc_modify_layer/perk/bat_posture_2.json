@@ -1,0 +1,9 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/bat_posture_2": 1,
+        "shape-shifter-curse:form_bat_3_ground_speed_down": -1,
+        "shape-shifter-curse:perks/bat_posture_1": -1
+    },
+    "priority": 0,
+    "override": true
+}

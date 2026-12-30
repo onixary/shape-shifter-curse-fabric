@@ -1,0 +1,18 @@
+{
+  "data": {
+    "shape-shifter-curse:sub_form_marbled_polecat_idle_stay_eye_height": 1,
+    "shape-shifter-curse:sub_form_marbled_polecat_step_sound_speed_down": 1,
+
+    "shape-shifter-curse:feral_form_step_sound_speed_up": -1,
+    "shape-shifter-curse:form_snow_fox_3_keep_burn": -1,
+    "shape-shifter-curse:form_snow_fox_3_burn_damage_up": -1,
+    "shape-shifter-curse:form_snow_fox_3_water_bottle_put_out_fire": -1,
+    "shape-shifter-curse:form_snow_fox_3_near_lava_damage": -1,
+    "shape-shifter-curse:form_snow_fox_3_near_fire_damage": -1,
+    "shape-shifter-curse:form_snow_fox_snowball_transform": -1,
+    "shape-shifter-curse:form_snow_fox_3_sweet_berry_up": -1,
+    "shape-shifter-curse:form_snow_fox_3_fox_friendly": -1
+  },
+  "priority": 0,
+  "override": true
+}

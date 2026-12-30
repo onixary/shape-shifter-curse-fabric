@@ -28,32 +28,6 @@ import java.util.UUID;
 public class Form_Bat3_Sub_Avali extends NormalSubForm implements ModifyCapeRender {
     public Form_Bat3_Sub_Avali(Identifier formID) {
         super(formID, RegPlayerForms.BAT_3);
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_3_sky_speed"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_3_damage_up_when_no_sun"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_3_ground_speed_down"));
-        this.removePower(ShapeShifterCurseFabric.identifier("prevent_ranged_weapon_use"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_vegetarian"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_vegetarian_food_up"));
-        this.removePower(ShapeShifterCurseFabric.identifier("bat_vision"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_2_sun_health"));
-        this.removePower(ShapeShifterCurseFabric.identifier("drop_tool_after_digging"));
-        this.removePower(ShapeShifterCurseFabric.identifier("drop_weapon_after_hit"));
-        this.removePower(ShapeShifterCurseFabric.identifier("barehand_digging_speed_up"));
-        this.removePower(ShapeShifterCurseFabric.identifier("always_harvest"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_camera_bobbing_bat"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_3_block_attach"));
-        this.removePower(ShapeShifterCurseFabric.identifier("no_render_arm"));
-        this.removePower(ShapeShifterCurseFabric.identifier("form_bat_sound_key"));
-        this.addPower(ShapeShifterCurseFabric.identifier("sub_form_avali_sound_key"));
-        this.addPower(ShapeShifterCurseFabric.identifier("sub_form_avali_side_block_attach"));
-        this.addPower(ShapeShifterCurseFabric.identifier("sub_form_avali_step_sound"));
-        this.addPower(ShapeShifterCurseFabric.identifier("sub_form_avali_water_slowness"));
-        this.addPower(ShapeShifterCurseFabric.identifier("sub_form_avali_hot_health_down"));
-    }
-
-    @Override
-    public @Nullable Pair<Identifier, Identifier> getRenderLayerOverride() {
-        return new Pair<>(Identifier.of("origins", "origin"), Identifier.of(this.getFormID().getNamespace(), "form_" + this.getFormID().getPath()));
     }
 
     // 以下暂时沿用 bat_3 的披风渲染参数

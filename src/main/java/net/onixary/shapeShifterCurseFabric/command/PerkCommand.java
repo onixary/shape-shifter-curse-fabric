@@ -9,6 +9,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.perk.*;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.PlayerAbilityUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.*;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import java.util.ArrayList;
@@ -84,7 +85,7 @@ public final class PerkCommand {
                 }
             }
         }
-        FormUtils.reApplyPower(player);
+        PlayerAbilityUtils.reApplyPower(player);
         component.sync();
         PowerHolderComponent.KEY.sync(player);
         int count = changed;

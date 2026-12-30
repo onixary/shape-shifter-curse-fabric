@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/spider_rapid_spinner": 1,
+        "shape-shifter-curse:form_spider_3_web_projectile": -1
+    },
+    "priority": 0,
+    "override": true
+}

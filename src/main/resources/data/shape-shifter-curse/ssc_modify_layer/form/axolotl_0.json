@@ -1,0 +1,14 @@
+{
+    "data": {
+        "shape-shifter-curse:hold_breath": 1,
+        "shape-shifter-curse:form_axolotl_0_new_puff_speed_down": 1,
+        "shape-shifter-curse:form_axolotl_0_swim_speed": 1,
+        "shape-shifter-curse:form_axolotl_instinct_in_water": 1,
+        "shape-shifter-curse:form_axolotl_instinct_biome": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_axolotl_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

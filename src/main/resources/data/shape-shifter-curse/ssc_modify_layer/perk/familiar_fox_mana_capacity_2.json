@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/familiar_fox_mana_capacity_2": 1,
+        "shape-shifter-curse:perks/familiar_fox_mana_capacity_1": -1
+    },
+    "priority": 0,
+    "override": true
+}
