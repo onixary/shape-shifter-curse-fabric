@@ -87,7 +87,6 @@ public final class PerkCommand {
         }
         PlayerAbilityUtils.reApplyPower(player);
         component.sync();
-        PowerHolderComponent.KEY.sync(player);
         int count = changed;
         source.sendFeedback(() -> Text.translatable("command.shape_shifter_curse.perk." + action, treeID, count), false);
         return changed;

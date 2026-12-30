@@ -9,13 +9,6 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.event.SSCEvent;
-import net.onixary.shapeShifterCurseFabric.integration.origins.component.OriginComponent;
-import net.onixary.shapeShifterCurseFabric.integration.origins.component.PlayerOriginComponent;
-import net.onixary.shapeShifterCurseFabric.integration.origins.origin.Origin;
-import net.onixary.shapeShifterCurseFabric.integration.origins.origin.OriginLayer;
-import net.onixary.shapeShifterCurseFabric.integration.origins.origin.OriginLayers;
-import net.onixary.shapeShifterCurseFabric.integration.origins.origin.OriginRegistry;
-import net.onixary.shapeShifterCurseFabric.integration.origins.registry.ModComponents;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2CServer;
 import net.onixary.shapeShifterCurseFabric.perk.PerkUtils;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
@@ -66,9 +59,6 @@ public class FormUtils {
     public static final FlagData NoVanillaScaleModify = new FlagData("no_vanilla_scale_modify"); // 禁用原版0.9375f的scale修改
     public static final FlagData EIFNoModifyFPMConfigInFeral = new FlagData("eif_no_modify_fpm_config_in_feral"); // ExtraItemFeatureRenderer中如果形态为Feral并带上这个Flag 会对FPM配置还原为0
     public static final FlagData InitialForm = new FlagData("initial_form"); // 初始阶段Flag
-
-    // 在此解释一下为什么要先变TechnicalFormOrigin后变目标Origin 因为形态能力还原依赖于不同Origin切换时的清除旧Power+添加新Power 如果Origin一样 就会导致饰品/子形态/额外能力挂载系统添加/删除的能力无法还原
-    public static Origin TechnicalFormOrigin = null;
 
     public static void applyPower(PlayerEntity player, Identifier powerId, Identifier powerSource) {
         if (PowerTypeRegistry.contains(powerId)) {
@@ -197,8 +187,6 @@ public class FormUtils {
                 ShapeShifterCurseFabric.LOGGER.error("Failed to send form change notification: ", e);
             }
         }
-        ModComponents.ORIGIN.get(player).sync();
-
     }
 
     public static void _setForm(PlayerEntity player, IForm form) {

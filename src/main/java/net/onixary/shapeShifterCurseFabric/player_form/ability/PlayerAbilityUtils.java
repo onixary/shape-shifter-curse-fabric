@@ -74,6 +74,7 @@ public class PlayerAbilityUtils {
         for (Identifier power : remove.powers) {
             FormUtils.removePower(player, power, PowerSource);
         }
+        PowerHolderComponent.KEY.sync(player);
     }
 
     public static void reApplyPower(@NotNull PlayerEntity player) {

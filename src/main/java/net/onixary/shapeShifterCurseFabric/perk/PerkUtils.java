@@ -87,7 +87,6 @@ public class PerkUtils {
         component.sync();
         perkData.onGain(player, component.nowForm);
         PlayerAbilityUtils.reApplyPower(player);
-        PowerHolderComponent.KEY.sync(player);
     }
 
     public static void addPerk(PlayerEntity player, Identifier perkTreeID, Identifier perkID) {
