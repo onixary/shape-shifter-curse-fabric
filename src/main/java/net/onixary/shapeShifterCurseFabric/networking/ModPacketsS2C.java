@@ -701,4 +701,8 @@ public class ModPacketsS2C {
         buf.writeIdentifier(formID);
         ClientPlayNetworking.send(REQUEST_SET_SUB_FORM, buf);
     }
+
+    public static void sendRequestSyncPower() {
+        ClientPlayNetworking.send(REQUEST_SYNC_POWER, PacketByteBufs.create());
+    }
 }

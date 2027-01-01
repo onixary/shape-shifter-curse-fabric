@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2C;
 import net.onixary.shapeShifterCurseFabric.perk.RegPerks;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
@@ -51,7 +52,6 @@ public class PlayerFormComponent implements AutoSyncedComponent {
     // 仅用于(客户端)和(服务器端判断是否需要同步)
     public boolean isFlying;
 
-    // 临时变量
     public PlayerEntity player = null;
 
     public PlayerFormComponent(PlayerEntity player) {
@@ -207,6 +207,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
             }
         } else {
             this.isFlying = player.getAbilities().flying;
+        }
+        if (player.getWorld().isClient) {
+            ModPacketsS2C.sendRequestSyncPower();
         }
     }
 

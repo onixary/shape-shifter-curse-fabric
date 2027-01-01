@@ -1,5 +1,6 @@
 package net.onixary.shapeShifterCurseFabric.util;
 
+import io.github.apace100.apoli.component.PowerHolderComponent;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
@@ -94,6 +95,7 @@ public class PlayerEventHandler {
                         ServerWorld currentWorld = player.getServerWorld();
                         ModPacketsS2CServer.sendCursedMoonData(player, CursedMoon.isCursedMoonDay(currentWorld));
                     }
+                    PowerHolderComponent.KEY.sync(player);
                 });
             }).start();
 
@@ -127,12 +129,12 @@ public class PlayerEventHandler {
         //load event
         ServerWorldEvents.LOAD.register((server, world) -> {
             for (ServerPlayerEntity player : world.getPlayers()) {
-                IForm form = FormUtils.getPlayerForm(player);
-                if (form instanceof NeedCheckUsableForm ncuf && !ncuf.IsPlayerCanUse(player)) {
-                    FormUtils.applyFallback(player);
-                } else {
-                    FormUtils._loadForm(player, form, false);
-                }
+                // IForm form = FormUtils.getPlayerForm(player);
+                // if (form instanceof NeedCheckUsableForm ncuf && !ncuf.IsPlayerCanUse(player)) {
+                //     FormUtils.applyFallback(player);
+                // } else {
+                //     FormUtils._loadForm(player, form, false);
+                // }
 
                 /* 重构后不需要了 仅用于参考旧实现逻辑
                 // load attachment
