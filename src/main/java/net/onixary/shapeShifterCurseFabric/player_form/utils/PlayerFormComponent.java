@@ -49,6 +49,8 @@ public class PlayerFormComponent implements AutoSyncedComponent {
     // TODO 之后改成玩家全局的吧 这样写感觉不太行
     public final Set<Identifier> freePerkForms = new HashSet<>();
 
+    public int version = 0;
+
     // 仅用于(客户端)和(服务器端判断是否需要同步)
     public boolean isFlying;
 
@@ -198,6 +200,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
                 }
             }
         }
+        if (tag.contains("version")) {
+            version = tag.getInt("version");
+        }
         if (player.getWorld().isClient) {
             if (player.isMainPlayer()) {
                 InstinctUtils.fromInstinctUpdate(instinctValue, instinctRate);
@@ -266,6 +271,7 @@ public class PlayerFormComponent implements AutoSyncedComponent {
             perks.put(perkEntry.getKey().toString(), perkTree);
         }
         tag.put("perks", perks);
+        tag.putInt("version", version);
         tag.putBoolean("isFlying", this.player.getAbilities() != null && this.player.getAbilities().flying);
     }
 
