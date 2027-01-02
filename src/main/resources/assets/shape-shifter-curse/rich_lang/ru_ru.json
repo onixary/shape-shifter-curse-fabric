@@ -2199,6 +2199,7 @@
     }
   ],
 
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "Отображение",
   "text.autoconfig.shape-shifter-curse-client.category.General": "Общие",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "В разработке",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "Интеграции",
@@ -2212,6 +2213,8 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "Disable unlock check in the form color selection menu.",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "Включить исправления для мода BetterCombat",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "Включить автоматическую модификацию конфиг. мода FPM",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "Улучшенный вид предметов от первого лица у зверей",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "В звериной форме предмет из основной руки отображается в пасти, а во второй руке видны только карты. Отключи, чтобы вернуть обычный вид предметов от первого лица. По умолчанию: вкл.",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "Включить отображение моделей форм в ванильном виде от первого лица",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "Default use form color selection menu (Professional)",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "Игнорировать настройку \"Не отображать руку\"",
@@ -2470,7 +2473,7 @@
         "text": "лунном свете",
         "color": "#4a7298"
       },
-      " ты теперь видишь отчётливо.\nНажми ",
+      " ты теперь видишь отчётливо.\nБлагодаря острому обонянию ты улавливаешь запахи существ поблизости. Нажми ",
       {
         "text": "клавишу способности 1",
         "color": "#4a7298"
@@ -2486,7 +2489,7 @@
         "text": "лестницам и лианам",
         "color": "#aa0000"
       },
-      ".\nХищники пугают тебя сильнее прежнего. За тобой будет охотиться больше волков; в панике Слабость становится сильнее, а в темноте храбрость тоже понемногу убывает.\nГладкие копыта почти не цепляются за лёд.\nИз-за горизонтальных зрачков трудно целиться.\nКоренные зубы не могут разжевать мясо. Тебя ",
+      ".\nХищники пугают тебя сильнее прежнего. За тобой будет охотиться больше волков; в панике Слабость становится сильнее, а в темноте без ночного зрения храбрость понемногу убывает.\nГладкие копыта почти не цепляются за лёд.\nИз-за горизонтальных зрачков трудно целиться.\nКоренные зубы не могут разжевать мясо. Тебя ",
       {
         "text": "мутит",
         "color": "#aa0000"
@@ -2555,12 +2558,12 @@
         "text": "Правой кнопкой мыши",
         "color": "#4a7298"
       },
-      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты.\nГлаза изменились: в ",
+      " можно есть цветы, траву и листву — как растущие в мире блоки, так и предметы в руке. У некоторых есть побочные эффекты.\nМожно есть и пшеницу. Она восстанавливает вдвое меньше сытости и насыщения, чем хлеб.\nГлаза изменились: в ",
       {
         "text": "лунном свете",
         "color": "#4a7298"
       },
-      " ты теперь видишь отчётливо.\nНажми ",
+      " ты теперь видишь отчётливо.\nБлагодаря острому обонянию ты улавливаешь запахи существ поблизости. Нажми ",
       {
         "text": "клавишу способности 1",
         "color": "#4a7298"
@@ -2676,7 +2679,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Удар копытом",
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Если храбрость выше 50 и в основной руке нет оружия или инструмента, урон в ближнем бою увеличивается на 6.",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Страх темноты",
-  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "В Верхнем мире при освещении ниже 4 и отсутствии небесного света восстановление прекращается. Ты теряешь 1,5 храбрости в секунду, а с подвеской на рогах — 0,6.",
+  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "В Верхнем мире при освещении ниже 4 и отсутствии небесного света восстановление прекращается. Ты теряешь 1,5 храбрости в секунду, а с подвеской на рогах — 0,6. При ночном зрении темнота не влияет на храбрость.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "На выпасе",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 1 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Перезарядка — 1 с.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "Съедобная зелень",
@@ -2698,7 +2701,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "На выпасе",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Нажми пустой рукой ПКМ по цветам, траве или листве, чтобы съесть блок и получить 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, а розы визера — Иссушение I на 4 с. Перезарядка — 1 с.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Съедобная зелень",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Без дополнительной перезарядки.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Съедай цветы, траву и листву в руке, получая 2 ед. сытости и 1 ед. насыщения. Ландыши и вишнёвая листва вызывают Отравление I, розы визера — Иссушение I на 4 с. Без дополнительной перезарядки. Пшеница восстанавливает вдвое меньше сытости и насыщения, чем хлеб в этой форме.",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "Уязвимые ноги",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "Из высоты падения вычитается 2,25 блока, затем полученный урон удваивается.",
   "power.shape-shifter-curse.form_sika_deer_3_health.name": "Крепкое сложение",
@@ -2724,9 +2727,9 @@
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Запах добычи",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Дикие волки и белые медведи выслеживают тебя. Душистый узелок сокращает дальность обнаружения.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Волки на охоте",
-  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов постепенно растёт. Как только в этом радиусе появляется хищник, вероятность падает до нуля.",
+  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов постепенно растёт. Как только в этом радиусе появляется хищник, вероятность падает до нуля. Волков из засады нельзя приручить.",
   "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.name": "Волки на охоте",
-  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов растёт быстрее, чем на предыдущей стадии. Как только в этом радиусе появляется хищник, вероятность падает до нуля.",
+  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "Пока в радиусе 32 блоков нет хищников, вероятность нападения одного или двух диких волков или шакалов растёт каждые 6,75 секунды. Как только в этом радиусе появляется хищник, вероятность падает до нуля. Волков из засады нельзя приручить.",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.name": "Горизонтальные зрачки",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "Разброс выстрелов больше, а точность ниже.",
   "power.shape-shifter-curse.form_sika_deer_regeneration.name": "Оленья выносливость",

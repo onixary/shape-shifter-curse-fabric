@@ -7830,7 +7830,7 @@
           "color": "#5555ff"
         },
         {
-          "text": " caused by entering water is "
+          "text": " caused by water or rain is "
         },
         {
           "text": "shortened to 1 second",
@@ -9674,6 +9674,7 @@
   "ssc_perk.shape-shifter-curse.spider_stabilized_projectile.name": [
     "Stabilised Web Bullet"
   ],
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "Display",
   "text.autoconfig.shape-shifter-curse-client.category.General": "General",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "In Development",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "Integration",
@@ -9687,6 +9688,7 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "Disable unlock check in the form colour selection menu",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "Enable BetterCombat fix",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "Enable automatic modification of FPM configuration",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "Improve first-person items in Feral forms",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "Enable form model rendering on vanilla first-person view",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "Use form colour selection menu (Professional) by default",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "Ignore NoRenderArm power",
@@ -9826,6 +9828,7 @@
   "codex.form.shape-shifter-curse.snow_fox_3_sub_marbled_polecat.name": [
     "Marbled Polecat"
   ],
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "In Feral forms, you hold the main-hand item in your mouth. Only maps appear in your offhand. Turn off for the vanilla first-person view of held items. Default: true",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender.@Tooltip": "Enable form model on vanilla first person render. Default: true",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower.@Tooltip": "Ignore noRenderArm power. Default: false",
   "text.autoconfig.shape-shifter-curse-client.option.minBlinkIntervalTick.@Tooltip": "Minimum blink interval in ticks. Default: 60",
@@ -9897,6 +9900,8 @@
   "command.shape_shifter_curse.location_adjusted": "Location adjusted! Centre: %s, Offset: %s, RotationX: %s",
   "command.shape_shifter_curse.error_change_skin": "Error when change player skin: %s",
   "command.shape_shifter_curse.must_be_player": "Must be a player!",
+  "command.shape_shifter_curse.keep_original_skin_enabled": "Successfully set to use your original skin!",
+  "command.shape_shifter_curse.keep_original_skin_disabled": "Successfully set to use built-in skin!",
   "command.shape_shifter_curse.error_log_form_color": "Error when log player form color: %s",
   "command.shape_shifter_curse.error_change_form_color": "Error when change player form colour: %s",
   "command.shape_shifter_curse.invalid_color_format": "Invalid colour format!",
@@ -10234,7 +10239,7 @@
         "text": "see clearly by moonlight",
         "color": "#0000aa"
       },
-      ".\nYour keen sense of smell lets you detect dangerous presences: ",
+      ".\nYour keen nose picks up the scent of nearby creatures: ",
       {
         "text": "press Active Power (1) to toggle a spreading scan",
         "color": "#0000aa"
@@ -10272,7 +10277,7 @@
       },
       ", and your ",
       {
-        "text": "courage slowly drains in dark environments",
+        "text": "courage slowly drains in the dark unless you have Night Vision",
         "color": "#aa0000"
       },
       ".\nYour smooth hooves have ",
@@ -10416,12 +10421,12 @@
         "text": "right-click to eat flowers, grasses, and leaves both as placed blocks and as items",
         "color": "#0000aa"
       },
-      ", though some carry side effects.\nChanges in your eye structure let you ",
+      ", though some carry side effects.\nYou can also eat wheat for half the hunger and saturation of bread.\nChanges in your eye structure let you ",
       {
         "text": "see clearly by moonlight",
         "color": "#0000aa"
       },
-      ".\nYour keen sense of smell lets you detect dangerous presences: ",
+      ".\nYour keen nose picks up the scent of nearby creatures: ",
       {
         "text": "press Active Power (1) to toggle a spreading scan",
         "color": "#0000aa"
@@ -10597,7 +10602,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Hoof Strike",
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Above 50 courage, you deal 6 extra melee damage unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Fear of the Dark",
-  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant.",
+  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant. Night Vision prevents both effects.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Cooldown: 1 s.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "Edible Forage",
@@ -10619,7 +10624,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Cooldown: 1 s.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. No extra cooldown.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. No extra cooldown. Wheat restores half as much hunger and saturation as bread in this form.",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "Fragile Legs",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "Subtract 2.25 blocks from the fall distance, then double the resulting fall damage.",
   "power.shape-shifter-curse.form_sika_deer_3_health.name": "Hardy Constitution",
@@ -10645,9 +10650,9 @@
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Scent of Prey",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Wild wolves and polar bears seek you out. The Fragrant Knot shortens their detection range.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Wolves on the Prowl",
-  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals slowly rises. It resets to zero as soon as a predator is in range.",
+  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals slowly rises. It resets to zero as soon as a predator is in range. Wolves from ambushes cannot be tamed.",
   "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.name": "Wolves on the Prowl",
-  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals rises faster than in the previous phase. It resets to zero as soon as a predator is in range.",
+  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals increases every 6.75 seconds. It resets to zero as soon as a predator is in range. Wolves from ambushes cannot be tamed.",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.name": "Horizontal Pupils",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "Your ranged shots spread farther and are less accurate.",
   "power.shape-shifter-curse.form_sika_deer_regeneration.name": "Deer Vitality",

@@ -124,3 +124,6 @@ runs/
 # SSC Studio recovery files (content.json and generated Java stay versioned)
 .ssc-studio/history/
 *.ssc-*.tmp
+
+# Player form model drafts
+/3d_models/player_form/0_draft/

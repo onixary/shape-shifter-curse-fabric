@@ -14,6 +14,7 @@
       "net.onixary.shapeShifterCurseFabric.recipes.altar.AltarRecipeCheck",
       "net.onixary.shapeShifterCurseFabric.integration.rei.AltarTransferCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.DisableHurtCameraPowerCheck",
+      "net.onixary.shapeShifterCurseFabric.additional_power.FovConditionedAttributePowerCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.FormPerkCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.FamiliarFoxPerkCheck",
       "net.onixary.shapeShifterCurseFabric.additional_power.WolfSpiderPerkCheck",

@@ -3,7 +3,7 @@
   "timer": {
     "type": "shape-shifter-curse:timer",
     "timer_id": "shape-shifter-curse:sika_deer_3_ambush",
-    "max_time": 16000,
+    "max_time": 21600,
     "tick_condition": {
       "type": "shape-shifter-curse:can_spawn_hostile_nearby",
       "blocking_tag": "shape-shifter-curse:deer_predators",
@@ -12,11 +12,11 @@
   },
   "ambush": {
     "type": "apoli:action_over_time",
-    "interval": 100,
+    "interval": 135,
     "entity_action": {
       "type": "shape-shifter-curse:spawn_hostile_mob_nearby",
       "timer_id": "shape-shifter-curse:sika_deer_3_ambush",
-      "step_ticks": 100,
+      "step_ticks": 135,
       "chance_per_step": 0.001,
       "entity_types": [
         "minecraft:wolf",

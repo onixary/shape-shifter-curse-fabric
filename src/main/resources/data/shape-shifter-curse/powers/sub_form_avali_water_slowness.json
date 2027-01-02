@@ -10,9 +10,17 @@
     }
   },
   "condition": {
-    "type": "apoli:fluid_height",
-    "fluid": "minecraft:water",
-    "comparison": ">",
-    "compare_to": 0
+    "type": "apoli:or",
+    "conditions": [
+      {
+        "type": "apoli:fluid_height",
+        "fluid": "minecraft:water",
+        "comparison": ">",
+        "compare_to": 0
+      },
+      {
+        "type": "apoli:in_rain"
+      }
+    ]
   }
 }

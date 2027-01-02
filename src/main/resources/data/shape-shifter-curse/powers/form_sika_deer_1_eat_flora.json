@@ -64,8 +64,8 @@
           "compare_to": 20
         },
         {
-          "type": "apoli:predicate",
-          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+          "type": "apoli:power_active",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
         }
       ]
     }
@@ -143,8 +143,8 @@
           "compare_to": 20
         },
         {
-          "type": "apoli:predicate",
-          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+          "type": "apoli:power_active",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
         }
       ]
     }
@@ -222,8 +222,8 @@
           "compare_to": 20
         },
         {
-          "type": "apoli:predicate",
-          "predicate": "shape-shifter-curse:deer_can_graze_blocks"
+          "type": "apoli:power_active",
+          "power": "shape-shifter-curse:form_sika_deer_forage_cooldown"
         }
       ]
     }

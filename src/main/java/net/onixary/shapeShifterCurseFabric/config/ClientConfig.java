@@ -47,6 +47,10 @@ public class ClientConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean fcs_use_v1_menu = false;  // 是否启用V1版本 那版由于Onixary说有点复杂 所以设计了标准版(V2) 我原本想扔拓展里 最后我决定加个专业版后缀放本体里
 
+    @ConfigEntry.Category("Display")
+    @ConfigEntry.Gui.Tooltip
+    public boolean enableFeralFirstPersonItems = true;  // 优化 Feral 第一人称物品显示
+
     @ConfigEntry.Category("Tool")
     @ConfigEntry.Gui.Tooltip
     public boolean unlockAllFormInFormColorSelectMenu = false;  // 解锁颜色选择菜单中的所有形态

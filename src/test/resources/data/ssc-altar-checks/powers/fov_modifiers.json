@@ -1,0 +1,32 @@
+{
+  "type": "apoli:multiple",
+  "visible": {
+    "type": "shape-shifter-curse:conditioned_attribute",
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "multiply_total",
+      "value": 0.2
+    }
+  },
+  "ignored_speed": {
+    "type": "shape-shifter-curse:conditioned_attribute",
+    "affect_fov": false,
+    "modifier": {
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "addition",
+      "value": 0.03
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "multiply_base",
+        "value": 0.5
+      },
+      {
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "multiply_total",
+        "value": -0.2
+      }
+    ]
+  }
+}

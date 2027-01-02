@@ -2,7 +2,8 @@
   "name": "power.shape-shifter-curse.perks.bat_posture_1.name",
   "description": "power.shape-shifter-curse.perks.bat_posture_1.description",
   "hidden": true,
-  "type": "apoli:conditioned_attribute",
+  "type": "shape-shifter-curse:conditioned_attribute",
+  "affect_fov": false,
   "modifier": {
     "attribute": "minecraft:generic.movement_speed",
     "operation": "multiply_total",

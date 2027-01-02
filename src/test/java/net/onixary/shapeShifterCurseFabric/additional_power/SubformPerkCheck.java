@@ -3,6 +3,9 @@ package net.onixary.shapeShifterCurseFabric.additional_power;
 import io.github.apace100.apoli.component.PowerHolderComponent;
 import io.github.apace100.apoli.power.*;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.block.Blocks;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.test.*;
 import net.minecraft.util.*;
 import net.minecraft.item.*;
@@ -13,6 +16,54 @@ import net.onixary.shapeShifterCurseFabric.items.RegCustomItem;
 import net.onixary.shapeShifterCurseFabric.perk.*;
 
 public class SubformPerkCheck {
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void avaliWetFeathers(TestContext c) {
+        var world = c.getWorld();
+        var open = c.getAbsolutePos(new BlockPos(1, 40, 1));
+        var covered = open.east(2);
+        world.setBlockState(covered.up(3), Blocks.STONE.getDefaultState());
+        c.waitAndRun(10, () -> {
+            var player = c.createMockSurvivalPlayer();
+            var holder = PowerHolderComponent.KEY.get(player);
+            float rain = world.getRainGradient(1);
+            try {
+                for (boolean protectedFeathers : new boolean[]{false, true}) {
+                    var type = PowerTypeRegistry.get(id(protectedFeathers
+                            ? "perks/avali_environmental_protection_1" : "sub_form_avali_water_slowness"));
+                    holder.addPower(type, id("subform_test"));
+                    var wet = holder.getPower(type);
+                    player.setPosition(Vec3d.ofBottomCenter(open));
+                    player.baseTick();
+                    world.setRainGradient(0);
+                    c.assertTrue(!wet.isActive(), "Dry feathers do not slow the player");
+                    world.setRainGradient(1);
+                    wet.tick();
+                    player.age += 10;
+                    wet.tick();
+                    var slow = player.getStatusEffect(StatusEffects.SLOWNESS);
+                    c.assertTrue(slow != null && slow.getAmplifier() == 1
+                            && slow.getDuration() == (protectedFeathers ? 20 : 600),
+                            "Rain applies Slowness II for the same duration as water");
+                    player.removeStatusEffect(StatusEffects.SLOWNESS);
+                    player.setPosition(Vec3d.ofBottomCenter(covered));
+                    c.assertTrue(!wet.isActive(), "A roof keeps rain off the feathers");
+                    world.setRainGradient(0);
+                    world.setBlockState(covered, Blocks.WATER.getDefaultState());
+                    player.baseTick();
+                    c.assertTrue(wet.isActive(), "Wading under cover still causes slowness");
+                    world.setBlockState(covered, Blocks.AIR.getDefaultState());
+                    holder.removePower(type, id("subform_test"));
+                }
+            } finally {
+                world.setRainGradient(rain);
+                world.setBlockState(covered.up(3), Blocks.AIR.getDefaultState());
+                world.setBlockState(covered, Blocks.AIR.getDefaultState());
+                player.discard();
+            }
+            c.complete();
+        });
+    }
+
     @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE)
     public void directedParticleOffsets(TestContext c) {
         var actor=c.createMockSurvivalPlayer();

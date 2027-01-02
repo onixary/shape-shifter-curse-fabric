@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "minecraft:wheat",
     "#shape-shifter-curse:deer_forage_safe",
     "#shape-shifter-curse:deer_forage_poison",
     "#shape-shifter-curse:deer_forage_wither"
