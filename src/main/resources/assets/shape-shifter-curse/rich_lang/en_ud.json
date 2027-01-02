@@ -9694,6 +9694,7 @@
   "ssc_perk.shape-shifter-curse.spider_stabilized_projectile.name": [
     "ʇǝꞁꞁnᗺ qǝM pǝsᴉꞁᴉqɐʇS"
   ],
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "ʎɐꞁdsᴉᗡ",
   "text.autoconfig.shape-shifter-curse-client.category.General": "ꞁɐɹǝuǝ⅁",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "ʇuǝɯdoꞁǝʌǝᗡ uI",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "uoᴉʇɐɹᵷǝʇuI",
@@ -9707,6 +9708,7 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "nuǝɯ uoᴉʇɔǝꞁǝs ɹnoꞁoɔ ɯɹoɟ ǝɥʇ uᴉ ʞɔǝɥɔ ʞɔoꞁun ǝꞁqɐsᴉᗡ",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "xᴉɟ ʇɐqɯoƆɹǝʇʇǝᗺ ǝꞁqɐuƎ",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "uoᴉʇɐɹnᵷᴉɟuoɔ WԀℲ ɟo uoᴉʇɐɔᴉɟᴉpoɯ ɔᴉʇɐɯoʇnɐ ǝꞁqɐuƎ",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "sɯɹoɟ ꞁɐɹǝℲ uᴉ sɯǝʇᴉ uosɹǝd-ʇsɹᴉɟ ǝʌoɹdɯI",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "ʍǝᴉʌ uosɹǝd-ʇsɹᴉɟ ɐꞁꞁᴉuɐʌ uo ᵷuᴉɹǝpuǝɹ ꞁǝpoɯ ɯɹoɟ ǝꞁqɐuƎ",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "ʇꞁnɐɟǝp ʎq (ꞁɐuoᴉssǝɟoɹԀ) nuǝɯ uoᴉʇɔǝꞁǝs ɹnoꞁoɔ ɯɹoɟ ǝs∩",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "ɹǝʍod ɯɹⱯɹǝpuǝᴚoN ǝɹouᵷI",
@@ -9846,6 +9848,7 @@
   "codex.form.shape-shifter-curse.snow_fox_3_sub_marbled_polecat.name": [
     "ʇɐɔǝꞁoԀ pǝꞁqɹɐW"
   ],
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "ǝnɹʇ :ʇꞁnɐɟǝᗡ ˙sɯǝʇᴉ pꞁǝɥ ɟo ʍǝᴉʌ uosɹǝd-ʇsɹᴉɟ ɐꞁꞁᴉuɐʌ ǝɥʇ ɹoɟ ɟɟo uɹn⟘ ˙puɐɥɟɟo ɹnoʎ uᴉ ɹɐǝddɐ sdɐɯ ʎꞁuO ˙ɥʇnoɯ ɹnoʎ uᴉ ɯǝʇᴉ puɐɥ-uᴉɐɯ ǝɥʇ pꞁoɥ noʎ 'sɯɹoɟ ꞁɐɹǝℲ uI",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender.@Tooltip": "ǝnɹʇ :ʇꞁnɐɟǝᗡ ˙ɹǝpuǝɹ uosɹǝd ʇsɹᴉɟ ɐꞁꞁᴉuɐʌ uo ꞁǝpoɯ ɯɹoɟ ǝꞁqɐuƎ",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower.@Tooltip": "ǝsꞁɐɟ :ʇꞁnɐɟǝᗡ ˙ɹǝʍod ɯɹⱯɹǝpuǝᴚou ǝɹouᵷI",
   "text.autoconfig.shape-shifter-curse-client.option.minBlinkIntervalTick.@Tooltip": "09 :ʇꞁnɐɟǝᗡ ˙sʞɔᴉʇ uᴉ ꞁɐʌɹǝʇuᴉ ʞuᴉꞁq ɯnɯᴉuᴉW",
@@ -10211,7 +10214,7 @@
         "color": "#0000aa",
         "text": "uɐɔs ᵷuᴉpɐǝɹds ɐ ǝꞁᵷᵷoʇ oʇ (⥝) ɹǝʍoԀ ǝʌᴉʇɔⱯ ssǝɹd"
       },
-      " :sǝɔuǝsǝɹd snoɹǝᵷuɐp ʇɔǝʇǝp noʎ sʇǝꞁ ꞁꞁǝɯs ɟo ǝsuǝs uǝǝʞ ɹno⅄\n˙",
+      " :sǝɹnʇɐǝɹɔ ʎqɹɐǝu ɟo ʇuǝɔs ǝɥʇ dn sʞɔᴉd ǝsou uǝǝʞ ɹno⅄\n˙",
       {
         "color": "#0000aa",
         "text": "ʇɥᵷᴉꞁuooɯ ʎq ʎꞁɹɐǝꞁɔ ǝǝs"
@@ -10438,7 +10441,7 @@
         "color": "#0000aa",
         "text": "uɐɔs ᵷuᴉpɐǝɹds ɐ ǝꞁᵷᵷoʇ oʇ (⥝) ɹǝʍoԀ ǝʌᴉʇɔⱯ ssǝɹd"
       },
-      " :sǝɔuǝsǝɹd snoɹǝᵷuɐp ʇɔǝʇǝp noʎ sʇǝꞁ ꞁꞁǝɯs ɟo ǝsuǝs uǝǝʞ ɹno⅄\n˙",
+      " :sǝɹnʇɐǝɹɔ ʎqɹɐǝu ɟo ʇuǝɔs ǝɥʇ dn sʞɔᴉd ǝsou uǝǝʞ ɹno⅄\n˙",
       {
         "color": "#0000aa",
         "text": "ʇɥᵷᴉꞁuooɯ ʎq ʎꞁɹɐǝꞁɔ ǝǝs"

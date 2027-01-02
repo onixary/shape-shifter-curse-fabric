@@ -12106,6 +12106,7 @@
   "ssc_perk.shape-shifter-curse.spider_stabilized_projectile.name": [
     "丝弹稳定化"
   ],
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "显示配置",
   "text.autoconfig.shape-shifter-curse-client.category.General": "常规配置",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "开发中配置",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "兼容",
@@ -12119,6 +12120,7 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "禁用形态颜色修改菜单中的解锁检查",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "启用BetterCombat修复",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "启用自动修改FPM配置",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "优化 Feral 第一人称物品显示",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "原版第一人称下启用形态模型渲染",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "默认使用形态颜色修改菜单(专业版)",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "忽略不渲染手臂的能力",
@@ -12256,6 +12258,7 @@
   "codex.form.shape-shifter-curse.snow_fox_3_sub_marbled_polecat.name": [
     "虎鼬"
   ],
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "Feral 形态下，主手物品由嘴叼住，副手只显示地图。关闭后恢复原版第一人称物品显示。默认：开",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender.@Tooltip": "在原版第一人称视角下渲染形态模型。默认：开",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower.@Tooltip": "忽略 noRenderArm（不渲染手臂）能力。默认：关",
   "text.autoconfig.shape-shifter-curse-client.option.minBlinkIntervalTick.@Tooltip": "两次眨眼的最短间隔（tick）。默认：60",
@@ -12663,7 +12666,7 @@
         "text": "月光下看得很清楚",
         "color": "#0000aa"
       },
-      "\n你能通过发达的嗅觉感知那些对你来说危险的气息：",
+      "\n你能通过发达的嗅觉感知周围生物的气息：",
       {
         "text": "按能力键1开关扩散扫描",
         "color": "#0000aa"
@@ -12847,7 +12850,7 @@
         "text": "月光下看得很清楚",
         "color": "#0000aa"
       },
-      "\n你能通过发达的嗅觉感知那些对你来说危险的气息：",
+      "\n你能通过发达的嗅觉感知周围生物的气息：",
       {
         "text": "按能力键1开关扩散扫描",
         "color": "#0000aa"

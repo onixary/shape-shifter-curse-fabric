@@ -2,7 +2,9 @@ package net.onixary.shapeShifterCurseFabric.features;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.CrossbowItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -12,8 +14,11 @@ import net.minecraft.util.Arm;
 import net.minecraft.util.UseAction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
+import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
+import net.onixary.shapeShifterCurseFabric.util.FeralRenderUtils;
+import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 
-/** Feral 第一人称主手姿势。物品选择和绘制由 HeldItemRenderer 负责。 */
+/** Feral 第一人称物品姿势。物品选择和绘制由 HeldItemRenderer 负责。 */
 @Environment(EnvType.CLIENT)
 public final class CustomFeralItemRenderer {
 	// 右手默认口叼姿势：X 向右，Y 向上，Z 越负离镜头越远；绕 Z 轴横放。
@@ -21,7 +26,6 @@ public final class CustomFeralItemRenderer {
 	private static final float MOUTH_OFFSET_Y = -0.44F;
 	private static final float MOUTH_OFFSET_Z = -0.76F;
 	private static final float MOUTH_ROLL_DEGREES = 65.0F;
-	private static final float BITE_HEIGHT = 0.04F;
 	private static final float SHIELD_TRIDENT_SCALE = 0.6F;
 
 	// 弩的第一人称模型已经平放，只需绕 Y 轴调整朝向。
@@ -30,7 +34,34 @@ public final class CustomFeralItemRenderer {
 	private static final float CROSSBOW_OFFSET_Z = -0.72F;
 	private static final float CROSSBOW_YAW_DEGREES = 10.0F;
 
+	private static final ThreadLocal<Boolean> VANILLA_ITEM_PASS = new ThreadLocal<>();
+
 	private CustomFeralItemRenderer() {}
+
+	public static boolean usesFirstPersonItemLayer(PlayerEntity player) {
+		MinecraftClient client = MinecraftClient.getInstance();
+		return player != null && player == client.player && client.options.getPerspective().isFirstPerson()
+				&& FormTextureUtils.getPlayerForm_Render(player).getBodyType() == PlayerFormBodyType.FERAL
+				&& !FeralRenderUtils.useVanillaHands(player);
+	}
+
+	// FPM 的身体层不绘制 Feral 物品，需让原版物品层正常更新、绘制。不要切换 FPM 的全局开关。
+	public static void withVanillaItemPass(Runnable draw) {
+		if (isVanillaItemPass()) {
+			draw.run();
+			return;
+		}
+		VANILLA_ITEM_PASS.set(true);
+		try {
+			draw.run();
+		} finally {
+			VANILLA_ITEM_PASS.remove();
+		}
+	}
+
+	public static boolean isVanillaItemPass() {
+		return VANILLA_ITEM_PASS.get() == Boolean.TRUE;
+	}
 
 	private static int side(Arm arm) {
 		return arm == Arm.RIGHT ? 1 : -1;
@@ -63,11 +94,6 @@ public final class CustomFeralItemRenderer {
 		if (item.getItem() instanceof ShieldItem || item.getItem() instanceof TridentItem) {
 			matrices.scale(SHIELD_TRIDENT_SCALE, SHIELD_TRIDENT_SCALE, SHIELD_TRIDENT_SCALE);
 		}
-	}
-
-	public static void applyBiteOffset(MatrixStack matrices, float remaining) {
-		float bite = MathHelper.cos(remaining * MathHelper.PI / 4.0F);
-		matrices.translate(0.0F, BITE_HEIGHT * bite * bite, 0.0F);
 	}
 
 	public static void applyRiptidePose(MatrixStack matrices, Arm arm) {

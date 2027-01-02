@@ -8234,6 +8234,7 @@
   "ssc_perk.shape-shifter-curse.spider_stabilized_projectile.name": [
     "안정화된 거미줄 탄환"
   ],
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "화면 설정",
   "text.autoconfig.shape-shifter-curse-client.category.General": "일반",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "개발 중",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "연동",
@@ -8247,6 +8248,8 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "형태 색상 선택 메뉴에서 해금 확인 비활성화",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "BetterCombat 호환 수정 활성화",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "FPM 설정 자동 변경 활성화",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "야수 형태의 1인칭 아이템 표시 개선",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "야수 형태에서 주로 쓰는 손의 아이템을 입에 물고, 다른 손에는 지도만 표시합니다. 끄면 바닐라 방식으로 1인칭 아이템을 표시합니다. 기본값: 켜짐",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "바닐라 1인칭 시점에서 형태 모델 렌더링 활성화",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "기본으로 형태 색상 선택 메뉴 (전문가용) 사용",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "NoRenderArm 능력 무시",
@@ -8521,7 +8524,7 @@
         "text": "달빛 아래",
         "color": "#4a7298"
       },
-      "서도 또렷이 볼 수 있다.\n",
+      "서도 또렷이 볼 수 있다.\n예민한 후각으로 주변 생물의 냄새를 맡을 수 있다. ",
       {
         "text": "능력 키 1",
         "color": "#4a7298"
@@ -8616,7 +8619,7 @@
         "text": "달빛 아래",
         "color": "#4a7298"
       },
-      "서도 또렷이 볼 수 있다.\n",
+      "서도 또렷이 볼 수 있다.\n예민한 후각으로 주변 생물의 냄새를 맡을 수 있다. ",
       {
         "text": "능력 키 1",
         "color": "#4a7298"

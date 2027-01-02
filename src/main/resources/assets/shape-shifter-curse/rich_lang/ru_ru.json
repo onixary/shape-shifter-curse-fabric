@@ -2199,6 +2199,7 @@
     }
   ],
 
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "Отображение",
   "text.autoconfig.shape-shifter-curse-client.category.General": "Общие",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "В разработке",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "Интеграции",
@@ -2212,6 +2213,8 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "Disable unlock check in the form color selection menu.",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "Включить исправления для мода BetterCombat",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "Включить автоматическую модификацию конфиг. мода FPM",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "Улучшенный вид предметов от первого лица у зверей",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "В звериной форме предмет из основной руки отображается в пасти, а во второй руке видны только карты. Отключи, чтобы вернуть обычный вид предметов от первого лица. По умолчанию: вкл.",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "Включить отображение моделей форм в ванильном виде от первого лица",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "Default use form color selection menu (Professional)",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "Игнорировать настройку \"Не отображать руку\"",
@@ -2470,7 +2473,7 @@
         "text": "лунном свете",
         "color": "#4a7298"
       },
-      " ты теперь видишь отчётливо.\nНажми ",
+      " ты теперь видишь отчётливо.\nБлагодаря острому обонянию ты улавливаешь запахи существ поблизости. Нажми ",
       {
         "text": "клавишу способности 1",
         "color": "#4a7298"
@@ -2560,7 +2563,7 @@
         "text": "лунном свете",
         "color": "#4a7298"
       },
-      " ты теперь видишь отчётливо.\nНажми ",
+      " ты теперь видишь отчётливо.\nБлагодаря острому обонянию ты улавливаешь запахи существ поблизости. Нажми ",
       {
         "text": "клавишу способности 1",
         "color": "#4a7298"

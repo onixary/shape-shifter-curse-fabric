@@ -9674,6 +9674,7 @@
   "ssc_perk.shape-shifter-curse.spider_stabilized_projectile.name": [
     "Stabilized Web Bullet"
   ],
+  "text.autoconfig.shape-shifter-curse-client.category.Display": "Display",
   "text.autoconfig.shape-shifter-curse-client.category.General": "General",
   "text.autoconfig.shape-shifter-curse-client.category.InDevelopment": "In Development",
   "text.autoconfig.shape-shifter-curse-client.category.Integration": "Integration",
@@ -9687,6 +9688,7 @@
   "text.autoconfig.shape-shifter-curse-client.option.disableUnlockCheckInFormColorSelectMenu": "Disable unlock check in the form color selection menu",
   "text.autoconfig.shape-shifter-curse-client.option.enableBetterCombatFix": "Enable BetterCombat fix",
   "text.autoconfig.shape-shifter-curse-client.option.enableChangeFPMConfig": "Enable automatic modification of FPM configuration",
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems": "Improve first-person items in Feral forms",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender": "Enable form model rendering on vanilla first-person view",
   "text.autoconfig.shape-shifter-curse-client.option.fcs_use_v1_menu": "Use form color selection menu (Professional) by default",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower": "Ignore NoRenderArm power",
@@ -9826,6 +9828,7 @@
   "codex.form.shape-shifter-curse.snow_fox_3_sub_marbled_polecat.name": [
     "Marbled Polecat"
   ],
+  "text.autoconfig.shape-shifter-curse-client.option.enableFeralFirstPersonItems.@Tooltip": "In Feral forms, you hold the main-hand item in your mouth. Only maps appear in your offhand. Turn off for the vanilla first-person view of held items. Default: true",
   "text.autoconfig.shape-shifter-curse-client.option.enableFormModelOnVanillaFirstPersonRender.@Tooltip": "Enable form model on vanilla first person render. Default: true",
   "text.autoconfig.shape-shifter-curse-client.option.ignoreNoRenderArmPower.@Tooltip": "Ignore noRenderArm power. Default: false",
   "text.autoconfig.shape-shifter-curse-client.option.minBlinkIntervalTick.@Tooltip": "Minimum blink interval in ticks. Default: 60",
@@ -10236,7 +10239,7 @@
         "text": "see clearly by moonlight",
         "color": "#0000aa"
       },
-      ".\nYour keen sense of smell lets you detect dangerous presences: ",
+      ".\nYour keen nose picks up the scent of nearby creatures: ",
       {
         "text": "press Active Power (1) to toggle a spreading scan",
         "color": "#0000aa"
@@ -10423,7 +10426,7 @@
         "text": "see clearly by moonlight",
         "color": "#0000aa"
       },
-      ".\nYour keen sense of smell lets you detect dangerous presences: ",
+      ".\nYour keen nose picks up the scent of nearby creatures: ",
       {
         "text": "press Active Power (1) to toggle a spreading scan",
         "color": "#0000aa"
