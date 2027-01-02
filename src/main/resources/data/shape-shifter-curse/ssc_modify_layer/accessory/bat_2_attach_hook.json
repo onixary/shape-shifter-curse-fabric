@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:drop_weapon_after_hit": -1,
+    "shape-shifter-curse:drop_tool_after_digging": -1,
+    "shape-shifter-curse:form_bat_attach_hook_trinket": 1
+  },
+  "priority": 0,
+  "override": true
+}

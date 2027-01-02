@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/bat_sun_resistance_2": 1,
+        "shape-shifter-curse:perks/bat_sun_resistance_1": -1
+    },
+    "priority": 0,
+    "override": true
+}

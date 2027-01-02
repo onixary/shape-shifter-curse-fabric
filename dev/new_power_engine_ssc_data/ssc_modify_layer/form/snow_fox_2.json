@@ -1,0 +1,31 @@
+{
+    "data": {
+        "shape-shifter-curse:no_render_arm_when_sneaking": 1,
+        "shape-shifter-curse:form_sprint_speed_up": 1,
+        "shape-shifter-curse:form_disable_leg_armor": 1,
+        "shape-shifter-curse:form_disable_feet_armor": 1,
+        "shape-shifter-curse:form_familiar_fox_3_water_speed_down": 1,
+        "shape-shifter-curse:form_snow_fox_3_fox_friendly": 1,
+        "shape-shifter-curse:form_snow_fox_2_triple_jump": 1,
+        "shape-shifter-curse:form_snow_fox_2_falling_protection": 1,
+        "shape-shifter-curse:form_snow_fox_walk_on_powder_snow": 1,
+        "shape-shifter-curse:form_snow_fox_3_enhanced_falling_attack": 1,
+        "shape-shifter-curse:form_snow_fox_3_sweet_berry_up": 1,
+        "shape-shifter-curse:form_snow_fox_snowball_transform": 1,
+        "shape-shifter-curse:form_snow_fox_2_snowball_up": 1,
+        "shape-shifter-curse:form_snow_fox_3_burn_damage_up": 1,
+        "shape-shifter-curse:form_snow_fox_3_near_lava_damage": 1,
+        "shape-shifter-curse:form_snow_fox_2_desert_health": 1,
+        "shape-shifter-curse:form_snow_fox_2_plain_health": 1,
+        "shape-shifter-curse:form_familiar_fox_sound_hurt": 1,
+        "shape-shifter-curse:prevent_berry_effect": 1,
+        "shape-shifter-curse:form_snow_fox_bottled_snowfall_tool": 1,
+        "shape-shifter-curse:form_snow_fox_bottled_snowfall_cooldown": 1,
+        "shape-shifter-curse:form_familiar_fox_sound_key": 1,
+        "shape-shifter-curse:form_tan_prevent_dirty_water_thirst": 1,
+        "shape-shifter-curse:form_snow_fox_2_tan_temperature_remap": 1,
+        "shape-shifter-curse:form_snow_fox_bottled_snowfall_plus_tool": 1
+    },
+    "priority": 0,
+    "override": true
+}

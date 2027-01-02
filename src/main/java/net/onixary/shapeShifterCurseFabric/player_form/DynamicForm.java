@@ -1,8 +1,8 @@
 package net.onixary.shapeShifterCurseFabric.player_form;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import io.github.apace100.apoli.power.Power;
 import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.apoli.power.factory.PowerFactory;
@@ -20,11 +20,12 @@ import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateEnum;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
-import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.SimpleModifyLayer;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.NeedCheckUsableForm;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent;
 import net.onixary.shapeShifterCurseFabric.render.form_render.FormRenderUtils;
-// import net.onixary.shapeShifterCurseFabric.util.PatronUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import virtuoel.pehkui.api.ScaleTypes;
@@ -32,37 +33,27 @@ import virtuoel.pehkui.api.ScaleTypes;
 import java.util.*;
 
 public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
-    public static final UUID PublicUUID = UUID.fromString("00000000-0000-0000-0000-000000000000");
-
     public @NotNull Identifier formID;
-    public Set<String> formFlag;
+    public Set<String> formFlag = Set.of();
 
     private IFormGroup formGroup = null;
     private int formTier = -2;
     private PlayerFormBodyType bodyType = PlayerFormBodyType.NORMAL;
 
-    private @Nullable Pair<Identifier, Identifier> layerOverwrite = null;
-    public @Nullable Pair<Identifier, Identifier> layerRenderOverwrite = null;
+    public @Nullable Identifier modifyLayerID = null;
+    public @Nullable IModifyLayer modifyLayer = null;
+    public @Nullable Identifier renderFormID = null;
     private boolean powerAnimRegistered = false;
 
-    private JsonObject formData;
+    private final JsonObject formData;
 
-    private Map<Identifier, AbstractAnimStateController> animStateControllerMap = new HashMap<>();
+    private final Map<Identifier, AbstractAnimStateController> animStateControllerMap = new HashMap<>();
     private AbstractAnimStateController defaultAnimStateController = AnimUtils.EMPTY_CONTROLLER;
-    private Map<Identifier, AnimUtils.AnimationHolderData> powerAnimBuilderMap = new HashMap<>();
-    private Map<Identifier, AnimationHolder> powerAnimMap = new HashMap<>();
+    private final Map<Identifier, AnimUtils.AnimationHolderData> powerAnimBuilderMap = new HashMap<>();
+    private final Map<Identifier, AnimationHolder> powerAnimMap = new HashMap<>();
 
-    public boolean IsPatronForm = false;  // 可以使用特殊物品直接变形
-    public int RequirePatronLevel = 0;  // 需要的赞助等级
-    public List<UUID> PlayerUUIDs = new ArrayList<UUID>();
-
-    public List<Identifier> ExtraPower = new LinkedList<Identifier>();
-    public HashMap<Identifier, JsonObject> ExtraPowerData = new LinkedHashMap<>();
-    public List<Identifier> RemovedPower = new LinkedList<Identifier>();
-    private int TempPowerIndex = 0;
-
-    public Identifier fallbackFormID = null;
-    public IForm masterForm = null;
+    public @Nullable Identifier fallbackFormID = null;
+    public @Nullable IForm masterForm = null;
 
     public Identifier perkTreeID = RegPerks.EMPTY_PERK_TREE;
     public float eyeScale = 1.0f;
@@ -99,15 +90,6 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
         this.formTier = formTier;
     }
 
-
-    @Override
-    public @NotNull Pair<Identifier, Identifier> getFormLayer() {
-        if (this.layerOverwrite != null) {
-            return layerOverwrite;
-        }
-        return new Pair<>(Identifier.of("origins", "origin"), Identifier.of(this.formID.getNamespace(), "form_" + this.formID.getPath()));
-    }
-
     @Override
     public @NotNull PlayerFormBodyType getBodyType() {
         return this.bodyType;
@@ -133,18 +115,9 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
         return ISubForm.super.getDefaultPrevForm(player, reason);
     }
 
-    @Override
-    public @Nullable Pair<Identifier, Identifier> getRenderLayerOverride() {
-        return this.layerRenderOverwrite;
-    }
-
-    public Pair<Identifier, Identifier> getCurrentRenderLayer() {
-        return Objects.requireNonNullElseGet(this.getRenderLayerOverride(), this::getFormLayer);
-    }
-
     public boolean isModelExist() {
-        Pair<Identifier, Identifier> currentLayer = this.getCurrentRenderLayer();
-        return FormRenderUtils.formRendererRegistry.getOrDefault(currentLayer.getLeft(), new HashMap<>()).containsKey(currentLayer.getRight());
+        if (this.renderFormID == null) return false;
+        return FormRenderUtils.formRendererRegistry.containsKey(this.getFormRendererID());
     }
 
     @Override
@@ -154,7 +127,7 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
             return controller != null && isModelExist() ? controller : null;
         }
         if (!this.isModelExist()) {
-            return AnimUtils.EMPTY_CONTROLLER; // 如果未加载模型则不修改动画
+            return AnimUtils.EMPTY_CONTROLLER;
         }
         return animStateControllerMap.getOrDefault(animStateID, defaultAnimStateController);
     }
@@ -178,7 +151,7 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
     @Override
     public @NotNull Pair<Boolean, @Nullable AnimationHolder> getPowerAnim(PlayerEntity player, AnimSystem.AnimSystemData animSystemData, @NotNull Identifier powerAnimID) {
         if (!this.isModelExist()) {
-            return new Pair<>(false, null); // 如果未加载模型则不修改动画
+            return new Pair<>(false, null);
         }
         boolean isAnimRegistered = powerAnimMap.containsKey(powerAnimID);
         AnimationHolder powerAnimData = powerAnimMap.get(powerAnimID);
@@ -195,7 +168,6 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
 
     @Override
     public void applyScale(PlayerEntity player) {
-        // 动态形态的其余缩放由 Power 管理，不继承静态形态的额外碰撞箱宽度。
         ScaleTypes.HITBOX_WIDTH.getScaleData(player).setScale(1.0f);
     }
 
@@ -205,27 +177,60 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
     }
 
     public void loadFromJson() {
-        if (this.formData.has("FormID")) { this.formID = Identifier.tryParse(this.formData.get("FormID").getAsString()); }
+        this.resetState();
+
+        if (this.formData.has("FormID")) {
+            this.formID = Identifier.tryParse(this.formData.get("FormID").getAsString());
+        }
         if (this.formID == null) {
             throw new RuntimeException("FormID Is Null");
         }
+
+        this.loadBasicInfo();
+        this.loadAnimData();
+        this.loadExtraPower();
+    }
+
+    private void resetState() {
+        this.animStateControllerMap.clear();
+        this.powerAnimBuilderMap.clear();
+        this.powerAnimMap.clear();
+        this.defaultAnimStateController = AnimUtils.EMPTY_CONTROLLER;
+        this.powerAnimRegistered = false;
+        this.fallbackFormID = null;
+        this.masterForm = null;
+        this.perkTreeID = RegPerks.EMPTY_PERK_TREE;
+        this.modifyLayer = null;
+    }
+
+    private void loadBasicInfo() {
         Identifier groupID = Identifier.tryParse(_Gson_GetString(formData, "group", this.formID.toString()));
-        int weight = _Gson_GetInt(formData, "weight", 1);
+        if (groupID == null) {
+            ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid group id: {}", this.formID, formData.get("group"));
+            groupID = this.formID;
+        }
+        int weight = _Gson_GetInt(formData, "groupWeight", 1);
         int tier = _Gson_GetInt(formData, "tier", 1);
         IFormGroup group = RegPlayerForms.getPlayerFormGroup(groupID);
-        if (group != null) {
-            group.registerForm(tier, weight, this);
+        if (group == null) {
+            group = new NormalGroup(groupID);
+            RegPlayerForms.registerDynamicPlayerFormGroup(group);
         }
-        this.bodyType = PlayerFormBodyType.valueOf(_Gson_GetString(formData, "bodyType", "NORMAL"));
+        group.registerForm(tier, weight, this);
+        String bodyTypeStr = _Gson_GetString(formData, "bodyType", "NORMAL");
+        try {
+            this.bodyType = PlayerFormBodyType.valueOf(bodyTypeStr);
+        } catch (IllegalArgumentException e) {
+            ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid bodyType: {}", this.formID.toString(), bodyTypeStr);
+            this.bodyType = PlayerFormBodyType.NORMAL;
+        }
         this.eyeScale = _Gson_GetFloat(formData, "eyeScale", Float.NaN);
         if (Float.isNaN(this.eyeScale)) {
             this.eyeScale = this.bodyType == PlayerFormBodyType.FERAL ? 0.6f : 1.0f;
         }
-        Identifier layerID = Identifier.tryParse(_Gson_GetString(formData, "originLayerID", null));
-        Identifier powerFormID = Identifier.tryParse(_Gson_GetString(formData, "originID", null));
-        if (layerID != null && powerFormID != null) {
-            this.layerOverwrite = new Pair<>(layerID, powerFormID);
-        }
+        Identifier modifyLayerIDFromJson = Identifier.tryParse(_Gson_GetString(formData, "modifyLayerID", null));
+        this.modifyLayerID = modifyLayerIDFromJson != null ? modifyLayerIDFromJson : Identifier.of(this.formID.getNamespace(), "form/" + this.formID.getPath());
+        this.renderFormID = Identifier.tryParse(_Gson_GetString(formData, "renderFormID", null));
         HashSet<String> flags = new HashSet<>();
         if (this.formData.has("flag")) {
             for (JsonElement flagJson : this.formData.get("flag").getAsJsonArray()) {
@@ -233,68 +238,86 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
             }
         }
         this.formFlag = Set.copyOf(flags);
-        if (formData.has("anim")) {
-            if (formData.get("anim").isJsonObject()) {
-                for (Map.Entry<String, JsonElement> entry : formData.get("anim").getAsJsonObject().entrySet()) {
-                    if (entry.getValue().isJsonObject()) {
-                        Identifier animStateID = Identifier.tryParse(entry.getKey());
-                        if (animStateID != null) {
-                            this.RegisterAnim(animStateID, entry.getValue().getAsJsonObject());
-                        } else {
-                            ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid animStateID: {}", this.formID.toString(), entry.getKey());
-                        }
-                    } else {
-                        ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid animState data: {}", this.formID.toString(), entry.getValue().toString());
-                    }
-                }
-            } else {
-                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Need Update DataPack", this.formID.toString());
-            }
+        if (formData.has("fallbackFormID")) {
+            this.fallbackFormID = Identifier.tryParse(formData.get("fallbackFormID").getAsString());
         }
-        if (formData.has("powerAnim") && formData.get("powerAnim").isJsonObject())  {
-            for (Map.Entry<String, JsonElement> entry : formData.get("powerAnim").getAsJsonObject().entrySet()) {
-                if (entry.getValue().isJsonObject()) {
-                    Identifier powerAnimID = Identifier.tryParse(entry.getKey());
-                    if (powerAnimID != null) {
-                        this.RegisterPowerAnim(powerAnimID, entry.getValue().getAsJsonObject());
-                    } else {
-                        ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid powerAnimID: {}", this.formID.toString(), entry.getKey());
-                    }
-                } else {
-                    ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid powerAnim data: {}", this.formID.toString(), entry.getValue().toString());
-                }
-            }
+        if (formData.has("masterFormID")) {
+            Identifier masterFormID = Identifier.tryParse(formData.get("masterFormID").getAsString());
+            this.masterForm = masterFormID == null ? null : RegPlayerForms.getPlayerForm(masterFormID);
         }
+        if (!formData.has("PerkTreeID")) return;
+        Identifier id = Identifier.tryParse(formData.get("PerkTreeID").getAsString());
+        if (id != null && RegPerks.PerkTreeRegistry.containsKey(id)) {
+            this.perkTreeID = id;
+        } else {
+            this.perkTreeID = RegPerks.EMPTY_PERK_TREE;
+        }
+    }
+    private void loadAnimData() {
+        this.loadAnims();
+        this.loadPowerAnim();
+        this.loadDefaultAnim();
+    }
+
+    private void loadAnims() {
+        if (!formData.has("anim")) return;
+        if (!formData.get("anim").isJsonObject()) {
+            ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Need Update DataPack", this.formID.toString());
+            return;
+        }
+        for (Map.Entry<String, JsonElement> entry : formData.getAsJsonObject("anim").entrySet()) {
+            if (!entry.getValue().isJsonObject()) {
+                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid animState data: {}", this.formID.toString(), entry.getValue().toString());
+                continue;
+            }
+            Identifier animStateID = Identifier.tryParse(entry.getKey());
+            if (animStateID == null) {
+                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid animStateID: {}", this.formID.toString(), entry.getKey());
+                continue;
+            }
+            this.RegisterAnim(animStateID, entry.getValue().getAsJsonObject());
+        }
+    }
+
+    private void loadPowerAnim() {
+        if (!formData.has("powerAnim")) return;
+        if (!formData.get("powerAnim").isJsonObject()) return;
+        for (Map.Entry<String, JsonElement> entry : formData.getAsJsonObject("powerAnim").entrySet()) {
+            if (!entry.getValue().isJsonObject()) {
+                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid powerAnim data: {}", this.formID.toString(), entry.getValue().toString());
+                continue;
+            }
+            Identifier powerAnimID = Identifier.tryParse(entry.getKey());
+            if (powerAnimID == null) {
+                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid powerAnimID: {}", this.formID.toString(), entry.getKey());
+                continue;
+            }
+            this.RegisterPowerAnim(powerAnimID, entry.getValue().getAsJsonObject());
+        }
+    }
+
+    private void loadDefaultAnim() {
         if (formData.has("animDefault") && formData.get("animDefault").isJsonObject()) {
-            this.defaultAnimStateController = AnimUtils.readController(formData.get("animDefault").getAsJsonObject());
+            this.defaultAnimStateController = AnimUtils.readController(formData.getAsJsonObject("animDefault"));
         }
-        String IDStr = _Gson_GetString(formData, "render_layer", null);
-        this.layerRenderOverwrite = IDStr == null ? null : new Pair<>(Identifier.of("origins", "origin"), Identifier.tryParse(IDStr));
-        this.loadExtraPower(formData);
-        this.IsPatronForm = _Gson_GetBoolean(formData, "IsPatronForm", false);
-        this.PlayerUUIDs.clear();
-        if (formData.has("PlayerUUID")) {
-            for (JsonElement uuidJson : formData.get("PlayerUUID").getAsJsonArray()) {
-                UUID uuid = UUID.fromString(uuidJson.getAsString());
-                if (uuid != null) {
-                    this.PlayerUUIDs.add(uuid);
-                }
+    }
+
+    private void loadExtraPower() {
+        if (formData.has("modifyLayerRaw") && formData.get("modifyLayerRaw").isJsonObject()) {
+            try {
+                this.modifyLayer = SimpleModifyLayer.fromJson(formData.getAsJsonObject("modifyLayerRaw"));
+            } catch (JsonParseException e) {
+                ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid modifyLayerRaw: {}", this.formID, e.getMessage());
             }
         }
-        this.RequirePatronLevel = _Gson_GetInt(formData, "RequirePatronLevel", 0);
-        if (formData.has("fallback")) {
-            this.fallbackFormID = Identifier.tryParse(formData.get("fallback").getAsString());
-        }
-        if (formData.has("MasterForm")) {
-            Identifier masterFormID = Identifier.tryParse(formData.get("MasterForm").getAsString());
-            this.masterForm = RegPlayerForms.getPlayerForm(masterFormID);
-        }
-        if (formData.has("PerkTree")) {
-            Identifier perkTreeID = Identifier.tryParse(formData.get("PerkTree").getAsString());
-            if (RegPerks.PerkTreeRegistry.containsKey(perkTreeID)) {
-                this.perkTreeID = perkTreeID;
-            } else {
-                this.perkTreeID = RegPerks.EMPTY_PERK_TREE;
+        if (formData.has("extraPowerRegister") && formData.get("extraPowerRegister").isJsonObject()) {
+            for (Map.Entry<String, JsonElement> entry : formData.getAsJsonObject("extraPowerRegister").entrySet()) {
+                Identifier id = Identifier.tryParse(entry.getKey());
+                if (id == null || !entry.getValue().isJsonObject()) {
+                    ShapeShifterCurseFabric.LOGGER.error("Error while loading player form {}: Invalid extraPowerRegister entry: {}", this.formID, entry.getKey());
+                    continue;
+                }
+                registerPower(id, entry.getValue().getAsJsonObject());
             }
         }
     }
@@ -328,13 +351,6 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
         return defaultValue;
     }
 
-    private static boolean _Gson_GetBoolean(JsonObject data, String key, boolean defaultValue) {
-        if (data.has(key)) {
-            return data.get(key).getAsBoolean();
-        }
-        return defaultValue;
-    }
-
     private void RegisterAnim(@NotNull Identifier animStateID, @NotNull JsonObject controllerJsonData) {
         AbstractAnimStateController controller = AnimUtils.readController(controllerJsonData);
         animStateControllerMap.put(animStateID, controller);
@@ -343,81 +359,6 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
     private void RegisterPowerAnim(@NotNull Identifier powerAnimID, @NotNull JsonObject powerAnimJsonData) {
         AnimUtils.AnimationHolderData powerAnimData = AnimUtils.readAnim(powerAnimJsonData);
         powerAnimBuilderMap.put(powerAnimID, powerAnimData);
-    }
-
-    public List<Identifier> getExtraPower() {
-        List<Identifier> powerList = new LinkedList<>(this.ExtraPower);
-        // this.ExtraPowerData
-        for (Map.Entry<Identifier, JsonObject> powerData : this.ExtraPowerData.entrySet()) {
-            powerList.add(powerData.getKey());
-        }
-        return powerList;
-    }
-
-    public List<Identifier> getRemovedPower() {
-        return this.RemovedPower;
-    }
-
-    private Identifier registerPower(JsonObject powerData) {
-        Identifier powerID = new Identifier(this.formID.getNamespace(), this.formID.getPath() + "_tpower_" + this.TempPowerIndex);
-        if (powerData == null) {
-            return null;
-        }
-        try {
-            Identifier PowerID = Identifier.tryParse(powerData.get("type").getAsString());
-            PowerFactory<Power> pf = null;
-            if (NamespaceAlias.hasAlias(PowerID)) {
-                pf = ApoliRegistries.POWER_FACTORY.get(NamespaceAlias.resolveAlias(PowerID));
-            }
-            else {
-                pf = ApoliRegistries.POWER_FACTORY.get(PowerID);
-            }
-            if (pf == null) {
-                ShapeShifterCurseFabric.LOGGER.warn("Power Factory is null! From {}", this.formID.toString());
-                return null;
-            }
-            PowerFactory<Power>.Instance pi = pf.read(powerData);
-            PowerType<?> powerType = new PowerType<>(powerID, pi);
-            PowerTypeRegistryAccessor.Invoke_Update(powerID, powerType);
-        } catch (Exception e) {
-            ShapeShifterCurseFabric.LOGGER.warn("Failed to register power: {}", powerData.toString());
-            return null;
-        }
-        this.TempPowerIndex++;
-        return powerID;
-    }
-
-    private void loadExtraPower(JsonObject formData) {
-        this.ExtraPower.clear();
-        this.ExtraPowerData.clear();
-        this.RemovedPower.clear();
-        if (formData.has("ExtraPower")) {
-            JsonArray powerArray = formData.getAsJsonArray("ExtraPower");
-            for (JsonElement powerElement : powerArray) {
-                if (powerElement.isJsonPrimitive()) {
-                    this.ExtraPower.add(Identifier.tryParse(powerElement.getAsString()));
-                } else if (powerElement.isJsonObject()) {
-                    this.ExtraPowerData.put(registerPower(powerElement.getAsJsonObject()), powerElement.getAsJsonObject());
-                } else {
-                    ShapeShifterCurseFabric.LOGGER.warn("Invalid ExtraPower data: {}", powerElement.toString());
-                }
-            }
-        }
-        if (formData.has("RemovedPower")) {
-            JsonArray powerArray = formData.getAsJsonArray("RemovedPower");
-            for (JsonElement powerElement : powerArray) {
-                this.RemovedPower.add(Identifier.tryParse(powerElement.getAsString()));
-            }
-        }
-    }
-
-    @Override
-    public boolean IsPlayerCanUse(PlayerEntity player) {
-        if (this.PlayerUUIDs.contains(player.getUuid())) {
-            return true;
-        }
-        // return (this.PlayerUUIDs.isEmpty() || this.PlayerUUIDs.contains(PublicUUID)) && (PatronUtils.PatronLevels.getOrDefault(player.getUuid(), 0) >= this.RequirePatronLevel);
-        return (this.PlayerUUIDs.isEmpty() || this.PlayerUUIDs.contains(PublicUUID));
     }
 
     @Override
@@ -430,26 +371,14 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
         return null;
     }
 
-
     @Override
     public Boolean isSubForm() {
         return masterForm != null;
     }
 
     @Override
-    public IForm getMasterForm() {
+    public @Nullable IForm getMasterForm() {
         return masterForm;
-    }
-
-    @Override
-    public void afterApplyLayer(PlayerEntity player) {
-        Identifier layer = this.getFormLayer().getRight();
-        for (Identifier powerID: this.getExtraPower()) {
-            FormUtils.applyPower(player, powerID, layer);
-        }
-        for (Identifier powerID: this.getRemovedPower()) {
-            FormUtils.removePower(player, powerID, layer);
-        }
     }
 
     @Override
@@ -463,5 +392,62 @@ public class DynamicForm implements IForm, ISubForm, NeedCheckUsableForm {
     @Override
     public Identifier getPerkTreeID() {
         return perkTreeID;
+    }
+
+    private void registerPower(@NotNull Identifier powerID, @NotNull JsonObject powerData) {
+        try {
+            Identifier PowerID = Identifier.tryParse(powerData.get("type").getAsString());
+            PowerFactory<Power> pf = null;
+            if (NamespaceAlias.hasAlias(PowerID)) {
+                pf = ApoliRegistries.POWER_FACTORY.get(NamespaceAlias.resolveAlias(PowerID));
+            }
+            else {
+                pf = ApoliRegistries.POWER_FACTORY.get(PowerID);
+            }
+            if (pf == null) {
+                ShapeShifterCurseFabric.LOGGER.warn("Power Factory is null! From {}", this.formID.toString());
+                return;
+            }
+            PowerFactory<Power>.Instance pi = pf.read(powerData);
+            PowerType<?> powerType = new PowerType<>(powerID, pi);
+            PowerTypeRegistryAccessor.Invoke_Update(powerID, powerType);
+        } catch (Exception e) {
+            ShapeShifterCurseFabric.LOGGER.warn("Failed to register power: {}", powerData.toString());
+            return;
+        }
+    }
+
+    private @Nullable IModifyLayer getJsonModifyLayer() {
+        if (this.modifyLayer == null) {
+            @Nullable IModifyLayer layer = RegModifyLayers.get(this.modifyLayerID);
+            return layer;
+        }
+        return this.modifyLayer;
+    }
+
+    @Override
+    public @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
+        if (this.masterForm == null) {
+            return this.getJsonModifyLayer();
+        } else {
+            return this.masterForm.getModifyLayer(player);
+        }
+    }
+
+    @Override
+    public @Nullable IModifyLayer getSubFormModifyLayers(PlayerEntity player) {
+        if (this.masterForm == null) {
+            return null;
+        } else {
+            return this.getJsonModifyLayer();
+        }
+    }
+
+    @Override
+    public @NotNull Identifier getFormRendererID() {
+        if (this.renderFormID != null) {
+            return this.renderFormID;
+        }
+        return this.getFormID();
     }
 }

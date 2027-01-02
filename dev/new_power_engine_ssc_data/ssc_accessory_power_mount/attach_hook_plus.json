@@ -1,0 +1,16 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:attach_hook_plus": {
+      "forms": {
+        "shape-shifter-curse:bat_2": {
+          "shape-shifter-curse:accessory/bat_2_attach_hook_plus": 1
+        },
+        "shape-shifter-curse:bat_3": {
+          "shape-shifter-curse:accessory/bat_3_attach_hook_plus": 1
+        }
+      }
+    }
+  }
+}

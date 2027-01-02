@@ -137,6 +137,11 @@ public class ModPacketsC2S {
                 REQUEST_SET_SUB_FORM,
                 ModPacketsC2S::receiveRequestSetSubForm
         );
+
+        ServerPlayNetworking.registerGlobalReceiver(
+                REQUEST_SYNC_POWER,
+                ModPacketsC2S::receiveRequestSyncPower
+        );
     }
 
     private static void onPressStartBookButton(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
@@ -382,6 +387,12 @@ public class ModPacketsC2S {
                 }
             }
             TransformManager.forceTransform(playerEntity, form, false);
+        });
+    }
+
+    private static void receiveRequestSyncPower(MinecraftServer minecraftServer, ServerPlayerEntity playerEntity, ServerPlayNetworkHandler serverPlayNetworkHandler, PacketByteBuf packetByteBuf, PacketSender packetSender) {
+        minecraftServer.execute(() -> {
+            PowerHolderComponent.KEY.sync(playerEntity);
         });
     }
 }

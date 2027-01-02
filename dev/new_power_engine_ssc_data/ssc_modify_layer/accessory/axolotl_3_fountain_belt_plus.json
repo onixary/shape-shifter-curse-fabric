@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:form_axolotl_2_falling_protection": -1,
+    "shape-shifter-curse:form_axolotl_3_sprinting_sneaking_water_explode": -1,
+    "shape-shifter-curse:form_axolotl_fountain_belt_trinket_plus": 1
+  },
+  "priority": 0,
+  "override": true
+}

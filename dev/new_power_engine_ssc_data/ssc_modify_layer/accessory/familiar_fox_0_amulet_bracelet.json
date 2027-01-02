@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:witch_friendly_neutral": 1,
+    "shape-shifter-curse:form_familiar_fox_0_dizzy_when_attack_witch": -1,
+    "shape-shifter-curse:witch_friendly": -1
+  },
+  "priority": 0,
+  "override": true
+}

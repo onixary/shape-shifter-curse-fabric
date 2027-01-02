@@ -1,0 +1,24 @@
+{
+    "data": {
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_meat_food_down": 1,
+        "shape-shifter-curse:form_disable_head_armor": 1,
+        "shape-shifter-curse:form_sika_deer_1_sprint_speed": 1,
+        "shape-shifter-curse:form_sika_deer_1_jump_high": 1,
+        "shape-shifter-curse:form_sika_deer_1_melee_speed_down": 1,
+        "shape-shifter-curse:form_sika_deer_1_brave_melee_up": 1,
+        "shape-shifter-curse:form_sika_deer_1_brave_fear": 1,
+        "shape-shifter-curse:form_sika_deer_vegetarian_food_up_half": 1,
+        "shape-shifter-curse:form_sika_deer_1_instinct_forest_sprint": 1,
+        "shape-shifter-curse:form_sika_deer_night_vision": 1,
+        "shape-shifter-curse:form_sika_deer_predator_hostile": 1,
+        "shape-shifter-curse:form_sika_deer_brave_bar": 1,
+        "shape-shifter-curse:form_sika_deer_predator_brave_down": 1,
+        "shape-shifter-curse:form_sika_deer_forage_cooldown": 1,
+        "shape-shifter-curse:form_sika_deer_1_eat_flora": 1,
+        "shape-shifter-curse:form_sika_deer_1_eat_flora_item": 1
+    },
+    "priority": 0,
+    "override": true
+}

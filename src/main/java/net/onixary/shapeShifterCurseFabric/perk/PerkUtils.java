@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 import net.onixary.shapeShifterCurseFabric.blocks.FormAttunerBlock;
 import net.onixary.shapeShifterCurseFabric.blocks.block_entity.FormAttunerBlockEntity;
 import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2C;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.PlayerAbilityUtils;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.PlayerFormComponent;
 import net.onixary.shapeShifterCurseFabric.util.util.cost.ICost;
 import org.jetbrains.annotations.Nullable;
@@ -85,7 +86,7 @@ public class PerkUtils {
         }
         component.sync();
         perkData.onGain(player, component.nowForm);
-        PowerHolderComponent.KEY.sync(player);
+        PlayerAbilityUtils.reApplyPower(player);
     }
 
     public static void addPerk(PlayerEntity player, Identifier perkTreeID, Identifier perkID) {
@@ -161,20 +162,6 @@ public class PerkUtils {
             return false;
         }
         return true;
-    }
-
-    public static void loadAllPerk(PlayerEntity player, Identifier perkTreeID) {
-        if (!(player instanceof ServerPlayerEntity playerEntity)) return;
-        removeInValidPerk(player, perkTreeID);
-        PlayerFormComponent component = PlayerFormComponent.COMPONENT.get(player);
-        List<Identifier> perkList = component.formPerkMap.get(perkTreeID);
-        if (perkList == null) return;
-        for (Identifier perkID : perkList) {
-            IPerk perkData = RegPerks.getPerk(perkID);
-            if (perkData != null) {
-                perkData.onLoad(player, component.nowForm);
-            }
-        }
     }
 
     public static Identifier getPlayerNowPerkTreeID(PlayerEntity player) {

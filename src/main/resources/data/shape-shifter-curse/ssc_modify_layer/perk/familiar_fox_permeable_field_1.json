@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/familiar_fox_permeable_field_1": 1,
+        "shape-shifter-curse:form_familiar_fox_3_no_buff_effect": -1
+    },
+    "priority": 0,
+    "override": true
+}

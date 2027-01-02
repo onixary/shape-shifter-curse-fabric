@@ -1,0 +1,15 @@
+{
+  "data": {
+    "shape-shifter-curse:witch_friendly": -1,
+    "shape-shifter-curse:form_familiar_fox_3_use_enemy_creature": -1,
+    "shape-shifter-curse:form_familiar_fox_3_attract_to_witch2": -1,
+    "shape-shifter-curse:witch_friendly_neutral": 1,
+    "shape-shifter-curse:form_familiar_fox_3_hurt_when_attack_witch": -1,
+    "shape-shifter-curse:pillager_friendly": -1,
+    "shape-shifter-curse:form_familiar_fox_3_no_attack_witch": -1,
+    "shape-shifter-curse:form_familiar_fox_amulet_bracelet_trinket": 1,
+    "shape-shifter-curse:pillager_friendly_neutral": 1
+  },
+  "priority": 0,
+  "override": true
+}

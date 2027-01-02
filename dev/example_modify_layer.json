@@ -1,0 +1,9 @@
+{
+  "id": "shape-shifter-curse:example",
+  "data": {
+    "shape-shifter-curse:no_render_arm": 1,
+    "shape-shifter-curse:form_meat_food_down": -1
+  },
+  "priority": 0,
+  "override": false
+}

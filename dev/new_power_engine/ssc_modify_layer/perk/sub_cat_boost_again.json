@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:form_feral_cat_vf_health": 1,
+    "shape-shifter-curse:form_feral_cat_vf_jump_boost": 1,
+    "shape-shifter-curse:form_feral_cat_vf_speed_up": 1
+  },
+  "priority": 0,
+  "override": true
+}

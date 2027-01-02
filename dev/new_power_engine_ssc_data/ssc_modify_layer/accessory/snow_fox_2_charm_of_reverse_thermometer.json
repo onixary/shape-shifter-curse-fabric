@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:form_snow_fox_2_charm_of_reverse_thermometer_trinket": 1,
+    "shape-shifter-curse:form_snow_fox_2_plain_health": -1,
+    "shape-shifter-curse:form_snow_fox_2_desert_health": -1
+  },
+  "priority": 0,
+  "override": true
+}

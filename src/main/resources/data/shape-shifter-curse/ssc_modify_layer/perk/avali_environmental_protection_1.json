@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/avali_environmental_protection_1": 1,
+        "shape-shifter-curse:sub_form_avali_water_slowness": -1
+    },
+    "priority": 0,
+    "override": true
+}

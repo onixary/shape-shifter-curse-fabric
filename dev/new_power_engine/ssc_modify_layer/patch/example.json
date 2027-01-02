@@ -1,0 +1,9 @@
+{
+  "__comment__": "这个文件是个补丁文件 意思是把sub_cat的修改为这个文件里的(把override设置为false就是相加) 必须得写id 文件位置无所谓 随便放 都能读到",
+  "id": "shape-shifter-curse:form/sub_cat",
+  "data": {
+    "shape-shifter-curse:fire_and_lava_immunity": 1
+  },
+  "priority": 10,
+  "override": true
+}

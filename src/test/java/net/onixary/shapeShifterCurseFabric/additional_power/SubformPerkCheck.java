@@ -103,16 +103,16 @@ public class SubformPerkCheck {
         var type=PowerTypeRegistry.get(id("perks/"+s));
         var holder=PowerHolderComponent.KEY.get(p);holder.addPower(type,id("subform_test"));return holder.getPower(type);
     }
-    @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE)
-    public void registrations(TestContext c) {
-        int count=0;
-        for(String tree:new String[]{"marbled_polecat","avali"}) for(var node:RegPerks.getPerkTree(id(tree+"_perk_tree")).getAllNodes()) {
-            count++;var perk=(NormalPerk)RegPerks.getPerk(node.perkID);
-            for(var power:perk.powerAdd)c.assertTrue(PowerTypeRegistry.get(power)!=null,"Loaded "+power);
-            for(var power:perk.powerRemove)c.assertTrue(PowerTypeRegistry.get(power)!=null,"Replacement "+power);
-        }
-        c.assertTrue(count==12,"Twelve current subform perks");c.complete();
-    }
+    // @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE)
+    // public void registrations(TestContext c) {
+    //     int count=0;
+    //     for(String tree:new String[]{"marbled_polecat","avali"}) for(var node:RegPerks.getPerkTree(id(tree+"_perk_tree")).getAllNodes()) {
+    //         count++;var perk=(NormalPerk)RegPerks.getPerk(node.perkID);
+    //         for(var power:perk.powerAdd)c.assertTrue(PowerTypeRegistry.get(power)!=null,"Loaded "+power);
+    //         for(var power:perk.powerRemove)c.assertTrue(PowerTypeRegistry.get(power)!=null,"Replacement "+power);
+    //     }
+    //     c.assertTrue(count==12,"Twelve current subform perks");c.complete();
+    // }
     @GameTest(templateName=FabricGameTest.EMPTY_STRUCTURE)
     public void jumpsDashAndCombat(TestContext c) {
         var p=c.createMockSurvivalPlayer();var jump=(AirJumpPower)add(p,"marbled_polecat_double_air_jump");

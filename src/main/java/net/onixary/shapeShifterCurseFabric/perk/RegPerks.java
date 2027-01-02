@@ -45,239 +45,141 @@ public class RegPerks {
     };
 
     public static final Identifier P_BatPosture_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_posture_1"))
-            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_posture_1")).removePower(ShapeShifterCurseFabric.identifier("form_bat_3_ground_speed_down")));
+            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_BatPosture_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_posture_2"))
-            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_posture_2")).removePower(ShapeShifterCurseFabric.identifier("form_bat_3_ground_speed_down"), ShapeShifterCurseFabric.identifier("perks/bat_posture_1")));
+            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_BatEcholocation = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_echolocation"))
-            .setIcon(PerkSpriteMap.bi(28, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_echolocation")).removePower());
+            .setIcon(PerkSpriteMap.bi(28, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1)));
     public static final Identifier P_BatWingbeat = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_wingbeat"))
-            .setIcon(PerkSpriteMap.bi(29, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_wingbeat")).removePower());
+            .setIcon(PerkSpriteMap.bi(29, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_BatArrowThrow = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_arrow_throw"))
-            .setIcon(PerkSpriteMap.bi(9, 4)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_arrow_throw")).removePower());
-    // public static final Identifier P_BatAirBlast = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_air_blast"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/bat_air_blast")).removePower());
+            .setIcon(PerkSpriteMap.bi(9, 4)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_BatSunResistance_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_sun_resistance_1"))
-            .setIcon(PerkSpriteMap.bi(13, 8)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_sun_resistance_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(13, 8)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_BatSunResistance_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_sun_resistance_2"))
-            .setIcon(PerkSpriteMap.bi(13, 8)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/bat_sun_resistance_2")).removePower(ShapeShifterCurseFabric.identifier("perks/bat_sun_resistance_1")));
-    // public static final Identifier P_BatNightVeil = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("bat_night_veil"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/bat_night_veil")).removePower());
+            .setIcon(PerkSpriteMap.bi(13, 8)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_AxolotlVegetation = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_vegetation"))
-            .setIcon(PerkSpriteMap.bi(12, 9)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_vegetation")).removePower(ShapeShifterCurseFabric.identifier("form_axolotl_3_ground_speed_down")));
+            .setIcon(PerkSpriteMap.bi(12, 9)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AxolotlDryTolerance = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_dry_tolerance"))
-            .setIcon(PerkSpriteMap.bi(21, 8)).cost(new BaseCost(RegCostType.COST_XP, 250))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_dry_tolerance")).removePower(ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_0"), ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_1"), ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_2"), ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_3"), ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_4"), ShapeShifterCurseFabric.identifier("form_axolotl_2_new_oxygen_health_5")));
+            .setIcon(PerkSpriteMap.bi(21, 8)).cost(new BaseCost(RegCostType.COST_XP, 250)));
     public static final Identifier P_AxolotlTidalPull = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_tidal_pull"))
-            .setIcon(PerkSpriteMap.bi(15, 9)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_tidal_pull")).removePower());
+            .setIcon(PerkSpriteMap.bi(15, 9)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_AxolotlMoistureReturn_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_moisture_return_1"))
-            .setIcon(PerkSpriteMap.bi(16, 8)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_moisture_return_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(16, 8)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AxolotlMoistureReturn_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_moisture_return_2"))
-            .setIcon(PerkSpriteMap.bi(16, 8)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_moisture_return_2")).removePower(ShapeShifterCurseFabric.identifier("perks/axolotl_moisture_return_1")));
-    // public static final Identifier P_AxolotlCollectWater = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_collect_water"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_collect_water")).removePower());
+            .setIcon(PerkSpriteMap.bi(16, 8)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AxolotlPropulsionEfficiency = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_propulsion_efficiency"))
-            .setIcon(PerkSpriteMap.bi(17, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_propulsion_efficiency")).removePower(ShapeShifterCurseFabric.identifier("form_axolotl_3_sprinting_jump")));
+            .setIcon(PerkSpriteMap.bi(17, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AxolotlWaveEfficiency = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_wave_efficiency"))
-            .setIcon(PerkSpriteMap.bi(10, 5)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_wave_efficiency")).removePower(ShapeShifterCurseFabric.identifier("form_axolotl_3_sprinting_cost_oxygen")));
+            .setIcon(PerkSpriteMap.bi(10, 5)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AxolotlWaterMagicEfficiency = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("axolotl_water_magic_efficiency"))
-            .setIcon(PerkSpriteMap.bi(2, 1)).cost(new BaseCost(RegCostType.COST_XP, 500))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/axolotl_water_magic_efficiency")).removePower(ShapeShifterCurseFabric.identifier("form_axolotl_3_sprinting_attack"), ShapeShifterCurseFabric.identifier("form_axolotl_3_sprinting_sneaking_water_explode")));
+            .setIcon(PerkSpriteMap.bi(2, 1)).cost(new BaseCost(RegCostType.COST_XP, 500)));
     public static final Identifier P_OcelotArmor_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_armor_1"))
-            .setIcon(PerkSpriteMap.bi(19, 4)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_armor_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(19, 4)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_OcelotArmor_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_armor_2"))
-            .setIcon(PerkSpriteMap.bi(18, 4)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_armor_2")).removePower(ShapeShifterCurseFabric.identifier("perks/ocelot_armor_1")));
+            .setIcon(PerkSpriteMap.bi(18, 4)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_OcelotMetabolism_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_metabolism_1"))
-            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_metabolism_1")).removePower(ShapeShifterCurseFabric.identifier("form_ocelot_3_hunger")));
+            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_OcelotMetabolicOverload = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_metabolic_overload"))
-            .setIcon(PerkSpriteMap.bi(16, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_metabolic_overload")).removePower());
+            .setIcon(PerkSpriteMap.bi(16, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1)));
     public static final Identifier P_OcelotMetabolism_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_metabolism_2"))
-            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_metabolism_2")).removePower(ShapeShifterCurseFabric.identifier("more_exhaustion")));
+            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_OcelotAmbush = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_ambush"))
-            .setIcon(PerkSpriteMap.bi(1, 6)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_ambush")).removePower());
+            .setIcon(PerkSpriteMap.bi(1, 6)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_OcelotHungryPounce = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_hungry_pounce"))
-            .setIcon(PerkSpriteMap.bi(0, 6)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_hungry_pounce")).removePower());
-//    public static final Identifier P_OcelotLongPounce = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("ocelot_long_pounce"))
-//            .setIcon(PerkSpriteMap.bi(6, 5)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-//            .addPower(ShapeShifterCurseFabric.identifier("perks/ocelot_long_pounce")).removePower());
+            .setIcon(PerkSpriteMap.bi(0, 6)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_FamiliarFoxDeflection = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_deflection"))
-            .setIcon(PerkSpriteMap.bi(21, 4)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_deflection")).removePower());
+            .setIcon(PerkSpriteMap.bi(21, 4)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_FamiliarFoxReturnShield = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_return_shield"))
-            .setIcon(PerkSpriteMap.bi(6, 6)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_return_shield")).removePower());
+            .setIcon(PerkSpriteMap.bi(6, 6)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_FamiliarFoxSiphon_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_siphon_1"))
-            .setIcon(PerkSpriteMap.bi(30, 6)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_siphon_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(30, 6)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_FamiliarFoxSiphon_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_siphon_2"))
-            .setIcon(PerkSpriteMap.bi(30, 6)).cost(new BaseCost(RegCostType.COST_XP, 250))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_siphon_2")).removePower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_siphon_1")));
-    // public static final Identifier P_FamiliarFoxSiphoningRing = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_siphoning_ring"))
-    //         .setIcon(PerkSpriteMap.bi(4, 1)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_siphoning_ring")).removePower());
+            .setIcon(PerkSpriteMap.bi(30, 6)).cost(new BaseCost(RegCostType.COST_XP, 250)));
     public static final Identifier P_FamiliarFoxManaCapacity_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_mana_capacity_1"))
-            .setIcon(PerkSpriteMap.bi(15, 6)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_mana_capacity_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(15, 6)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_FamiliarFoxManaCapacity_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_mana_capacity_2"))
-            .setIcon(PerkSpriteMap.bi(15, 6)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_mana_capacity_2")).removePower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_mana_capacity_1")));
-//    public static final Identifier P_FamiliarFoxReservoir = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_reservoir"))
-//            .setIcon(PerkSpriteMap.bi(7, 1)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-//            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_reservoir")).removePower());
+            .setIcon(PerkSpriteMap.bi(15, 6)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_FamiliarFoxPermeableField_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_permeable_field_1"))
-            .setIcon(PerkSpriteMap.bi(19, 7)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_permeable_field_1")).removePower(ShapeShifterCurseFabric.identifier("form_familiar_fox_3_no_buff_effect")));
+            .setIcon(PerkSpriteMap.bi(19, 7)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_FamiliarFoxPermeableField_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_permeable_field_2"))
-            .setIcon(PerkSpriteMap.bi(19, 7)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_permeable_field_2")).removePower(ShapeShifterCurseFabric.identifier("form_familiar_fox_3_no_buff_effect"), ShapeShifterCurseFabric.identifier("perks/familiar_fox_permeable_field_1")));
+            .setIcon(PerkSpriteMap.bi(19, 7)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_FamiliarFoxPotionCharms = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("familiar_fox_potion_charms"))
-            .setIcon(PerkSpriteMap.bi(2, 2)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/familiar_fox_potion_charms")).removePower());
+            .setIcon(PerkSpriteMap.bi(2, 2)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1)));
     public static final Identifier P_SnowFoxRevenge = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_revenge"))
-            .setIcon(PerkSpriteMap.bi(14, 3)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_revenge")).removePower());
+            .setIcon(PerkSpriteMap.bi(14, 3)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_SnowFoxElusivePaws = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_elusive_paws"))
-            .setIcon(PerkSpriteMap.bi(19, 5)).cost(new BaseCost(RegCostType.COST_XP, 75))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_elusive_paws")).removePower());
+            .setIcon(PerkSpriteMap.bi(19, 5)).cost(new BaseCost(RegCostType.COST_XP, 75)));
     public static final Identifier P_SnowFoxAirJump = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_air_jump"))
-            .setIcon(PerkSpriteMap.bi(20, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_air_jump")).removePower());
+            .setIcon(PerkSpriteMap.bi(20, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SnowFoxFrostDive = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_frost_dive"))
-            .setIcon(PerkSpriteMap.bi(21, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_frost_dive")).removePower());
-    // public static final Identifier P_SnowFoxColdWhirlwind_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_cold_whirlwind_1"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_cold_whirlwind_1")).removePower());
-    // public static final Identifier P_SnowFoxColdWhirlwind_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_cold_whirlwind_2"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_cold_whirlwind_2")).removePower(ShapeShifterCurseFabric.identifier("perks/snow_fox_cold_whirlwind_1")));
+            .setIcon(PerkSpriteMap.bi(21, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_SnowFoxFireTraining_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_fire_training_1"))
-            .setIcon(PerkSpriteMap.bi(19, 8)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower().removePower(ShapeShifterCurseFabric.identifier("form_snow_fox_3_near_lava_damage"), ShapeShifterCurseFabric.identifier("form_snow_fox_3_near_fire_damage")));
+            .setIcon(PerkSpriteMap.bi(19, 8)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SnowFoxColdRecovery_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_cold_recovery_1"))
-            .setIcon(PerkSpriteMap.bi(22, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_cold_recovery_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(22, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SnowFoxColdRecovery_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_cold_recovery_2"))
-            .setIcon(PerkSpriteMap.bi(22, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/snow_fox_cold_recovery_2")).removePower());
+            .setIcon(PerkSpriteMap.bi(22, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SnowFoxFireTraining_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("snow_fox_fire_training_2"))
-            .setIcon(PerkSpriteMap.bi(19, 8)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower().removePower(ShapeShifterCurseFabric.identifier("form_snow_fox_3_burn_damage_up")));
+            .setIcon(PerkSpriteMap.bi(19, 8)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AnubisWolfPackResponse_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_pack_response_1"))
-            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_pack_response_1"), ShapeShifterCurseFabric.identifier("perks/anubis_wolf_summoning_1")).removePower(ShapeShifterCurseFabric.identifier("form_anubis_wolf_3_summon_wolf_on_hit"), ShapeShifterCurseFabric.identifier("form_anubis_wolf_3_summon_wolf_when_hit")));
+            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AnubisWolfSoulExcitation = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_soul_excitation"))
-            .setIcon(PerkSpriteMap.bi(25, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_soul_excitation")).removePower());
+            .setIcon(PerkSpriteMap.bi(25, 3)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_AnubisWolfPackResponse_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_pack_response_2"))
-            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_summoning_2")).removePower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_summoning_1"), ShapeShifterCurseFabric.identifier("form_anubis_wolf_3_summon_wolf_on_hit"), ShapeShifterCurseFabric.identifier("form_anubis_wolf_3_summon_wolf_when_hit")));
+            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AnubisWolfPackAmplification = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_pack_amplification"))
-            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_pack_amplification")).removePower());
+            .setIcon(PerkSpriteMap.bi(0, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_AnubisWolfWitherTolerance_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_wither_tolerance_1"))
-            .setIcon(PerkSpriteMap.bi(13, 3)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_wither_tolerance_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(13, 3)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_AnubisWolfWitherTolerance_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_wither_tolerance_2"))
-            .setIcon(PerkSpriteMap.bi(13, 3)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_wither_tolerance_2")).removePower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_wither_tolerance_1")));
+            .setIcon(PerkSpriteMap.bi(13, 3)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AnubisWolfSoulRecall = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_soul_recall"))
-            .setIcon(PerkSpriteMap.bi(4, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/anubis_wolf_soul_recall")).removePower());
+            .setIcon(PerkSpriteMap.bi(4, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1)));
     public static final Identifier P_AnubisWolfUndeadDiscernment = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("anubis_wolf_undead_discernment"))
-            .setIcon(PerkSpriteMap.bi(10, 6)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower().removePower(ShapeShifterCurseFabric.identifier("form_anubis_wolf_3_undead_damage_down")));
+            .setIcon(PerkSpriteMap.bi(10, 6)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_SpiderFourLeggedAdaptation = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_four_legged_adaptation"))
-            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_four_legged_adaptation")).removePower(ShapeShifterCurseFabric.identifier("form_spider_3_speed_down")));
+            .setIcon(PerkSpriteMap.bi(17, 5)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SpiderCocoonDigestion_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_cocoon_digestion_1"))
-            .setIcon(PerkSpriteMap.bi(4, 11)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_cocoon_digestion_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(4, 11)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SpiderCocoonDigestion_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_cocoon_digestion_2"))
-            .setIcon(PerkSpriteMap.bi(4, 11)).cost(new BaseCost(RegCostType.COST_XP, 100))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_cocoon_digestion_2")).removePower(ShapeShifterCurseFabric.identifier("perks/spider_cocoon_digestion_1")));
+            .setIcon(PerkSpriteMap.bi(4, 11)).cost(new BaseCost(RegCostType.COST_XP, 100)));
     public static final Identifier P_SpiderBridgeWeaver = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_bridge_weaver"))
-            .setIcon(PerkSpriteMap.bi(5, 11)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_bridge_weaver")).removePower(ShapeShifterCurseFabric.identifier("form_spider_3_web_bridge")));
+            .setIcon(PerkSpriteMap.bi(5, 11)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_SpiderPerceptualWeb = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_perceptual_web"))
-            .setIcon(PerkSpriteMap.bi(6, 11)).cost(new BaseCost(RegCostType.COST_XP, 250))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_perceptual_web")).removePower());
+            .setIcon(PerkSpriteMap.bi(6, 11)).cost(new BaseCost(RegCostType.COST_XP, 250)));
     public static final Identifier P_SpiderRapidSpinner = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_rapid_spinner"))
-            .setIcon(PerkSpriteMap.bi(23, 9)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_rapid_spinner")).removePower(ShapeShifterCurseFabric.identifier("form_spider_3_web_projectile")));
+            .setIcon(PerkSpriteMap.bi(23, 9)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_SpiderStabilizedProjectile = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_stabilized_projectile"))
-            .setIcon(PerkSpriteMap.bi(31, 4)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_stabilized_projectile")).removePower());
+            .setIcon(PerkSpriteMap.bi(31, 4)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2)));
     public static final Identifier P_SpiderSilkSecretion_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_silk_secretion_1"))
-            .setIcon(PerkSpriteMap.bi(24, 9)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_silk_secretion_1")).removePower(ShapeShifterCurseFabric.identifier("form_spider_3_mana_recover")));
+            .setIcon(PerkSpriteMap.bi(24, 9)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_SpiderSilkSecretion_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_silk_secretion_2"))
-            .setIcon(PerkSpriteMap.bi(24, 9)).cost(new BaseCost(RegCostType.COST_XP, 300))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/spider_silk_secretion_2")).removePower(ShapeShifterCurseFabric.identifier("form_spider_3_mana_recover"), ShapeShifterCurseFabric.identifier("perks/spider_silk_secretion_1")));
-    // public static final Identifier P_SpiderSilkGrapple = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("spider_silk_grapple"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/spider_silk_grapple")).removePower());
+            .setIcon(PerkSpriteMap.bi(24, 9)).cost(new BaseCost(RegCostType.COST_XP, 300)));
     public static final Identifier P_MarbledPolecatDoubleAirJump = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_double_air_jump"))
-            .setIcon(PerkSpriteMap.bi(20, 7)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_double_air_jump")).removePower());
+            .setIcon(PerkSpriteMap.bi(20, 7)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_MarbledPolecatPreciseMomentum = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_precise_momentum"))
-            .setIcon(PerkSpriteMap.bi(23, 7)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_precise_momentum")).removePower(ShapeShifterCurseFabric.identifier("form_snow_fox_3_enhanced_falling_attack")));
+            .setIcon(PerkSpriteMap.bi(23, 7)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_MarbledPolecatLeapingDash = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_leaping_dash"))
-            .setIcon(PerkSpriteMap.bi(17, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_leaping_dash")).removePower());
+            .setIcon(PerkSpriteMap.bi(17, 7)).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 1)));
     public static final Identifier P_MarbledPolecatHunterMetabolism = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_hunter_metabolism"))
-            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 75))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_hunter_metabolism")).removePower());
+            .setIcon(PerkSpriteMap.bi(18, 7)).cost(new BaseCost(RegCostType.COST_XP, 75)));
     public static final Identifier P_MarbledPolecatCombatNoodle = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_combat_noodle"))
-            .setIcon(PerkSpriteMap.bi(0, 6)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_combat_noodle")).removePower());
+            .setIcon(PerkSpriteMap.bi(0, 6)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_MarbledPolecatKeenScent = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("marbled_polecat_keen_scent"))
-            .setIcon(PerkSpriteMap.bi(25, 5)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/marbled_polecat_keen_scent")).removePower());
+            .setIcon(PerkSpriteMap.bi(25, 5)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_AvaliNanoCoating_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_nano_coating_1"))
-            .setIcon(PerkSpriteMap.bi(26, 4)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/avali_nano_coating_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(26, 4)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_AvaliNanoCoating_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_nano_coating_2"))
-            .setIcon(PerkSpriteMap.bi(26, 4)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/avali_nano_coating_2")).removePower());
+            .setIcon(PerkSpriteMap.bi(26, 4)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AvaliEnvironmentalProtection_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_environmental_protection_1"))
-            .setIcon(PerkSpriteMap.bi(26, 8)).cost(new BaseCost(RegCostType.COST_XP, 75))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/avali_environmental_protection_1")).removePower(ShapeShifterCurseFabric.identifier("sub_form_avali_water_slowness")));
+            .setIcon(PerkSpriteMap.bi(26, 8)).cost(new BaseCost(RegCostType.COST_XP, 75)));
     public static final Identifier P_AvaliEnvironmentalProtection_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_environmental_protection_2"))
-            .setIcon(PerkSpriteMap.bi(26, 8)).cost(new BaseCost(RegCostType.COST_XP, 150))
-            .addPower().removePower(ShapeShifterCurseFabric.identifier("sub_form_avali_hot_health_down")));
+            .setIcon(PerkSpriteMap.bi(26, 8)).cost(new BaseCost(RegCostType.COST_XP, 150)));
     public static final Identifier P_AvaliToolModification_1 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_tool_modification_1"))
-            .setIcon(PerkSpriteMap.bi(0, 4)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/avali_tool_modification_1")).removePower());
+            .setIcon(PerkSpriteMap.bi(0, 4)).cost(new BaseCost(RegCostType.COST_XP, 200)));
     public static final Identifier P_AvaliToolModification_2 = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_tool_modification_2"))
-            .setIcon(PerkSpriteMap.bi(4, 4)).cost(new BaseCost(RegCostType.COST_XP, 200))
-            .addPower(ShapeShifterCurseFabric.identifier("perks/avali_tool_modification_2")).removePower());
-    // public static final Identifier P_AvaliEmergencyProtocol = registerPerkCommon(new NormalPerk(ShapeShifterCurseFabric.identifier("avali_emergency_protocol"))
-    //         .setIcon(FALLBACK_PERK_ICON).cost(new ItemCost(RegCostType.COST_ITEM, new ItemStack(RegCustomItem.GLINT_PRISM), 2))
-    //         .addPower(ShapeShifterCurseFabric.identifier("perks/avali_emergency_protocol")).removePower());
+            .setIcon(PerkSpriteMap.bi(4, 4)).cost(new BaseCost(RegCostType.COST_XP, 200)));
 
     public static final Identifier T_Bat3PerkTree = registerPerkTree(new PerkTree(ShapeShifterCurseFabric.identifier("bat_3_perk_tree"))
             .addVirtualNode(P_ROOT, -1, 0)

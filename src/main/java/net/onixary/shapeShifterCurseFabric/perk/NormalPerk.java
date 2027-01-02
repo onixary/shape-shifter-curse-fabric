@@ -17,8 +17,6 @@ import java.util.function.BiPredicate;
 
 public class NormalPerk implements IPerk, IPerkClient {
     public final Identifier perkID;
-    public final List<Identifier> powerAdd = new ArrayList<>();
-    public final List<Identifier> powerRemove = new ArrayList<>();
 
     public boolean repeatable = false;
     public BiConsumer<PlayerEntity, IForm> onGainFunc = null;
@@ -34,23 +32,6 @@ public class NormalPerk implements IPerk, IPerkClient {
         this.perkID = perkID;
     }
 
-    public NormalPerk addPower(Identifier... powerIDs) {
-        for (Identifier powerID : powerIDs) {
-            if (!powerAdd.contains(powerID)) {
-                powerAdd.add(powerID);
-            }
-        }
-        return this;
-    }
-
-    public NormalPerk removePower(Identifier... powerIDs) {
-        for (Identifier powerID : powerIDs) {
-            if (!powerRemove.contains(powerID)) {
-                powerRemove.add(powerID);
-            }
-        }
-        return this;
-    }
 
     @Override
     public void onGain(PlayerEntity player, IForm form) {
@@ -82,15 +63,7 @@ public class NormalPerk implements IPerk, IPerkClient {
     }
 
     @Override
-    public void onLoad(PlayerEntity player, IForm form) {
-        Identifier powerSource = form.getFormLayer().getRight();
-        for (Identifier powerID : powerAdd) {
-            FormUtils.applyPower(player, powerID, powerSource);
-        }
-        for (Identifier powerID : powerRemove) {
-            FormUtils.removePower(player, powerID, powerSource);
-        }
-    }
+    public void onLoad(PlayerEntity player, IForm form) { }
 
     @Override
     public boolean canGain(PlayerEntity player, IForm form) {

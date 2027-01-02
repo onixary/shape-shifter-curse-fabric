@@ -1,350 +1,149 @@
 package net.onixary.shapeShifterCurseFabric.util;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import io.github.apace100.apoli.component.PowerHolderComponent;
-import io.github.apace100.apoli.power.PowerType;
-import io.github.apace100.apoli.power.PowerTypeRegistry;
+import com.google.gson.JsonParseException;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Pair;
-import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import net.onixary.shapeShifterCurseFabric.util.Accessory.AccessoryUtils;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class TrinketUtils {
-    public interface CustomPowerTrinketInterface {
-        void onFormChange(ItemStack stack, AccessoryItem.SlotData slot, PlayerEntity entity);
-    }
+    public static class AccessoryData {
+        public Map<Identifier, Integer> allForm = new HashMap<>();
+        public Map<Identifier, Map<Identifier, Integer>> forms = new HashMap<>();
+        public Map<Identifier, Map<Identifier, Integer>> groups = new HashMap<>();
 
-    public static class TrinketPowerData {
-        public final List<Identifier> accessoryPowers;
-        public final List<Identifier> allFormPowerAdd;
-        public final List<Identifier> allFormPowerRemove;
-        public final HashMap<Identifier, List<Identifier>> formPowerAdd;
-        public final HashMap<Identifier, List<Identifier>> formPowerRemove;
-        public final HashMap<Identifier, HashMap<Identifier, List<Identifier>>> layerPowerAddMap;
-        public final HashMap<Identifier, HashMap<Identifier, List<Identifier>>> layerPowerRemoveMap;
-
-        private Pair<List<Identifier>, List<Identifier>> parsePowerList(JsonObject jsonObject) {
-            List<Identifier> allFormPowerAdd = new ArrayList<>();
-            List<Identifier> allFormPowerRemove = new ArrayList<>();
-            if (jsonObject.has("add")) {
-                jsonObject.get("add").getAsJsonArray().forEach(jsonElement -> {
-                    Identifier powerID = Identifier.tryParse(jsonElement.getAsString());
-                    if (powerID != null) {
-                        allFormPowerAdd.add(powerID);
+        public void loadData(JsonObject json) throws JsonParseException {
+            if (json.has("all_form")) {
+                JsonObject allFormJson = json.getAsJsonObject("all_form");
+                for (Map.Entry<String, JsonElement> allFormEntry : allFormJson.entrySet()) {
+                    Identifier allFormKey = new Identifier(allFormEntry.getKey());
+                    int value = allFormEntry.getValue().getAsInt();
+                    this.allForm.put(allFormKey, value);
+                }
+            }
+            if (json.has("forms")) {
+                JsonObject formsJson = json.getAsJsonObject("forms");
+                for (Map.Entry<String, JsonElement> formsEntry : formsJson.entrySet()) {
+                    Identifier formsKey = new Identifier(formsEntry.getKey());
+                    JsonObject formsInnerJson = formsEntry.getValue().getAsJsonObject();
+                    for (Map.Entry<String, JsonElement> innerEntry : formsInnerJson.entrySet()) {
+                        Identifier innerKey = new Identifier(innerEntry.getKey());
+                        int value = innerEntry.getValue().getAsInt();
+                        this.forms.computeIfAbsent(formsKey, k -> new HashMap<>()).put(innerKey, value);
                     }
+                }
+            }
+            if (json.has("groups")) {
+                JsonObject groupsJson = json.getAsJsonObject("groups");
+                for (Map.Entry<String, JsonElement> groupsEntry : groupsJson.entrySet()) {
+                    Identifier groupsKey = new Identifier(groupsEntry.getKey());
+                    JsonObject groupsInnerJson = groupsEntry.getValue().getAsJsonObject();
+                    for (Map.Entry<String, JsonElement> innerEntry : groupsInnerJson.entrySet()) {
+                        Identifier innerKey = new Identifier(innerEntry.getKey());
+                        int value = innerEntry.getValue().getAsInt();
+                        this.groups.computeIfAbsent(groupsKey, k -> new HashMap<>()).put(innerKey, value);
+                    }
+                }
+            }
+        }
+
+        public void applyNonOverride(AccessoryData other) {
+            for (Map.Entry<Identifier, Integer> entry : other.allForm.entrySet()) {
+                allForm.merge(entry.getKey(), entry.getValue(), Integer::sum);
+            }
+            for (Map.Entry<Identifier, Map<Identifier, Integer>> entry : other.forms.entrySet()) {
+                forms.merge(entry.getKey(), entry.getValue(), (map1, map2) -> {
+                    for (Map.Entry<Identifier, Integer> innerEntry : map2.entrySet()) {
+                        map1.merge(innerEntry.getKey(), innerEntry.getValue(), Integer::sum);
+                    }
+                    return map1;
                 });
             }
-            if (jsonObject.has("remove")) {
-                jsonObject.get("remove").getAsJsonArray().forEach(jsonElement -> {
-                    Identifier powerID = Identifier.tryParse(jsonElement.getAsString());
-                    if (powerID != null) {
-                        allFormPowerRemove.add(powerID);
+            for (Map.Entry<Identifier, Map<Identifier, Integer>> entry : other.groups.entrySet()) {
+                groups.merge(entry.getKey(), entry.getValue(), (map1, map2) -> {
+                    for (Map.Entry<Identifier, Integer> innerEntry : map2.entrySet()) {
+                        map1.merge(innerEntry.getKey(), innerEntry.getValue(), Integer::sum);
                     }
+                    return map1;
                 });
             }
-            return new Pair<>(allFormPowerAdd, allFormPowerRemove);
-        }
-
-        public TrinketPowerData(JsonObject jsonObject) {
-            if (jsonObject == null) {
-                this.accessoryPowers = new ArrayList<>();
-                this.allFormPowerAdd = new ArrayList<>();
-                this.allFormPowerRemove = new ArrayList<>();
-                this.formPowerAdd = new HashMap<>();
-                this.formPowerRemove = new HashMap<>();
-                this.layerPowerAddMap = new HashMap<>();
-                this.layerPowerRemoveMap = new HashMap<>();
-                return;
-            }
-            List<Identifier> accessoryPowers = new ArrayList<>();
-            List<Identifier> allFormPowerAdd = new ArrayList<>();
-            List<Identifier> allFormPowerRemove = new ArrayList<>();
-            HashMap<Identifier, List<Identifier>> formPowerAdd = new HashMap<>();
-            HashMap<Identifier, List<Identifier>> formPowerRemove = new HashMap<>();
-            HashMap<Identifier, HashMap<Identifier, List<Identifier>>> layerPowerAddMap = new HashMap<>();
-            HashMap<Identifier, HashMap<Identifier, List<Identifier>>> layerPowerRemoveMap = new HashMap<>();
-            if (jsonObject.has("accessory_powers") && jsonObject.get("accessory_powers").isJsonArray()) {
-                JsonArray accessoryPowerArray = jsonObject.get("accessory_powers").getAsJsonArray();
-                accessoryPowerArray.forEach(jsonElement -> {
-                    Identifier powerID = Identifier.tryParse(jsonElement.getAsString());
-                    if (powerID != null) {
-                        accessoryPowers.add(powerID);
-                    }
-                });
-            }
-            if (jsonObject.has("all_form") && jsonObject.get("all_form").isJsonObject()) {
-                Pair<List<Identifier>, List<Identifier>> allFormPowerList = parsePowerList(jsonObject.get("all_form").getAsJsonObject());
-                allFormPowerAdd = allFormPowerList.getLeft();
-                allFormPowerRemove = allFormPowerList.getRight();
-            }
-            if (jsonObject.has("forms") && jsonObject.get("forms").isJsonObject()) {
-                JsonObject formData = jsonObject.get("forms").getAsJsonObject();
-                for (String formID : formData.keySet()) {
-                    Identifier currentFormID = Identifier.tryParse(formID);
-                    if (currentFormID == null) {
-                        ShapeShifterCurseFabric.LOGGER.warn("Error On Parsing Trinket Power Data: Invalid Form ID: {}", formID);
-                        continue;
-                    }
-                    JsonObject formPowerData = formData.get(formID).getAsJsonObject();
-                    Pair<List<Identifier>, List<Identifier>> formPowerList = parsePowerList(formPowerData);
-                    formPowerAdd.put(currentFormID, formPowerList.getLeft());
-                    formPowerRemove.put(currentFormID, formPowerList.getRight());
-                }
-            }
-            if (jsonObject.has("layers") && jsonObject.get("layers").isJsonObject()) {
-                JsonObject layerGroupData = jsonObject.get("layers").getAsJsonObject();
-                for (String layerGroupID : layerGroupData.keySet()) {
-                    Identifier currentLayerGroupID = Identifier.tryParse(layerGroupID);
-                    if (currentLayerGroupID == null) {
-                        ShapeShifterCurseFabric.LOGGER.warn("Error On Parsing Trinket Power Data: Invalid Layer Group ID: {}", layerGroupID);
-                    }
-                    HashMap<Identifier, List<Identifier>> layerPowerAddMap2 = new HashMap<>();
-                    HashMap<Identifier, List<Identifier>> layerPowerRemoveMap2 = new HashMap<>();
-                    JsonObject layerData = layerGroupData.get(layerGroupID).getAsJsonObject();
-                    for (String layerID : layerData.keySet()) {
-                        Identifier currentLayerID = Identifier.tryParse(layerID);
-                        if (currentLayerID == null) {
-                            ShapeShifterCurseFabric.LOGGER.warn("Error On Parsing Trinket Power Data: Invalid Layer ID: {}", layerID);
-                            continue;
-                        }
-                        JsonObject layerPowerData = layerData.get(layerID).getAsJsonObject();
-                        Pair<List<Identifier>, List<Identifier>> layerPowerList = parsePowerList(layerPowerData);
-                        layerPowerAddMap2.put(currentLayerID, layerPowerList.getLeft());
-                        layerPowerRemoveMap2.put(currentLayerID, layerPowerList.getRight());
-                    }
-                    layerPowerAddMap.put(currentLayerGroupID, layerPowerAddMap2);
-                    layerPowerRemoveMap.put(currentLayerGroupID, layerPowerRemoveMap2);
-                }
-            }
-
-            this.accessoryPowers = accessoryPowers;
-            this.allFormPowerAdd = allFormPowerAdd;
-            this.allFormPowerRemove = allFormPowerRemove;
-            this.formPowerAdd = formPowerAdd;
-            this.formPowerRemove = formPowerRemove;
-            this.layerPowerAddMap = layerPowerAddMap;
-            this.layerPowerRemoveMap = layerPowerRemoveMap;
-        }
-
-        public TrinketPowerData Merge(TrinketPowerData other) {
-            for (Identifier powerID : other.accessoryPowers) {
-                if (!accessoryPowers.contains(powerID)) {
-                    accessoryPowers.add(powerID);
-                }
-            }
-            for (Identifier powerID : other.allFormPowerAdd) {
-                if (!allFormPowerAdd.contains(powerID)) {
-                    allFormPowerAdd.add(powerID);
-                }
-            }
-            for (Identifier powerID : other.allFormPowerRemove) {
-                if (!allFormPowerRemove.contains(powerID)) {
-                    allFormPowerRemove.add(powerID);
-                }
-            }
-            for (Identifier formID : other.formPowerAdd.keySet()) {
-                List<Identifier> selfAddPowerList = formPowerAdd.computeIfAbsent(formID, k -> new ArrayList<>());
-                List<Identifier> addPowerList = other.formPowerAdd.get(formID);
-                for (Identifier powerID : addPowerList) {
-                    if (!selfAddPowerList.contains(powerID)) {
-                        selfAddPowerList.add(powerID);
-                    }
-                }
-            }
-            for (Identifier formID : other.formPowerRemove.keySet()) {
-                List<Identifier> selfRemovePowerList = this.formPowerRemove.computeIfAbsent(formID, k -> new ArrayList<>());
-                List<Identifier> removePowerList = other.formPowerRemove.get(formID);
-                for (Identifier powerID : removePowerList) {
-                    if (!selfRemovePowerList.contains(powerID)) {
-                        selfRemovePowerList.add(powerID);
-                    }
-                }
-            }
-            for (Identifier layerGroupID : other.layerPowerAddMap.keySet()) {
-                HashMap<Identifier, List<Identifier>> selfLayerGroupPowerAddMap = this.layerPowerAddMap.computeIfAbsent(layerGroupID, k -> new HashMap<>());
-                HashMap<Identifier, List<Identifier>> layerPowerAddMap = other.layerPowerAddMap.get(layerGroupID);
-                for (Identifier layerID : layerPowerAddMap.keySet()) {
-                    List<Identifier> selfLayerPowerAddList = selfLayerGroupPowerAddMap.computeIfAbsent(layerID, k -> new ArrayList<>());
-                    List<Identifier> layerPowerAddList = layerPowerAddMap.get(layerID);
-                    for (Identifier powerID : layerPowerAddList) {
-                        if (!selfLayerPowerAddList.contains(powerID)) {
-                            selfLayerPowerAddList.add(powerID);
-                        }
-                    }
-                }
-            }
-            for (Identifier layerGroupID : other.layerPowerRemoveMap.keySet()) {
-                HashMap<Identifier, List<Identifier>> selfLayerGroupPowerRemoveMap = this.layerPowerRemoveMap.computeIfAbsent(layerGroupID, k -> new HashMap<>());
-                HashMap<Identifier, List<Identifier>> layerPowerRemoveMap = other.layerPowerRemoveMap.get(layerGroupID);
-                for (Identifier layerID : layerPowerRemoveMap.keySet()) {
-                    List<Identifier> selfLayerPowerRemoveList = selfLayerGroupPowerRemoveMap.computeIfAbsent(layerID, k -> new ArrayList<>());
-                    List<Identifier> layerPowerRemoveList = layerPowerRemoveMap.get(layerID);
-                    for (Identifier powerID : layerPowerRemoveList) {
-                        if (!selfLayerPowerRemoveList.contains(powerID)) {
-                            selfLayerPowerRemoveList.add(powerID);
-                        }
-                    }
-                }
-            }
-            return this;
-        }
-
-        private void AddPower(PlayerEntity player, Identifier powerID, Identifier sourceID) {
-            PowerType<?> powerType = PowerTypeRegistry.get(powerID);
-            if (powerType != null) {
-                PowerHolderComponent powerHolder = PowerHolderComponent.KEY.get(player);
-                powerHolder.addPower(powerType, sourceID);
-            }
-        }
-
-        private void RemovePower(PlayerEntity player, Identifier powerID, Identifier sourceID) {
-            PowerType<?> powerType = PowerTypeRegistry.get(powerID);
-            if (powerType != null) {
-                PowerHolderComponent powerHolder = PowerHolderComponent.KEY.get(player);
-                powerHolder.removePower(powerType, sourceID);
-            }
-        }
-
-        public void onPlayerFormChangeReApply(PlayerEntity player) {
-            IForm form = FormUtils.getPlayerForm(player);
-            Pair<Identifier, Identifier> currentFormLayer = form.getFormLayer();
-            Identifier currentFormID = form.getFormID();
-            Identifier currentOriginsID = currentFormLayer.getRight();
-            for (Identifier powerID : allFormPowerAdd) {
-                this.AddPower(player, powerID, currentOriginsID);
-            }
-            for (Identifier powerID : allFormPowerRemove) {
-                this.RemovePower(player, powerID, currentOriginsID);
-            }
-            List<Identifier> formPowerAddList = formPowerAdd.get(currentFormID);
-            List<Identifier> formPowerRemoveList = formPowerRemove.get(currentFormID);
-            List<Identifier> layerGroupPowerAddList = layerPowerAddMap.getOrDefault(currentFormLayer.getLeft(), new HashMap<>()).get(currentFormLayer.getRight());
-            List<Identifier> layerGroupPowerRemoveList = layerPowerRemoveMap.getOrDefault(currentFormLayer.getLeft(), new HashMap<>()).get(currentFormLayer.getRight());
-            if (formPowerAddList != null) {
-                for (Identifier powerID : formPowerAddList) {
-                    this.AddPower(player, powerID, currentOriginsID);
-                }
-            }
-            if (layerGroupPowerAddList != null) {
-                for (Identifier powerID : layerGroupPowerAddList) {
-                    this.AddPower(player, powerID, currentOriginsID);
-                }
-            }
-            if (formPowerRemoveList != null) {
-                for (Identifier powerID : formPowerRemoveList) {
-                    this.RemovePower(player, powerID, currentOriginsID);
-                }
-            }
-            if (layerGroupPowerRemoveList != null) {
-                for (Identifier powerID : layerGroupPowerRemoveList) {
-                    this.RemovePower(player, powerID, currentOriginsID);
-                }
-            }
-            PowerHolderComponent.KEY.sync(player);
-        }
-
-        public void onPlayerEquip(PlayerEntity player, Identifier itemID) {
-            for (Identifier powerID : accessoryPowers) {
-                this.AddPower(player, powerID, itemID);
-            }
-            this.onPlayerFormChangeReApply(player);
-        }
-
-        public void onPlayerUnEquip(PlayerEntity player, Identifier itemID) {
-            // IForm form = FormUtils.getPlayerForm(player);
-            // Pair<Identifier, Identifier> currentFormLayer = form.getFormLayer();
-            // Identifier currentFormID = form.getFormID();
-            // Identifier currentOriginsID = currentFormLayer.getRight();
-            // for (Identifier powerID : accessoryPowers) {
-            //     this.RemovePower(player, powerID, itemID);
-            // }
-            // for (Identifier powerID : allFormPowerAdd) {
-            //     this.RemovePower(player, powerID, currentOriginsID);
-            // }
-            // for (Identifier powerID : allFormPowerRemove) {
-            //     this.AddPower(player, powerID, currentOriginsID);
-            // }
-            // List<Identifier> formPowerAddList = formPowerAdd.get(currentFormID);
-            // List<Identifier> formPowerRemoveList = formPowerRemove.get(currentFormID);
-            // List<Identifier> layerGroupPowerAddList = layerPowerAddMap.getOrDefault(currentFormLayer.getLeft(), new HashMap<>()).get(currentFormLayer.getRight());
-            // List<Identifier> layerGroupPowerRemoveList = layerPowerRemoveMap.getOrDefault(currentFormLayer.getLeft(), new HashMap<>()).get(currentFormLayer.getRight());
-            // if (formPowerAddList != null) {
-            //     for (Identifier powerID : formPowerAddList) {
-            //         this.RemovePower(player, powerID, currentOriginsID);
-            //     }
-            // }
-            // if (layerGroupPowerAddList != null) {
-            //     for (Identifier powerID : layerGroupPowerAddList) {
-            //         this.RemovePower(player, powerID, currentOriginsID);
-            //     }
-            // }
-            // if (formPowerRemoveList != null) {
-            //     for (Identifier powerID : formPowerRemoveList) {
-            //         this.AddPower(player, powerID, currentOriginsID);
-            //     }
-            // }
-            // if (layerGroupPowerRemoveList != null) {
-            //     for (Identifier powerID : layerGroupPowerRemoveList) {
-            //         this.AddPower(player, powerID, currentOriginsID);
-            //     }
-            // }
-            // PowerHolderComponent.KEY.sync(player);
-
-            // 子形态的Bug 不能用这种方式还原了 等之后写双端时改成计数式Power
-            for (Identifier powerID : accessoryPowers) {
-                this.RemovePower(player, powerID, itemID);
-            }
-            FormUtils.reApplyPower(player);
         }
     }
 
-    public static final HashMap<Identifier, TrinketPowerData> accessoryPowerRegistry = new HashMap<>();
+    // NBT伪代码(给CustomTrinket的)
+    /*
+    {
+        "ssc_accessory_id": "example_namespace:example"
+        "ssc_accessory_slots": [
+            "example_namespace:example_slot"
+        ]
+        "ssc_accessory_layers": [
+            {
+                "example_namespace:example_power": 1,
+                "example_namespace:example_power2": -1,
+            }
+        ]
+    }
+     */
+
+    public static interface DynamicAccessoryIDItem {
+        Identifier getAccessoryID(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form);
+
+        // 为True时 忽略getAccessoryID的结果
+        default boolean isOverrideLayerAccessory(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+            return false;
+        }
+
+        // 毕竟都准备用NBT改Power也没法挂数据包了
+        default @NotNull List<IModifyLayer> getOverrideLayers(@NotNull ItemStack stack, @NotNull AccessoryItem.SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+            return new ArrayList<>();
+        }
+    }
+
     private static final HashMap<Identifier, Boolean> accessoryMixinAutoRegistry = new HashMap<>();
 
-    public static void registerAccessoryPower(Identifier itemIdentifier, TrinketPowerData powerData) {
-        if (accessoryPowerRegistry.containsKey(itemIdentifier)) {
-            accessoryPowerRegistry.get(itemIdentifier).Merge(powerData);
-        } else {
-            accessoryPowerRegistry.put(itemIdentifier, powerData);
-        }
+    public static Map<Identifier, AccessoryData> accessoryDataMap = new HashMap<>();
+    public static Map<Identifier, AccessoryData> accessoryDataMapDP = new HashMap<>();
+
+    public static void register(Identifier id, AccessoryData data) {
+        accessoryDataMap.put(id, data);
     }
 
-    public static void clearAccessoryPower() {
-        accessoryPowerRegistry.clear();
+    public static void registerDP(Identifier id, AccessoryData data) {
+        accessoryDataMapDP.put(id, data);
     }
+
+    public static @Nullable AccessoryData get(Identifier id) {
+        if (accessoryDataMap.containsKey(id)) {
+            return accessoryDataMap.get(id);
+        }
+        return accessoryDataMapDP.get(id);
+    }
+
+
 
     public static void registerAccessoryMixinAuto(Identifier itemIdentifier, boolean auto) {
         accessoryMixinAutoRegistry.put(itemIdentifier, auto);
     }
 
-    public static @Nullable TrinketPowerData getAccessoryPower(Identifier itemIdentifier) {
-        return accessoryPowerRegistry.get(itemIdentifier);
-    }
-
     public static boolean getAccessoryMixinAuto(Identifier itemIdentifier) {
         return accessoryMixinAutoRegistry.getOrDefault(itemIdentifier, true);
-    }
-
-    public static void ApplyAccessoryPowerOnPlayerFormChange(PlayerEntity player, Identifier accessoryID) {
-        if (player.getWorld().isClient) {
-            return;  // 仅在服务器端执行
-        }
-        TrinketPowerData powerData = getAccessoryPower(accessoryID);
-        if (powerData == null) {
-            return;
-        }
-        powerData.onPlayerFormChangeReApply(player);
     }
 
     public static List<Pair<AccessoryItem.SlotData, ItemStack>> getAllAccessory(PlayerEntity player) {
@@ -378,72 +177,71 @@ public class TrinketUtils {
         return allAccessory;
     }
 
-    // 适配新架构的函数 等完工后再改 现在为了不影响正在使用的功能 先注释掉
-    public static void ReApplyAccessoryPowerOnPlayerFormChange(PlayerEntity player) {
-        List<Pair<AccessoryItem.SlotData, ItemStack>> allAccessory = getAllAccessory(player);
-        for (Pair<AccessoryItem.SlotData, ItemStack> accessoryPair : allAccessory) {
-            AccessoryItem.SlotData slot = accessoryPair.getLeft();
-            ItemStack stack = accessoryPair.getRight();
-            if (stack.getItem() instanceof CustomPowerTrinketInterface cpti) {
-                cpti.onFormChange(stack, slot, player);
-            } else {
-                ApplyAccessoryPowerOnPlayerFormChange(player, Registries.ITEM.getId(stack.getItem()));
+    public static void mergeLayer(@NotNull HashMap<Identifier, Integer> contextMap, @NotNull Identifier accessoryID, @NotNull IForm form) {
+        AccessoryData accessoryData = get(accessoryID);
+        if (accessoryData != null) {
+            Identifier formID = form.getFormID();
+            boolean hasGroup = form.getFormGroup() != null;
+            Identifier groupID = hasGroup ? form.getFormGroup().getGroupID() : null;
+            for (Map.Entry<Identifier, Integer> allFormEntry : accessoryData.allForm.entrySet()) {
+                contextMap.merge(allFormEntry.getKey(), allFormEntry.getValue(), Integer::sum);
+            }
+            Map<Identifier, Integer> formMap = accessoryData.forms.get(formID);
+            if (formMap != null) {
+                for (Map.Entry<Identifier, Integer> entry : formMap.entrySet()) {
+                    contextMap.merge(entry.getKey(), entry.getValue(), Integer::sum);
+                }
+            }
+            if (hasGroup) {
+                Map<Identifier, Integer> groupMap = accessoryData.groups.get(groupID);
+                if (groupMap != null) {
+                    for (Map.Entry<Identifier, Integer> entry : groupMap.entrySet()) {
+                        contextMap.merge(entry.getKey(), entry.getValue(), Integer::sum);
+                    }
+                }
             }
         }
     }
 
-    // public static void ReApplyAccessoryPowerOnPlayerFormChange(PlayerEntity player) {
-    //     Optional<TrinketComponent> component = TrinketsApi.getTrinketComponent(player);
-    //     if (component.isEmpty()) {
-    //         return;
-    //     }
-    //     for (Pair<SlotReference, ItemStack> accessoryPair : component.get().getAllEquipped()) {
-    //         SlotReference slot = accessoryPair.getLeft();
-    //         ItemStack stack = accessoryPair.getRight();
-    //         if (stack.getItem() instanceof CustomPowerTrinketInterface cpti) {
-    //             cpti.onFormChange(stack, slot, player);
-    //         } else {
-    //             ApplyAccessoryPowerOnPlayerFormChange(player, Registries.ITEM.getId(stack.getItem()));
-    //         }
-    //     }
-    // }
-
-    public static void ApplyAccessoryPowerOnEquip(PlayerEntity player, Identifier accessoryID) {
-        if (player.getWorld().isClient) {
-            return;  // 仅在服务器端执行
+    public static List<Identifier> collectResult(@NotNull HashMap<Identifier, Integer> contextMap) {
+        List<Identifier> result = new ArrayList<>();
+        for (Map.Entry<Identifier, Integer> entry : contextMap.entrySet()) {
+            if (entry.getValue() > 0) {
+                result.add(entry.getKey());
+            }
         }
-        TrinketPowerData powerData = getAccessoryPower(accessoryID);
-        if (powerData == null) {
-            return;
-        }
-        powerData.onPlayerEquip(player, accessoryID);
+        return result;
     }
 
-    public static void ApplyAccessoryPowerOnUnEquip(PlayerEntity player, Identifier accessoryID) {
-        if (player.getWorld().isClient) {
-            return;  // 仅在服务器端执行
-        }
-        TrinketPowerData powerData = getAccessoryPower(accessoryID);
-        if (powerData == null) {
-            return;
-        }
-        powerData.onPlayerUnEquip(player, accessoryID);
-    }
-
-    public static void loadAccessoryPowerData(JsonObject jsonObject) {
-        for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
-            String ItemIDRaw = entry.getKey();
-            Identifier itemID = Identifier.tryParse(ItemIDRaw);
-            if (itemID == null) {
-                continue;
+    public static List<IModifyLayer> calc(PlayerEntity player) {
+        IForm form = FormUtils.getPlayerForm(player);
+        List<Pair<AccessoryItem.SlotData, ItemStack>> accessoryList = TrinketUtils.getAllAccessory(player);
+        HashMap<Identifier, Integer> contextMap = new HashMap<>();
+        List<IModifyLayer> finalResult = new ArrayList<>();
+        for (Pair<AccessoryItem.SlotData, ItemStack> pair : accessoryList) {
+            AccessoryItem.SlotData slot = pair.getLeft();
+            ItemStack stack = pair.getRight();
+            boolean shouldApplyAccessoryID = true;
+            Identifier stackID = Registries.ITEM.getId(stack.getItem());
+            if (stack.getItem() instanceof DynamicAccessoryIDItem dynamicAccessoryIDItem) {
+                Identifier dynamicID = dynamicAccessoryIDItem.getAccessoryID(stack, slot, player, form);
+                boolean overrideLayer = dynamicAccessoryIDItem.isOverrideLayerAccessory(stack, slot, player, form);
+                shouldApplyAccessoryID = !overrideLayer;
+                if (overrideLayer) {
+                    finalResult.addAll(dynamicAccessoryIDItem.getOverrideLayers(stack, slot, player, form));
+                }
             }
-            JsonElement jsonElement = entry.getValue();
-            if (!jsonElement.isJsonObject()) {
-                continue;
+            if (shouldApplyAccessoryID) {
+                mergeLayer(contextMap, stackID, form);
             }
-            JsonObject jsonPowerData = jsonElement.getAsJsonObject();
-            TrinketPowerData powerData = new TrinketPowerData(jsonPowerData);
-            registerAccessoryPower(itemID, powerData);
         }
+        List<Identifier> result = collectResult(contextMap);
+        for (Identifier id : result) {
+            IModifyLayer layer = RegModifyLayers.get(id);
+            if (layer == null) continue;
+            finalResult.add(layer);
+        }
+        return finalResult;
     }
 }
+

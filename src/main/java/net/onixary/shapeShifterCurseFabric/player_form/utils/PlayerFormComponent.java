@@ -10,6 +10,7 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
+import net.onixary.shapeShifterCurseFabric.networking.ModPacketsS2C;
 import net.onixary.shapeShifterCurseFabric.perk.RegPerks;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.RegPlayerForms;
@@ -48,10 +49,11 @@ public class PlayerFormComponent implements AutoSyncedComponent {
     // TODO 之后改成玩家全局的吧 这样写感觉不太行
     public final Set<Identifier> freePerkForms = new HashSet<>();
 
+    public int version = 0;
+
     // 仅用于(客户端)和(服务器端判断是否需要同步)
     public boolean isFlying;
 
-    // 临时变量
     public PlayerEntity player = null;
 
     public PlayerFormComponent(PlayerEntity player) {
@@ -198,6 +200,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
                 }
             }
         }
+        if (tag.contains("version")) {
+            version = tag.getInt("version");
+        }
         if (player.getWorld().isClient) {
             if (player.isMainPlayer()) {
                 InstinctUtils.fromInstinctUpdate(instinctValue, instinctRate);
@@ -207,6 +212,9 @@ public class PlayerFormComponent implements AutoSyncedComponent {
             }
         } else {
             this.isFlying = player.getAbilities().flying;
+        }
+        if (player.getWorld().isClient) {
+            ModPacketsS2C.sendRequestSyncPower();
         }
     }
 
@@ -263,6 +271,7 @@ public class PlayerFormComponent implements AutoSyncedComponent {
             perks.put(perkEntry.getKey().toString(), perkTree);
         }
         tag.put("perks", perks);
+        tag.putInt("version", version);
         tag.putBoolean("isFlying", this.player.getAbilities() != null && this.player.getAbilities().flying);
     }
 

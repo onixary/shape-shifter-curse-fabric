@@ -1,0 +1,23 @@
+{
+    "data": {
+        "shape-shifter-curse:form_spider_0_web_projectile": 1,
+        "shape-shifter-curse:form_spider_web_no_slow": 1,
+        "shape-shifter-curse:form_spider_climb_web": 1,
+        "shape-shifter-curse:form_spider_0_mana": 1,
+        "shape-shifter-curse:form_spider_entity_group": 1,
+        "shape-shifter-curse:form_spider_3_mana_recover": 1,
+        "shape-shifter-curse:form_spider_3_poison_immunity": 1,
+        "shape-shifter-curse:form_spider_3_falling_protection": 1,
+        "shape-shifter-curse:form_disable_leg_armor": 1,
+        "shape-shifter-curse:form_spider_0_vegetarian_saturation_down": 1,
+        "shape-shifter-curse:form_spider_0_dew_covered_cobweb_instinct": 1,
+        "shape-shifter-curse:form_spider_0_dew_covered_cobweb_particle": 1,
+        "shape-shifter-curse:form_spider_0_instinct_max_particle": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_spider_sound": 1,
+        "shape-shifter-curse:form_spider_sound_hurt": 1,
+        "shape-shifter-curse:form_spider_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

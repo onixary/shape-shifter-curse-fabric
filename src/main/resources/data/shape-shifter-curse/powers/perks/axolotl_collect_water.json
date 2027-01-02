@@ -173,7 +173,7 @@
     }
   },
   "charging_effects": {
-    "type": "origins:action_over_time",
+    "type": "apoli:action_over_time",
     "condition": {
       "type": "shape-shifter-curse:charging",
       "power": "shape-shifter-curse:perks/axolotl_collect_water_charge"

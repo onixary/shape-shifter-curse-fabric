@@ -40,30 +40,5 @@ public class FormDataPackReloadListener implements SimpleSynchronousResourceRelo
             }
             ShapeShifterCurseFabric.LOGGER.info("Loaded form data for " + formID);
         });
-        // origins_power_extra
-        FormUtils.extraPowerRegistry.clear();
-        manager.findResources("origins_power_extra", identifier -> identifier.getPath().endsWith(".json")).forEach((identifier, resource) -> {
-            Identifier ID = new Identifier(identifier.getNamespace(), identifier.getPath().replace(".json", "").substring(20));
-            JsonObject ExtraPowerData;
-            Identifier LayerID;
-            Identifier OriginID;
-            List<Identifier> ExtraPowerIDs = new LinkedList<>();
-            try {
-                ExtraPowerData = JsonParser.parseString(new String(resource.getInputStream().readAllBytes())).getAsJsonObject();
-                LayerID = Identifier.tryParse(ExtraPowerData.get("TargetLayerID").getAsString());
-                OriginID = Identifier.tryParse(ExtraPowerData.get("TargetOriginsID").getAsString());
-                JsonArray PowerIDs = ExtraPowerData.get("ExtraPowers").getAsJsonArray();
-                for (int i = 0; i < PowerIDs.size(); i++) {
-                    ExtraPowerIDs.add(Identifier.tryParse(PowerIDs.get(i).getAsString()));
-                }
-            } catch (Exception e) {
-                ShapeShifterCurseFabric.LOGGER.error("Failed to load extra power data for " + ID);
-                return;
-            }
-            if (!ExtraPowerIDs.isEmpty() && LayerID != null && OriginID != null) {
-                FormUtils.registerExtraPower(ID, new FormUtils.ExtraPower(LayerID, OriginID, ExtraPowerIDs));
-            }
-            ShapeShifterCurseFabric.LOGGER.info("Loaded extra power data for " + ID);
-        });
     }
 }

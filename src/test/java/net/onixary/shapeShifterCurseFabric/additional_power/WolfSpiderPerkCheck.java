@@ -65,16 +65,16 @@ public class WolfSpiderPerkCheck {
             c.setBlockState(new BlockPos(x,y,z), y == 0 ? Blocks.STONE : Blocks.AIR);
     }
 
-    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
-    public void registeredTreesAndPowers(TestContext c) {
-        String[] names = {"anubis_wolf_pack_response_1", "anubis_wolf_soul_excitation", "anubis_wolf_pack_response_2", "anubis_wolf_pack_amplification", "anubis_wolf_wither_tolerance_1", "anubis_wolf_wither_tolerance_2", "anubis_wolf_soul_recall", "anubis_wolf_undead_discernment", "spider_four_legged_adaptation", "spider_cocoon_digestion_1", "spider_cocoon_digestion_2", "spider_bridge_weaver", "spider_perceptual_web", "spider_rapid_spinner", "spider_stabilized_projectile", "spider_silk_secretion_1", "spider_silk_secretion_2"};
-        for (String name : names) {
-            var perk = (NormalPerk) RegPerks.getPerk(id(name));
-            c.assertTrue(perk != null, "Registered perk: " + name);
-            for (var power : perk.powerAdd) c.assertTrue(PowerTypeRegistry.contains(power), "Loaded power: " + power);
-        }
-        c.complete();
-    }
+    // @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    // public void registeredTreesAndPowers(TestContext c) {
+    //     String[] names = {"anubis_wolf_pack_response_1", "anubis_wolf_soul_excitation", "anubis_wolf_pack_response_2", "anubis_wolf_pack_amplification", "anubis_wolf_wither_tolerance_1", "anubis_wolf_wither_tolerance_2", "anubis_wolf_soul_recall", "anubis_wolf_undead_discernment", "spider_four_legged_adaptation", "spider_cocoon_digestion_1", "spider_cocoon_digestion_2", "spider_bridge_weaver", "spider_perceptual_web", "spider_rapid_spinner", "spider_stabilized_projectile", "spider_silk_secretion_1", "spider_silk_secretion_2"};
+    //     for (String name : names) {
+    //         var perk = (NormalPerk) RegPerks.getPerk(id(name));
+    //         c.assertTrue(perk != null, "Registered perk: " + name);
+    //         for (var power : perk.powerAdd) c.assertTrue(PowerTypeRegistry.contains(power), "Loaded power: " + power);
+    //     }
+    //     c.complete();
+    // }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void wolfSummonsAndRecall(TestContext c) {

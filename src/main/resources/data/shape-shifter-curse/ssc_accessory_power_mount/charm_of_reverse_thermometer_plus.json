@@ -1,0 +1,19 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:charm_of_reverse_thermometer_plus": {
+      "forms": {
+        "shape-shifter-curse:snow_fox_1": {
+          "shape-shifter-curse:accessory/snow_fox_1_charm_of_reverse_thermometer_plus": 1
+        },
+        "shape-shifter-curse:snow_fox_2": {
+          "shape-shifter-curse:accessory/snow_fox_2_charm_of_reverse_thermometer_plus": 1
+        },
+        "shape-shifter-curse:snow_fox_3": {
+          "shape-shifter-curse:accessory/snow_fox_3_charm_of_reverse_thermometer_plus": 1
+        }
+      }
+    }
+  }
+}

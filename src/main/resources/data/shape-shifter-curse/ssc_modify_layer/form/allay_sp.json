@@ -1,0 +1,33 @@
+{
+    "data": {
+        "shape-shifter-curse:form_allay_sp_fly_hunger": 1,
+        "shape-shifter-curse:form_allay_sp_projectile_damage_up": 1,
+        "shape-shifter-curse:form_allay_sp_attack_heal": 1,
+        "shape-shifter-curse:form_allay_sp_melee_damage_down": 1,
+        "shape-shifter-curse:slow_falling": 1,
+        "shape-shifter-curse:bypass_landing_effect": 1,
+        "shape-shifter-curse:form_allay_sp_amethyst_shard_only": 1,
+        "shape-shifter-curse:form_allay_sp_mob_glow_in_range": 1,
+        "shape-shifter-curse:form_allay_sp_prevent_digging_when_fly": 1,
+        "shape-shifter-curse:form_allay_sp_levitate_speed_up": 1,
+        "shape-shifter-curse:form_allay_sp_digging_speed_down": 1,
+        "shape-shifter-curse:no_exhaustion": 1,
+        "shape-shifter-curse:form_force_disable_leg_armor": 1,
+        "shape-shifter-curse:form_force_disable_feet_armor": 1,
+        "shape-shifter-curse:form_allay_sp_walk_on_powder_snow": 1,
+        "shape-shifter-curse:velvet_paws": 1,
+        "shape-shifter-curse:form_allay_sp_sound": 1,
+        "shape-shifter-curse:form_allay_sp_sound_hurt": 1,
+        "shape-shifter-curse:form_allay_sp_jukebox_heal": 1,
+        "shape-shifter-curse:form_allay_sp_levitate": 1,
+        "shape-shifter-curse:form_allay_sp_amethyst_shard_from_block": 1,
+        "shape-shifter-curse:form_allay_sp_slipperiness": 1,
+        "shape-shifter-curse:form_allay_sp_health": 1,
+        "shape-shifter-curse:no_step_sound": 1,
+        "shape-shifter-curse:can_eat_amethyst_shard": 1,
+        "shape-shifter-curse:form_allay_sp_sound_key": 1,
+        "shape-shifter-curse:form_camera_bobbing_float": 1
+    },
+    "priority": 0,
+    "override": true
+}

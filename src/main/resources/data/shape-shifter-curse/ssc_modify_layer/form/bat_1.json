@@ -1,0 +1,26 @@
+{
+    "data": {
+        "shape-shifter-curse:bat_vision": 1,
+        "shape-shifter-curse:form_disable_chest_armor": 1,
+        "shape-shifter-curse:form_disable_feet_armor": 1,
+        "shape-shifter-curse:damage_up": 1,
+        "shape-shifter-curse:high_jump_2": 1,
+        "shape-shifter-curse:form_dark_speed_up": 1,
+        "shape-shifter-curse:form_bat_1_sun_speed_down": 1,
+        "shape-shifter-curse:form_bat_1_sun_health": 1,
+        "shape-shifter-curse:form_bat_1_falling_protection": 1,
+        "shape-shifter-curse:prevent_ranged_weapon_use": 1,
+        "shape-shifter-curse:form_meat_food_down": 1,
+        "shape-shifter-curse:form_vegetarian_food_up": 1,
+        "shape-shifter-curse:form_bat_instinct_in_dark": 1,
+        "shape-shifter-curse:form_bat_instinct_eat_fruit": 1,
+        "shape-shifter-curse:form_bat_instinct_in_air": 1,
+        "shape-shifter-curse:form_bat_instinct_near_dripstone": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_bat_instinct_biome": 1,
+        "shape-shifter-curse:form_bat_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

@@ -1,0 +1,10 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/anubis_wolf_pack_response_1": 1,
+        "shape-shifter-curse:perks/anubis_wolf_summoning_1": 1,
+        "shape-shifter-curse:form_anubis_wolf_3_summon_wolf_on_hit": -1,
+        "shape-shifter-curse:form_anubis_wolf_3_summon_wolf_when_hit": -1
+    },
+    "priority": 0,
+    "override": true
+}

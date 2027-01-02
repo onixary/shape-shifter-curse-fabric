@@ -88,25 +88,19 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric",
-      "net.onixary.shapeShifterCurseFabric.integration.origins.Origins"
+      "net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric"
     ],
     "client": [
-      "net.onixary.shapeShifterCurseFabric.client.ShapeShifterCurseFabricClient",
-      "net.onixary.shapeShifterCurseFabric.integration.origins.OriginsClient"
+      "net.onixary.shapeShifterCurseFabric.client.ShapeShifterCurseFabricClient"
     ],
     "modmenu": [
       "net.onixary.shapeShifterCurseFabric.config.ConfigIntegration"
     ],
     "cardinal-components-entity": [
-      "net.onixary.shapeShifterCurseFabric.integration.origins.registry.ModComponents",
       "net.onixary.shapeShifterCurseFabric.player_form.utils.RegPlayerFormComponent",
       "net.onixary.shapeShifterCurseFabric.player_form.skin.RegPlayerSkinComponent",
       "net.onixary.shapeShifterCurseFabric.minion.RegPlayerMinionComponent",
       "net.onixary.shapeShifterCurseFabric.mana.RegManaComponent"
-    ],
-    "calio:ordered-resource-listener": [
-      "net.onixary.shapeShifterCurseFabric.integration.origins.Origins"
     ],
     "jei_mod_plugin": [
       "net.onixary.shapeShifterCurseFabric.integration.jei.SSC_JEI_Plugin"
@@ -118,7 +112,6 @@
 
   "mixins": [
     "shape-shifter-curse.mixins.json",
-    "origins.mixins.json",
     "ssc-misc.mixins.json"
   ],
 
@@ -135,7 +128,6 @@
       "ChannelVersion": "${CHANNEL_VERSION}"
     },
     "cardinal-components": [
-      "origins:origin",
       "shape-shifter-curse:player_form",
       "shape-shifter-curse:skin_settings",
       "shape-shifter-curse:player_minion_data",
@@ -172,7 +164,6 @@
     "geckolib": ">=4.0.0"
   },
   "breaks": {
-    "origins": ">0.0.0",
     "enchantedlib": ">0.3.0",
     "optifabric": "*",
     "identity": "<1.14.2-beta",

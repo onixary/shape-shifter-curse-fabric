@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/spider_cocoon_digestion_2": 1,
+        "shape-shifter-curse:perks/spider_cocoon_digestion_1": -1
+    },
+    "priority": 0,
+    "override": true
+}

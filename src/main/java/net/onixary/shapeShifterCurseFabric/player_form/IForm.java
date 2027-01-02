@@ -13,6 +13,8 @@ import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimRegistries;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimStateControllerDP.OneAnimController;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimSystem;
 import net.onixary.shapeShifterCurseFabric.player_animation.v3.AnimUtils;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.RegModifyLayers;
 import net.onixary.shapeShifterCurseFabric.player_form.utils.FormUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -45,13 +47,6 @@ public interface IForm {
     public @Nullable IFormGroup getFormGroup();
 
     public void setFormGroup(IFormGroup group, int formTier);
-
-    // 临时能力系统 等Origins移除后再写
-    public @NotNull Pair<Identifier, Identifier> getFormLayer();
-
-    public default @Nullable Pair<Identifier, Identifier> getRenderLayerOverride() {
-        return null;
-    }
 
     public @NotNull PlayerFormBodyType getBodyType();
 
@@ -157,9 +152,6 @@ public interface IForm {
 
     default void onTransform_To(PlayerEntity player, IForm nextForm) { }
 
-    // 应用Layer后
-    default void afterApplyLayer(PlayerEntity player) { }
-
     // 所有Power修改结束
     default void onApplyPowerEnd(PlayerEntity player) { }
 
@@ -218,5 +210,19 @@ public interface IForm {
         } else {
             return isTo ? DEFAULT_TRANSFORM_ANIM_NORMAL_OUT : DEFAULT_TRANSFORM_ANIM_NORMAL_IN;
         }
+    }
+
+    default @Nullable Identifier getModifyLayerID(PlayerEntity player) {
+        Identifier formID = this.getFormID();
+        return Identifier.of(formID.getNamespace(), "form/" + formID.getPath());
+    }
+
+    default @Nullable IModifyLayer getModifyLayer(PlayerEntity player) {
+        @Nullable Identifier layerID = this.getModifyLayerID(player);
+        return layerID == null ? null : RegModifyLayers.get(layerID);
+    }
+
+    default @NotNull Identifier getFormRendererID() {
+        return this.getFormID();
     }
 }

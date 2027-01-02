@@ -8,10 +8,16 @@ import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.items.accessory.AccessoryItem;
+import net.onixary.shapeShifterCurseFabric.player_form.IForm;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.IModifyLayer;
+import net.onixary.shapeShifterCurseFabric.player_form.ability.NBTModifyLayer;
+import net.onixary.shapeShifterCurseFabric.util.Accessory.AccessoryUtils;
 import net.onixary.shapeShifterCurseFabric.util.TrinketUtils;
 import org.jetbrains.annotations.NotNull;
 
-public class CustomTrinket extends AccessoryItem implements TrinketUtils.CustomPowerTrinketInterface {
+import java.util.List;
+
+public class CustomTrinket extends AccessoryItem implements TrinketUtils.DynamicAccessoryIDItem {
     static {
         TrinketUtils.registerAccessoryMixinAuto(ShapeShifterCurseFabric.identifier("custom_trinket"), false);
     }
@@ -56,19 +62,40 @@ public class CustomTrinket extends AccessoryItem implements TrinketUtils.CustomP
     @Override
     public void onEquip(ItemStack stack, LivingEntity entity, AccessoryItem.SlotData slot) {
         if (entity instanceof PlayerEntity player) {
-            TrinketUtils.ApplyAccessoryPowerOnEquip(player, getAccessoryID(stack));
+            AccessoryUtils.onPlayerEquipForce(player, getAccessoryID(stack), "custom_trinket");
         }
     }
 
     @Override
     public void onUnequip(ItemStack stack, LivingEntity entity, AccessoryItem.SlotData slot) {
         if (entity instanceof PlayerEntity player) {
-            TrinketUtils.ApplyAccessoryPowerOnUnEquip(player, getAccessoryID(stack));
+            AccessoryUtils.onPlayerUnEquipForce(player, getAccessoryID(stack), "custom_trinket");
         }
     }
 
     @Override
-    public void onFormChange(ItemStack stack, AccessoryItem.SlotData slot, PlayerEntity player) {
-        TrinketUtils.ApplyAccessoryPowerOnPlayerFormChange(player, getAccessoryID(stack));
+    public Identifier getAccessoryID(@NotNull ItemStack stack, @NotNull SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+        return getAccessoryID(stack);
+    }
+
+    @Override
+    public boolean isOverrideLayerAccessory(@NotNull ItemStack stack, @NotNull SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+        NbtCompound nbt = stack.getNbt();
+        return nbt != null && nbt.contains("custom_modify_layer_raw");
+    }
+
+    @Override
+    public @NotNull List<IModifyLayer> getOverrideLayers(@NotNull ItemStack stack, @NotNull SlotData slot, @NotNull PlayerEntity player, @NotNull IForm form) {
+        NbtCompound nbt = stack.getNbt();
+        try {
+            if (nbt != null && nbt.contains("custom_modify_layer_raw")) {
+                NBTModifyLayer layer = new NBTModifyLayer();
+                layer.readNBT(nbt.getCompound("custom_modify_layer_raw"));
+                return List.of(layer);
+            }
+        } catch (Exception e) {
+            return List.of();
+        }
+        return List.of();
     }
 }

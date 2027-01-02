@@ -81,4 +81,6 @@ public class ModPackets {
 
     public static final Identifier OPEN_SELECT_SUB_FORM_MENU = new Identifier(ShapeShifterCurseFabric.MOD_ID, "open_select_sub_form_menu");
     public static final Identifier REQUEST_SET_SUB_FORM = new Identifier(ShapeShifterCurseFabric.MOD_ID, "request_set_sub_form");
+
+    public static final Identifier REQUEST_SYNC_POWER = new Identifier(ShapeShifterCurseFabric.MOD_ID, "request_sync_power");
 }

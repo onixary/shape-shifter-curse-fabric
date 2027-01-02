@@ -89,7 +89,8 @@
     "accessory.AccessoriesUtilsImpl",
     "mob.PolarBearEntityMixin",
     "mob.WolfEntityMixin",
-    "ProjectileEntityMixin"
+    "ProjectileEntityMixin",
+    "PowerHolderComponentImplMixin"
   ],
   "client": [
     "AdjustItemHoldFeatureRendererMixin",

@@ -30,4 +30,9 @@ public interface IPerk {
     default ICost getCost() {
         return new BaseCost();
     }
+
+    default Identifier getModifyLayer(PlayerEntity player, IForm form) {
+        Identifier perkID = this.getID();
+        return Identifier.of(perkID.getNamespace(), "perk/" + perkID.getPath());
+    }
 }
