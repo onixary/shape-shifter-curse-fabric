@@ -185,13 +185,12 @@ public class ShapeShifterCurseFabricClient implements ClientModInitializer {
 			return;
 		}
 
-		for (int i = 0; i < 1; i++) {
-			clientPlayer.getWorld().addParticle(StaticParams.PLAYER_TRANSFORM_PARTICLE,
-				clientPlayer.getX() + (clientPlayer.getRandom().nextDouble() - 0.5) * 0.5,
-				clientPlayer.getY() + clientPlayer.getRandom().nextDouble() * 1,
-				clientPlayer.getZ() + (clientPlayer.getRandom().nextDouble() - 0.5) * 0.5,
-				0, 1, 0.5);
-		}
+		// ENCHANT 会把末三个参数加到初始位置，水平散布只用玩家自身的宽度计算。
+		clientPlayer.getWorld().addParticle(StaticParams.PLAYER_TRANSFORM_PARTICLE,
+			clientPlayer.getParticleX(1.0),
+			clientPlayer.getY() + clientPlayer.getRandom().nextDouble(),
+			clientPlayer.getParticleZ(1.0),
+			0, 1, 0);
 	}
 
 	// 添加动画刷新方法

@@ -14,6 +14,7 @@ import net.minecraft.entity.LivingEntity;
 import net.onixary.shapeShifterCurseFabric.additional_power.HideTPHeldItemPower;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
+import net.onixary.shapeShifterCurseFabric.util.FeralRenderUtils;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -100,7 +101,7 @@ public abstract class AdjustItemHoldFeatureRendererMixin<T extends LivingEntity,
             //ShapeShifterCurseFabric.LOGGER.info("Is Feral Form : " + isFeral);
 
             boolean hasHideTPItemPower = PowerHolderComponent.hasPower(player, HideTPHeldItemPower.class);
-            return isFeral || hasHideTPItemPower;
+            return hasHideTPItemPower || (isFeral && !FeralRenderUtils.useVanillaHands(player));
         }
         return false;
     }

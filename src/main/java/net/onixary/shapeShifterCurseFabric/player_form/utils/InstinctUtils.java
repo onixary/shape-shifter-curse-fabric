@@ -5,11 +5,11 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
+import net.onixary.shapeShifterCurseFabric.client.ShapeShifterCurseFabricClient;
 import net.onixary.shapeShifterCurseFabric.cursed_moon.CursedMoon;
 import net.onixary.shapeShifterCurseFabric.data.StaticParams;
 import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.ITransformReason;
-import net.onixary.shapeShifterCurseFabric.util.ClientUtils;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -83,16 +83,7 @@ public class InstinctUtils {
         nowInstinctTick++;
         float instinctValue = getNowInstinct();
         if (instinctValue >= 80.0f && instinctValue < 99.99f) {
-           PlayerEntity player = ClientUtils.getPlayer();
-           if (player != null) {
-               player.getWorld().addParticle(
-                       StaticParams.PLAYER_TRANSFORM_PARTICLE,
-                       player.getX() + (player.getRandom().nextDouble() - 0.5) * 0.5,
-                       player.getY() + player.getRandom().nextDouble() * 1,
-                       player.getZ() + (player.getRandom().nextDouble() - 0.5) * 0.5,
-                       0, 1, 0.5
-               );
-           }
+            ShapeShifterCurseFabricClient.applyInstinctThresholdEffect();
         }
     }
 

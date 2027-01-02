@@ -8,7 +8,6 @@ import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
 import net.minecraft.client.render.entity.PlayerEntityRenderer;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
-import net.minecraft.client.render.item.ItemRenderer;
 import net.onixary.shapeShifterCurseFabric.features.ExtraItemFeatureRenderer;
 import net.onixary.shapeShifterCurseFabric.features.MouthItemFeature;
 import net.onixary.shapeShifterCurseFabric.render.tech.ThirdPersonExtraHandItemRender;
@@ -33,7 +32,6 @@ public abstract class AdjustItemHoldPlayerRendererMixin extends LivingEntityRend
     public void init(EntityRendererFactory.Context ctx, boolean slim, CallbackInfo ci) {
         this.addFeature(new MouthItemFeature<>(this, this.dispatcher.getHeldItemRenderer()));
         this.addFeature(new ThirdPersonExtraHandItemRender<>(this, this.dispatcher.getHeldItemRenderer()));
-        ItemRenderer itemRenderer = ((IEntityRenderDispatcherAccessor) this.dispatcher).getItemRenderer();
-        this.addFeature(new ExtraItemFeatureRenderer<>(this, this.dispatcher, itemRenderer));
+        this.addFeature(new ExtraItemFeatureRenderer<>(this));
     }
 }

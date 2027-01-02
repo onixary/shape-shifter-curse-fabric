@@ -123,6 +123,7 @@
     "PlayerClipAtLedgeMixin",
     "CameraBobbingMixin",
     "EntityRendererMixin",
+    "render.FeralHeldItemRendererMixin",
     "render.LivingEntityRendererMixin",
     "render.PlayerEntityRendererMixin",
     "render.AbstractClientPlayerEntityMixin",
