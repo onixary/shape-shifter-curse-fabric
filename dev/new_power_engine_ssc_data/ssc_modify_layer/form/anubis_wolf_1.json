@@ -1,0 +1,29 @@
+{
+    "data": {
+        "shape-shifter-curse:form_anubis_wolf_twolf_friendly": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_summon_wolf_when_hit": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_food_heal_slower": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_meat_to_rotten_flesh": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_crop_to_sand": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_wither_attack": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_wither_on_hit": 1,
+        "shape-shifter-curse:form_anubis_wolf_can_eat_bone": 1,
+        "shape-shifter-curse:hunger_immunity": 1,
+        "shape-shifter-curse:poison_immunity": 1,
+        "shape-shifter-curse:form_anubis_wolf_rotten_flesh_up": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_undead_damage_down": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_soul_speed": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_vegetarian_saturation_down": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_wither_attack_heal": 1,
+        "shape-shifter-curse:form_anubis_wolf_1_wither_health": 1,
+        "shape-shifter-curse:form_instinct_use_catalyst": 1,
+        "shape-shifter-curse:form_instinct_use_golden_apple": 1,
+        "shape-shifter-curse:form_anubis_wolf_instinct_eat_rotten_flesh": 1,
+        "shape-shifter-curse:form_anubis_wolf_instinct_biome": 1,
+        "shape-shifter-curse:form_anubis_wolf_instinct_wither_effect": 1,
+        "shape-shifter-curse:no_hurt_pet": 1,
+        "shape-shifter-curse:form_anubis_wolf_sound_key": 1
+    },
+    "priority": 0,
+    "override": true
+}

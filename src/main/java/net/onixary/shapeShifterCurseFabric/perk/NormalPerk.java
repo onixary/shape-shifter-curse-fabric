@@ -81,6 +81,7 @@ public class NormalPerk implements IPerk, IPerkClient {
         return this.perkID;
     }
 
+    // TODO 替换Origins后需要设置为空函数 Power应用不用它处理了
     @Override
     public void onLoad(PlayerEntity player, IForm form) {
         Identifier powerSource = form.getFormLayer().getRight();

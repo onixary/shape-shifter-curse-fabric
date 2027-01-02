@@ -1,0 +1,16 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:collar_of_tension": {
+      "forms": {
+        "shape-shifter-curse:ocelot_2": {
+          "shape-shifter-curse:accessory/ocelot_2_collar_of_tension": 1
+        },
+        "shape-shifter-curse:ocelot_3": {
+          "shape-shifter-curse:accessory/ocelot_3_collar_of_tension": 1
+        }
+      }
+    }
+  }
+}

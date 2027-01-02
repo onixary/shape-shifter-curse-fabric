@@ -1,0 +1,9 @@
+{
+  "data": {
+    "shape-shifter-curse:form_snow_fox_2_snowball_up": -1,
+    "shape-shifter-curse:form_snow_fox_frost_pawglove_trinket_plus": 1,
+    "shape-shifter-curse:form_snow_fox_snowball_effect_cooldown": 1
+  },
+  "priority": 0,
+  "override": true
+}

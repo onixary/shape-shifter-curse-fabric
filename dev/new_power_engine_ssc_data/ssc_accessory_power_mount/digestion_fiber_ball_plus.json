@@ -1,0 +1,19 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:digestion_fiber_ball_plus": {
+      "forms": {
+        "shape-shifter-curse:ocelot_1": {
+          "shape-shifter-curse:accessory/ocelot_1_digestion_fiber_ball_plus": 1
+        },
+        "shape-shifter-curse:ocelot_2": {
+          "shape-shifter-curse:accessory/ocelot_2_digestion_fiber_ball_plus": 1
+        },
+        "shape-shifter-curse:ocelot_3": {
+          "shape-shifter-curse:accessory/ocelot_3_digestion_fiber_ball_plus": 1
+        }
+      }
+    }
+  }
+}

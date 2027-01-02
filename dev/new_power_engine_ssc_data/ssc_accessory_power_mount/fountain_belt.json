@@ -1,0 +1,13 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:fountain_belt": {
+      "forms": {
+        "shape-shifter-curse:axolotl_3": {
+          "shape-shifter-curse:accessory/axolotl_3_fountain_belt": 1
+        }
+      }
+    }
+  }
+}

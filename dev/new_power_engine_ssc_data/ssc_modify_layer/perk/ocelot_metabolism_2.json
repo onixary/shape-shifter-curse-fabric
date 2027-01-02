@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/ocelot_metabolism_2": 1,
+        "shape-shifter-curse:more_exhaustion": -1
+    },
+    "priority": 0,
+    "override": true
+}

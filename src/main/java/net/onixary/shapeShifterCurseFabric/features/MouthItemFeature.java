@@ -53,7 +53,7 @@ public class MouthItemFeature<T extends LivingEntity, M extends EntityModel<T> &
         }
 
         IForm curForm = FormTextureUtils.getPlayerForm_Render(player);
-        if (curForm.getBodyType() != PlayerFormBodyType.FERAL || FeralRenderUtils.useVanillaHands(player)) {
+        if (curForm.getBodyType() != PlayerFormBodyType.FERAL || FeralRenderUtils.useVanillaHands(player, curForm)) {
             return;
         }
 

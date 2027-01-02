@@ -21,8 +21,6 @@ public class RegPlayerForms {
 
     public static HashMap<Identifier, List<Identifier>> subFormMap = new HashMap<>();
 
-    public static String PatronNameSpace = "ssc-patron";  // 在更新数据包时保留
-
     // Builtin PlayerForms
     // Original
     public static IForm ORIGINAL_BEFORE_ENABLE = registerPlayerForm(new NormalForm(ShapeShifterCurseFabric.identifier("original_before_enable")).formFlag(NoInstinct, InhibitorImmune, NoCursedMoonEffect, NoCursedMoonTFTarget).applyScaleFunc(NormalForm.RESET_SCALE_FUNC));
@@ -139,9 +137,6 @@ public class RegPlayerForms {
                 if (id.equals(exceptID)) {
                     continue;
                 }
-                if (id.getNamespace().equals(PatronNameSpace)) {
-                    continue;
-                }
                 NeedRemove.add(id);
             }
         }
@@ -200,7 +195,13 @@ public class RegPlayerForms {
         if (RemoveDynamicRegistry) {
             dynamicPlayerForms.remove(id);
         }
-        playerForms.remove(id);
+        IForm form = playerForms.remove(id);
+        if (form != null) {
+            IFormGroup group = form.getFormGroup();
+            if (group != null) {
+                group.unRegisterForm(form);
+            }
+        }
         return true;
     }
 
@@ -222,15 +223,11 @@ public class RegPlayerForms {
 
     public static void ClearAllDynamicPlayerForms() {
         for (Identifier id : dynamicPlayerForms) {
-            if (!id.getNamespace().equals(PatronNameSpace)) {
-                removeDynamicPlayerForm(id, false);
-            }
+            removeDynamicPlayerForm(id, false);
         }
         dynamicPlayerForms.clear();
         for (Identifier id : dynamicPlayerFormGroups) {
-            if (!id.getNamespace().equals(PatronNameSpace)) {
-                removeDynamicPlayerFormGroup(id, false);
-            }
+            removeDynamicPlayerFormGroup(id, false);
         }
         dynamicPlayerFormGroups.clear();
     }

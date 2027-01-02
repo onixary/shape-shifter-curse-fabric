@@ -26,6 +26,21 @@ public interface IFormGroup {
         return this;
     }
 
+    default @NotNull IFormGroup unRegisterForm(@NotNull IForm form) {
+        IFormGroup group = form.getFormGroup();
+        if (group == null || !this.getGroupID().equals(group.getGroupID())) {
+            return this;
+        }
+        int groupTier = form.getFormTier();
+        @Nullable List<Pair<Integer, IForm>> data = getGroupData().get(groupTier);
+        if (data == null) {
+            return this;
+        }
+        data.removeIf(pair -> pair.getRight().isEquals(form));
+        form.setFormGroup(null, -2);
+        return this;
+    }
+
     default @Nullable List<Pair<Integer, IForm>> getFormWeightList(int formTier) {
         return getGroupData().get(formTier);
     }

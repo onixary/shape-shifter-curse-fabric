@@ -1,0 +1,22 @@
+{
+  "id": "example_namespace:example",
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:charm_of_night_crystal": {
+      "all_form": {
+        "shape-shifter-curse:accessory/example": 1
+      },
+      "forms": {
+        "example_namespace:example": {
+          "shape-shifter-curse:accessory/example": 1
+        }
+      },
+      "groups": {
+        "example_namespace:example_group": {
+          "shape-shifter-curse:accessory/example": 1
+        }
+      }
+    }
+  }
+}

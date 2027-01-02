@@ -1,0 +1,13 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:resonant_core": {
+      "forms": {
+        "shape-shifter-curse:allay_sp": {
+          "shape-shifter-curse:accessory/allay_sp_resonant_core": 1
+        }
+      }
+    }
+  }
+}

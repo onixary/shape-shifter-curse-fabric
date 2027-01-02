@@ -101,7 +101,7 @@ public abstract class AdjustItemHoldFeatureRendererMixin<T extends LivingEntity,
             //ShapeShifterCurseFabric.LOGGER.info("Is Feral Form : " + isFeral);
 
             boolean hasHideTPItemPower = PowerHolderComponent.hasPower(player, HideTPHeldItemPower.class);
-            return hasHideTPItemPower || (isFeral && !FeralRenderUtils.useVanillaHands(player));
+            return hasHideTPItemPower || (isFeral && !FeralRenderUtils.useVanillaHands(player, curForm));
         }
         return false;
     }

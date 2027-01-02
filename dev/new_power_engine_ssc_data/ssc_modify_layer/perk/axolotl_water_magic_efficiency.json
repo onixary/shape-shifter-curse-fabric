@@ -1,0 +1,9 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/axolotl_water_magic_efficiency": 1,
+        "shape-shifter-curse:form_axolotl_3_sprinting_attack": -1,
+        "shape-shifter-curse:form_axolotl_3_sprinting_sneaking_water_explode": -1
+    },
+    "priority": 0,
+    "override": true
+}

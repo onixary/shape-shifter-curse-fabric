@@ -1,0 +1,10 @@
+{
+  "data": {
+    "shape-shifter-curse:form_ocelot_3_sneaking_jump_clash": -1,
+    "shape-shifter-curse:form_ocelot_collar_of_tension_trinket": 1,
+    "shape-shifter-curse:form_ocelot_2_arrow_dodge": -1,
+    "shape-shifter-curse:barehand_attack_up": -1
+  },
+  "priority": 0,
+  "override": true
+}

@@ -1,0 +1,26 @@
+{
+  "data": {
+    "shape-shifter-curse:no_render_arm": 1,
+    "shape-shifter-curse:form_disable_leg_armor": 1,
+    "shape-shifter-curse:form_disable_feet_armor": 1,
+    "shape-shifter-curse:velvet_paws": 1,
+    "shape-shifter-curse:scare_creepers": 1,
+    "shape-shifter-curse:fall_immunity": 1,
+    "shape-shifter-curse:form_ocelot_sound": 1,
+    "shape-shifter-curse:form_ocelot_sound_hurt": 1,
+    "shape-shifter-curse:form_ocelot_hiss_phantom": 1,
+    "shape-shifter-curse:form_ocelot_sound_key": 1,
+    "shape-shifter-curse:form_camera_bobbing_feral": 1,
+    "shape-shifter-curse:form_ocelot_3_climb_all": 1,
+    "shape-shifter-curse:feral_form_step_sound_speed_up": 1,
+    "shape-shifter-curse:cat_vision": 1,
+    "shape-shifter-curse:form_tan_prevent_dirty_water_thirst": 1,
+    "shape-shifter-curse:form_tan_cold_resistance_mild": 1,
+    "shape-shifter-curse:cat_friendly": 1,
+    "shape-shifter-curse:form_feral_cat_vf_health": 1,
+    "shape-shifter-curse:form_feral_cat_vf_jump_boost": 1,
+    "shape-shifter-curse:form_feral_cat_vf_speed_up": 1
+  },
+  "priority": 0,
+  "override": true
+}

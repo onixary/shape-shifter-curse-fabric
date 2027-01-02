@@ -21,10 +21,12 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class TrinketUtils {
+    @Deprecated(since = "After Origins Dependent Removed")
     public interface CustomPowerTrinketInterface {
         void onFormChange(ItemStack stack, AccessoryItem.SlotData slot, PlayerEntity entity);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static class TrinketPowerData {
         public final List<Identifier> accessoryPowers;
         public final List<Identifier> allFormPowerAdd;
@@ -309,9 +311,13 @@ public class TrinketUtils {
         }
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static final HashMap<Identifier, TrinketPowerData> accessoryPowerRegistry = new HashMap<>();
+
+    @Deprecated(since = "After Origins Dependent Removed")
     private static final HashMap<Identifier, Boolean> accessoryMixinAutoRegistry = new HashMap<>();
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void registerAccessoryPower(Identifier itemIdentifier, TrinketPowerData powerData) {
         if (accessoryPowerRegistry.containsKey(itemIdentifier)) {
             accessoryPowerRegistry.get(itemIdentifier).Merge(powerData);
@@ -320,6 +326,7 @@ public class TrinketUtils {
         }
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void clearAccessoryPower() {
         accessoryPowerRegistry.clear();
     }
@@ -328,6 +335,7 @@ public class TrinketUtils {
         accessoryMixinAutoRegistry.put(itemIdentifier, auto);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static @Nullable TrinketPowerData getAccessoryPower(Identifier itemIdentifier) {
         return accessoryPowerRegistry.get(itemIdentifier);
     }
@@ -336,6 +344,7 @@ public class TrinketUtils {
         return accessoryMixinAutoRegistry.getOrDefault(itemIdentifier, true);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void ApplyAccessoryPowerOnPlayerFormChange(PlayerEntity player, Identifier accessoryID) {
         if (player.getWorld().isClient) {
             return;  // 仅在服务器端执行
@@ -379,6 +388,7 @@ public class TrinketUtils {
     }
 
     // 适配新架构的函数 等完工后再改 现在为了不影响正在使用的功能 先注释掉
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void ReApplyAccessoryPowerOnPlayerFormChange(PlayerEntity player) {
         List<Pair<AccessoryItem.SlotData, ItemStack>> allAccessory = getAllAccessory(player);
         for (Pair<AccessoryItem.SlotData, ItemStack> accessoryPair : allAccessory) {
@@ -408,6 +418,7 @@ public class TrinketUtils {
     //     }
     // }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void ApplyAccessoryPowerOnEquip(PlayerEntity player, Identifier accessoryID) {
         if (player.getWorld().isClient) {
             return;  // 仅在服务器端执行
@@ -419,6 +430,7 @@ public class TrinketUtils {
         powerData.onPlayerEquip(player, accessoryID);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void ApplyAccessoryPowerOnUnEquip(PlayerEntity player, Identifier accessoryID) {
         if (player.getWorld().isClient) {
             return;  // 仅在服务器端执行
@@ -430,6 +442,7 @@ public class TrinketUtils {
         powerData.onPlayerUnEquip(player, accessoryID);
     }
 
+    @Deprecated(since = "After Origins Dependent Removed")
     public static void loadAccessoryPowerData(JsonObject jsonObject) {
         for (Map.Entry<String, JsonElement> entry : jsonObject.entrySet()) {
             String ItemIDRaw = entry.getKey();

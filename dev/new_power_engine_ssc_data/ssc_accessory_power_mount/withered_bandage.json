@@ -1,0 +1,16 @@
+{
+  "priority": 0,
+  "override": true,
+  "data": {
+    "shape-shifter-curse:withered_bandage": {
+      "forms": {
+        "shape-shifter-curse:anubis_wolf_2": {
+          "shape-shifter-curse:accessory/anubis_wolf_2_withered_bandage": 1
+        },
+        "shape-shifter-curse:anubis_wolf_3": {
+          "shape-shifter-curse:accessory/anubis_wolf_3_withered_bandage": 1
+        }
+      }
+    }
+  }
+}

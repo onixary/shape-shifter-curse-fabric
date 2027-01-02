@@ -1,0 +1,8 @@
+{
+    "data": {
+        "shape-shifter-curse:perks/spider_four_legged_adaptation": 1,
+        "shape-shifter-curse:form_spider_3_speed_down": -1
+    },
+    "priority": 0,
+    "override": true
+}
