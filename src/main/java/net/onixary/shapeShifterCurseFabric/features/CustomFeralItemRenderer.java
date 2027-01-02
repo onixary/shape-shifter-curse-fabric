@@ -14,6 +14,7 @@ import net.minecraft.util.Arm;
 import net.minecraft.util.UseAction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
+import net.onixary.shapeShifterCurseFabric.player_form.IForm;
 import net.onixary.shapeShifterCurseFabric.player_form.PlayerFormBodyType;
 import net.onixary.shapeShifterCurseFabric.util.FeralRenderUtils;
 import net.onixary.shapeShifterCurseFabric.util.FormTextureUtils;
@@ -40,9 +41,8 @@ public final class CustomFeralItemRenderer {
 
 	public static boolean usesFirstPersonItemLayer(PlayerEntity player) {
 		MinecraftClient client = MinecraftClient.getInstance();
-		return player != null && player == client.player && client.options.getPerspective().isFirstPerson()
-				&& FormTextureUtils.getPlayerForm_Render(player).getBodyType() == PlayerFormBodyType.FERAL
-				&& !FeralRenderUtils.useVanillaHands(player);
+		IForm form = FormTextureUtils.getPlayerForm_Render(player);
+		return player != null && player == client.player && client.options.getPerspective().isFirstPerson() && form.getBodyType() == PlayerFormBodyType.FERAL && !FeralRenderUtils.useVanillaHands(player, form);
 	}
 
 	// FPM 的身体层不绘制 Feral 物品，需让原版物品层正常更新、绘制。不要切换 FPM 的全局开关。
