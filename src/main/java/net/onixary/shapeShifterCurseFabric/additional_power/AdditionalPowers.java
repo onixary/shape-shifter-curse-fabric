@@ -77,6 +77,7 @@ public class AdditionalPowers {
         register(ActionOnSprintingToSneakingPower.createFactory());
         register(ModifyStepHeightPower.createFactory());
         register(KeepSneakingPower.createFactory());
+        register(FovConditionedAttributePower.createFactory());
         register(DelayAttributePower.createFactory());
         register(DelayedNightVisionPower.createFactory());
         register(AlwaysSprintSwimmingPower.createFactory());

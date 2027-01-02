@@ -1,5 +1,6 @@
 {
-    "type": "apoli:conditioned_attribute",
+    "type": "shape-shifter-curse:conditioned_attribute",
+    "affect_fov": false,
     "modifier": {
         "attribute": "minecraft:generic.movement_speed",
         "operation": "multiply_total",

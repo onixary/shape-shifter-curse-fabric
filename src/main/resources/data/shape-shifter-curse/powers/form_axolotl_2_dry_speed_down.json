@@ -1,5 +1,6 @@
 {
-    "type": "apoli:conditioned_attribute",
+    "type": "shape-shifter-curse:conditioned_attribute",
+    "affect_fov": false,
     "modifier": {
         "name": "Decrease speed when not having air(moist)",
         "attribute": "minecraft:generic.movement_speed",
