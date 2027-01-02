@@ -7830,7 +7830,7 @@
           "color": "#5555ff"
         },
         {
-          "text": " caused by entering water is "
+          "text": " caused by water or rain is "
         },
         {
           "text": "shortened to 1 second",
@@ -10274,7 +10274,7 @@
       },
       ", and your ",
       {
-        "text": "courage slowly drains in dark environments",
+        "text": "courage slowly drains in the dark unless you have Night Vision",
         "color": "#aa0000"
       },
       ".\nYour smooth hooves have ",
@@ -10418,7 +10418,7 @@
         "text": "right-click to eat flowers, grasses, and leaves both as placed blocks and as items",
         "color": "#0000aa"
       },
-      ", though some carry side effects.\nChanges in your eye structure let you ",
+      ", though some carry side effects.\nYou can also eat wheat for half the hunger and saturation of bread.\nChanges in your eye structure let you ",
       {
         "text": "see clearly by moonlight",
         "color": "#0000aa"
@@ -10599,7 +10599,7 @@
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.name": "Hoof Strike",
   "power.shape-shifter-curse.form_sika_deer_2_brave_melee_up.description": "Above 50 courage, you deal 6 extra melee damage unless you hold a weapon or tool in your main hand.",
   "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.name": "Fear of the Dark",
-  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant.",
+  "power.shape-shifter-curse.form_sika_deer_2_dark_brave_down.description": "In the Overworld, light below 4 with no sky light stops recovery and drains 1.5 courage per second, or 0.6 with the Glow Antler Pendant. Night Vision prevents both effects.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 1 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Cooldown: 1 s.",
   "power.shape-shifter-curse.form_sika_deer_2_eat_flora_item.name": "Edible Forage",
@@ -10621,7 +10621,7 @@
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.name": "Grazing",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora.description": "Right-click flowers, grasses or leaves with an empty hand to eat the block and regain 2 hunger and 1 saturation. Lilies of the valley and cherry leaves inflict Poison I; wither roses inflict Wither I. Both last 4 s. Cooldown: 1 s.",
   "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.name": "Edible Forage",
-  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. No extra cooldown.",
+  "power.shape-shifter-curse.form_sika_deer_3_eat_flora_item.description": "Eat flowers, grasses and leaves held as items for 2 hunger and 1 saturation. Lilies of the valley and cherry leaves cause Poison I; wither roses cause Wither I. Both last 4 s. No extra cooldown. Wheat restores half as much hunger and saturation as bread in this form.",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.name": "Fragile Legs",
   "power.shape-shifter-curse.form_sika_deer_3_fall_damage.description": "Subtract 2.25 blocks from the fall distance, then double the resulting fall damage.",
   "power.shape-shifter-curse.form_sika_deer_3_health.name": "Hardy Constitution",
@@ -10647,9 +10647,9 @@
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.name": "Scent of Prey",
   "power.shape-shifter-curse.form_sika_deer_predator_hostile.description": "Wild wolves and polar bears seek you out. The Fragrant Knot shortens their detection range.",
   "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.name": "Wolves on the Prowl",
-  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals slowly rises. It resets to zero as soon as a predator is in range.",
+  "power.shape-shifter-curse.form_sika_deer_2_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals slowly rises. It resets to zero as soon as a predator is in range. Wolves from ambushes cannot be tamed.",
   "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.name": "Wolves on the Prowl",
-  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals rises faster than in the previous phase. It resets to zero as soon as a predator is in range.",
+  "power.shape-shifter-curse.form_sika_deer_3_predator_spawn.description": "While there are no predators within 32 blocks, the chance of an ambush by one or two wild wolves or jackals increases every 6.75 seconds. It resets to zero as soon as a predator is in range. Wolves from ambushes cannot be tamed.",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.name": "Horizontal Pupils",
   "power.shape-shifter-curse.form_sika_deer_ranged_inaccuracy.description": "Your ranged shots spread farther and are less accurate.",
   "power.shape-shifter-curse.form_sika_deer_regeneration.name": "Deer Vitality",

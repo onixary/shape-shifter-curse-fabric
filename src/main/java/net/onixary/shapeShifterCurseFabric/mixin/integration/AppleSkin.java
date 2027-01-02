@@ -45,7 +45,12 @@ public class AppleSkin {
     private static void shapeShifterCurseFabric$getModifiedFoodValues(ItemStack itemStack, PlayerEntity player, CallbackInfoReturnable<FoodValues> cir) {
         if (player != null) {
             FoodComponent itemFood = CustomEdibleUtils.getPowerFoodComponent(player, itemStack);
-            itemFood = itemFood != null ? itemFood : itemStack.getItem().getFoodComponent();
+            // CustomEdiblePlayerBMixin 直接调用 HungerManager.add，不经过 Apoli 的食物加成。
+            if (itemFood != null) {
+                cir.setReturnValue(new FoodValues(itemFood.getHunger(), itemFood.getSaturationModifier()));
+                return;
+            }
+            itemFood = itemStack.getItem().getFoodComponent();
             int hunger = itemFood != null ? itemFood.getHunger() : 0;
             float saturationModifier = itemFood != null ? itemFood.getSaturationModifier() : 0.0F;
             List<ModifyFoodPower> mfps = PowerHolderComponent.getPowers(player, ModifyFoodPower.class);

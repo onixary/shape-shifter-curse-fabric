@@ -5,13 +5,10 @@ import io.github.apace100.apoli.power.PowerType;
 import io.github.apace100.apoli.power.factory.PowerFactory;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataTypes;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.FoodComponent;
-import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric;
 import net.onixary.shapeShifterCurseFabric.util.CustomEdibleUtils;
@@ -57,35 +54,21 @@ public class CustomEdiblePower extends Power {
         return this.foodComponent;
     }
 
-    // 每Tick仅会运行一次 无论多少个Power
-    public static void OnClientTick(PlayerEntity player) {
-        // 5s 更新1次 会导致悦灵变形到其他形态时还可以吃一个紫水晶碎片(在特定时机)
-        if (player.age % 100 == 0) {
-            CustomEdibleUtils.ReloadPlayerCustomEdible(player);
-            // 如果启用这个和服务器端的Logger后发现Server和Client的Logger同时输出 不用想肯定是Bug
-            // ShapeShifterCurseFabric.LOGGER.info("Reload Player Custom Edible For {} In Client", player.getName().getString());
-        }
+    @Override
+    public void onAdded() {
+        if (entity instanceof PlayerEntity player) CustomEdibleUtils.ReloadPlayerCustomEdible(player);
     }
 
-    // 每Tick仅会运行玩家数量次 无论多少个Power
-    public static void OnServerTick(ServerPlayerEntity player) {
-        // 防止在单人游戏里运行两次
-        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
-            return;
-        }
-        // 5s 更新1次 会导致悦灵变形到其他形态时还可以吃一个紫水晶碎片(在特定时机)
-        if (player.age % 100 == 0) {
-            CustomEdibleUtils.ReloadPlayerCustomEdible(player);
-            // 如果启用这个和客户端的Logger后发现Server和Client的Logger同时输出 不用想肯定是Bug
-            // ShapeShifterCurseFabric.LOGGER.info("Reload Player Custom Edible For {} In Server", player.getName().getString());
-        }
+    @Override
+    public void onRemoved() {
+        if (entity instanceof PlayerEntity player) CustomEdibleUtils.ReloadPlayerCustomEdible(player);
     }
 
     public static PowerFactory createFactory() {
         return new PowerFactory<>(
                 ShapeShifterCurseFabric.identifier("custom_edible"),
                 new SerializableData()
-                        .add("item_id_list", SerializableDataTypes.IDENTIFIERS, null)
+                        .add("item_id_list", SerializableDataTypes.IDENTIFIERS, List.of())
                         .add("hunger", SerializableDataTypes.INT, 0)
                         .add("saturation_modifier", SerializableDataTypes.FLOAT, 0.0f)
                         .add("meat", SerializableDataTypes.BOOLEAN, false)

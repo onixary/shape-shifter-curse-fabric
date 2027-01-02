@@ -16,7 +16,10 @@ import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.Saddleable;
 import net.minecraft.entity.ai.TargetPredicate;
+import net.minecraft.entity.ai.goal.RevengeGoal;
+import net.minecraft.entity.ai.goal.TrackOwnerAttackerGoal;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.entity.projectile.ArrowEntity;
@@ -35,6 +38,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableTextContent;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.EntityHitResult;
@@ -223,6 +227,58 @@ public class SikaDeerCheck {
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void wheatRestoresHalfOfStageThreeBread(TestContext c) {
+        var player = c.createMockCreativeServerPlayerInWorld();
+        try {
+            player.changeGameMode(GameMode.SURVIVAL);
+            var world = c.getWorld();
+            var holder = PowerHolderComponent.KEY.get(player);
+            var source = identifier("deer_test");
+            var hunger = player.getHungerManager();
+            hunger.setFoodLevel(10);
+            hunger.setSaturationLevel(0);
+            hunger.update(player); // Apoli uses this player to apply the vegetarian bonus to bread.
+            var wheat = new ItemStack(Items.WHEAT, 2);
+            player.setStackInHand(Hand.MAIN_HAND, wheat);
+            var stageTwo = PowerTypeRegistry.get(identifier("form_sika_deer_2_eat_flora_item"));
+            holder.addPower(stageTwo, source);
+            c.assertTrue(!wheat.use(world, player, Hand.MAIN_HAND).getResult().isAccepted(), "Stage 2 cannot eat wheat");
+            holder.removePower(stageTwo, source);
+
+            for (var path : List.of("form_vegetarian", "form_vegetarian_food_up", "form_sika_deer_brave_bar",
+                    "form_sika_deer_3_brave_fear", "form_sika_deer_3_eat_flora_item")) {
+                holder.addPower(PowerTypeRegistry.get(identifier(path)), source);
+            }
+            var courage = ManaUtils.getManaComponent(player);
+            courage.setMana(4.9);
+            c.assertTrue(!wheat.use(world, player, Hand.MAIN_HAND).getResult().isAccepted(), "Fear prevents eating wheat");
+            courage.setMana(5);
+            var bread = new ItemStack(Items.BREAD);
+            player.setStackInHand(Hand.MAIN_HAND, bread);
+            bread.finishUsing(world, player);
+            int breadFood = hunger.getFoodLevel() - 10;
+            float breadSaturation = hunger.getSaturationLevel();
+
+            hunger.setFoodLevel(10);
+            hunger.setSaturationLevel(0);
+            player.setStackInHand(Hand.MAIN_HAND, wheat);
+            c.assertTrue(wheat.use(world, player, Hand.MAIN_HAND).getResult().isAccepted()
+                    && player.getItemUseTimeLeft() == 32 && wheat.getCount() == 2, "Wheat starts ordinary eating at five courage");
+            wheat.finishUsing(world, player);
+            player.clearActiveItem();
+            c.assertTrue(wheat.getCount() == 1 && breadFood > 0 && (hunger.getFoodLevel() - 10) * 2 == breadFood
+                    && Math.abs(hunger.getSaturationLevel() * 2 - breadSaturation) < 1e-5,
+                    "One wheat should restore half of deer bread (" + breadFood + " food, " + breadSaturation + " saturation)");
+            holder.removePower(PowerTypeRegistry.get(identifier("form_sika_deer_3_eat_flora_item")), source);
+            c.assertTrue(!wheat.use(world, player, Hand.MAIN_HAND).getResult().isAccepted(),
+                    "Leaving stage 3 immediately stops wheat use");
+        } finally {
+            player.discard();
+        }
+        c.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void powersLoadForEveryStage(TestContext c) throws Exception {
         var resources = c.getWorld().getServer().getResourceManager();
         for (int stage = 0; stage <= 3; stage++) {
@@ -271,8 +327,12 @@ public class SikaDeerCheck {
 
             RegPlayerForms.SIKA_DEER_3.applyScale(player);
             var standing = player.getDimensions(EntityPose.STANDING);
-            c.assertTrue(Math.abs(standing.height - 1.8f) < 1e-5f && Math.abs(standing.width - 0.8f) < 1e-5f,
-                    "Stage 3 standing hitbox is 0.8 blocks wide and 1.8 blocks tall");
+            c.assertTrue(Math.abs(standing.height - 2.0f) < 1e-5f && Math.abs(standing.width - 0.8f) < 1e-5f,
+                    "Stage 3 standing hitbox is 0.8 blocks wide and 2 blocks tall");
+            var spirit = T_DEER.create(c.getWorld());
+            c.assertTrue(Math.abs(spirit.getWidth() - standing.width) < 1e-5f
+                    && Math.abs(spirit.getHeight() - standing.height) < 1e-5f,
+                    "The deer spirit matches the standing stage 3 hitbox");
             var box = player.getBoundingBox();
             c.assertTrue(Math.abs(box.getXLength() - 0.8) < 1e-5 && Math.abs(box.getZLength() - 0.8) < 1e-5,
                     "The active collision box widens on both horizontal axes");
@@ -333,6 +393,68 @@ public class SikaDeerCheck {
             player.discard();
         }
         c.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void nightVisionStopsDarknessButNotPursuit(TestContext c) {
+        var world = c.getWorld();
+        var cave = c.getAbsolutePos(new BlockPos(3, 60, 3));
+        var shell = BlockPos.stream(cave.add(-1, -1, -1), cave.add(1, 2, 1))
+                .filter(pos -> !pos.equals(cave) && !pos.equals(cave.up()))
+                .map(BlockPos::toImmutable).toList();
+        shell.forEach(pos -> world.setBlockState(pos, Blocks.STONE.getDefaultState()));
+        c.waitAndRun(10, () -> {
+            var player = c.createMockCreativeServerPlayerInWorld();
+            var wolf = c.spawnEntity(EntityType.WOLF, new BlockPos(5, 60, 3));
+            long previousTime = world.getTimeOfDay();
+            try {
+                world.setTimeOfDay(18000);
+                player.changeGameMode(GameMode.SURVIVAL);
+                player.setPosition(Vec3d.ofBottomCenter(cave));
+                var holder = PowerHolderComponent.KEY.get(player);
+                for (var path : List.of("brave_bar", "2_dark_brave_down", "predator_brave_down", "night_vision")) {
+                    holder.addPower(PowerTypeRegistry.get(identifier("form_sika_deer_" + path)), identifier("deer_test"));
+                }
+                var courage = ManaUtils.getManaComponent(player);
+                var dark = holder.getPower(PowerTypeRegistry.get(identifier("form_sika_deer_2_dark_brave_down")));
+                var scan = holder.getPower(PowerTypeRegistry.get(identifier("form_sika_deer_predator_brave_down_scan")));
+                var vision = holder.getPower(PowerTypeRegistry.get(identifier("form_sika_deer_night_vision")));
+                courage.setMana(50);
+                dark.tick();
+                scan.tick();
+                Runnable second = () -> {
+                    player.age += 20;
+                    dark.tick();
+                    scan.tick();
+                };
+                second.run();
+                c.assertTrue(courage.getMana() == 48.5, "Darkness drains courage and stops recovery");
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, 200));
+                second.run();
+                c.assertTrue(courage.getMana() == 53.5, "Night vision restores normal recovery in the dark");
+                wolf.setTarget(player);
+                second.run();
+                c.assertTrue(courage.getMana() == 48.5, "Night vision does not protect against a pursuing wolf");
+                player.removeStatusEffect(StatusEffects.NIGHT_VISION);
+                c.assertTrue(dark.isActive(), "Darkness applies again when night vision ends");
+                player.addStatusEffect(new StatusEffectInstance(StatusEffects.NIGHT_VISION, -1));
+                c.assertTrue(!dark.isActive(), "Infinite night vision also protects against darkness");
+                player.removeStatusEffect(StatusEffects.NIGHT_VISION);
+
+                player.setPosition(Vec3d.ofBottomCenter(cave.up(3)));
+                vision.tick();
+                player.setPosition(Vec3d.ofBottomCenter(cave));
+                c.assertTrue(vision.isActive() && !dark.isActive(), "Moonlight vision still protects on entering a cave");
+                for (int i = 0; i < 100; i++) vision.tick();
+                c.assertTrue(dark.isActive(), "Darkness resumes when moonlight vision fades");
+            } finally {
+                world.setTimeOfDay(previousTime);
+                wolf.discard();
+                player.discard();
+                shell.forEach(pos -> world.setBlockState(pos, Blocks.AIR.getDefaultState()));
+            }
+            c.complete();
+        });
     }
 
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
@@ -893,6 +1015,48 @@ public class SikaDeerCheck {
         c.complete();
     }
 
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void heldFlowersPreferPlacementThenEating(TestContext c) {
+        var player = c.createMockCreativeServerPlayerInWorld();
+        player.changeGameMode(GameMode.SURVIVAL);
+        var world = c.getWorld();
+        var pos = c.getAbsolutePos(new BlockPos(2, 1, 2));
+        var hit = new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false);
+        var flowers = new ItemStack(Items.DANDELION, 2);
+        player.setStackInHand(Hand.MAIN_HAND, flowers);
+        player.getHungerManager().setFoodLevel(10);
+        world.setBlockState(pos, Blocks.STONE.getDefaultState());
+        var manager = player.interactionManager;
+        c.assertTrue(manager.interactBlock(player, world, flowers, Hand.MAIN_HAND, hit) == ActionResult.FAIL
+                && !player.isUsingItem(), "A normal player cannot eat an unplaceable flower");
+        var holder = PowerHolderComponent.KEY.get(player);
+        for (var path : new String[]{"brave_bar", "3_brave_fear", "3_eat_flora_item"}) {
+            holder.addPower(PowerTypeRegistry.get(identifier("form_sika_deer_" + path)), identifier("deer_test"));
+        }
+        var courage = ManaUtils.getManaComponent(player);
+        courage.setMana(4);
+        c.assertTrue(!manager.interactBlock(player, world, flowers, Hand.MAIN_HAND, hit).isAccepted()
+                && !player.isUsingItem(), "Failed placement cannot bypass fear");
+        courage.setMana(5);
+        world.setBlockState(pos, Blocks.GRASS_BLOCK.getDefaultState());
+        c.assertTrue(manager.interactBlock(player, world, flowers, Hand.MAIN_HAND, hit).isAccepted()
+                && world.getBlockState(pos.up()).isOf(Blocks.DANDELION) && flowers.getCount() == 1
+                && !player.isUsingItem(), "Planting still wins on grass");
+        world.setBlockState(pos.up(), Blocks.AIR.getDefaultState());
+        world.setBlockState(pos, Blocks.STONE.getDefaultState());
+        for (var hand : Hand.values()) {
+            player.setStackInHand(Hand.MAIN_HAND, ItemStack.EMPTY);
+            player.setStackInHand(hand, flowers);
+            player.setSneaking(hand == Hand.OFF_HAND);
+            c.assertTrue(manager.interactBlock(player, world, flowers, hand, hit) == ActionResult.CONSUME_PARTIAL
+                    && player.isUsingItem() && player.getActiveHand() == hand && flowers.getCount() == 1
+                    && world.isAir(pos.up()), "Eating starts only after placement fails: " + hand);
+            player.clearActiveItem();
+        }
+        player.discard();
+        c.complete();
+    }
+
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE, duration = 21)
     public void onlyBlockGrazingHasCooldown(TestContext c) {
         var player = c.createMockCreativeServerPlayerInWorld();
@@ -906,21 +1070,26 @@ public class SikaDeerCheck {
         world.setBlockState(pos.down(), Blocks.DIRT.getDefaultState());
         world.setBlockState(pos, Blocks.LILY_OF_THE_VALLEY.getDefaultState());
         player.setStackInHand(Hand.MAIN_HAND, ItemStack.EMPTY);
+        player.setStackInHand(Hand.OFF_HAND, new ItemStack(Items.STONE));
         player.getHungerManager().setFoodLevel(10);
         player.getHungerManager().setSaturationLevel(0);
         var bite = (io.github.apace100.apoli.power.ActionOnBlockUsePower) holder.getPower(PowerTypeRegistry.get(identifier("form_sika_deer_2_eat_flora_poison")));
         var cooldown = (CooldownPower) holder.getPower(PowerTypeRegistry.get(identifier("form_sika_deer_forage_cooldown")));
-        c.assertTrue(bite.isActive(), "Grazing available in survival, cooldown=" + cooldown.getRemainingTicks() + ", world time=" + world.getTime() + ", game mode=" + player.interactionManager.getGameMode());
-        c.assertTrue(bite.shouldExecute(pos, Direction.UP, Hand.MAIN_HAND, ItemStack.EMPTY), "Lily is forage with an empty main hand");
+        player.changeGameMode(GameMode.ADVENTURE);
+        c.assertTrue(!bite.isActive(), "Adventure does not permit removing flowers by grazing");
+        player.changeGameMode(GameMode.CREATIVE);
+        c.assertTrue(bite.isActive(), "Creative allows grazing");
+        player.changeGameMode(GameMode.SURVIVAL);
+        c.assertTrue(bite.isActive() && bite.shouldExecute(pos, Direction.UP, Hand.MAIN_HAND, ItemStack.EMPTY)
+                && bite.getActionResult().isAccepted(), "Grazing with an empty main hand consumes the click before the offhand");
         player.interactionManager.interactBlock(player, world, ItemStack.EMPTY, Hand.MAIN_HAND,
                 new BlockHitResult(Vec3d.ofCenter(pos), Direction.UP, pos, false));
-        c.assertTrue(world.isAir(pos), "The grazed flower was removed");
+        c.assertTrue(world.isAir(pos) && player.getOffHandStack().isOf(Items.STONE), "Grazing leaves the offhand block untouched");
         c.assertTrue(player.getHungerManager().getFoodLevel() == 11 && player.getHungerManager().getSaturationLevel() == 1, "Stage 2 forage restores 1 hunger and 1 saturation");
         c.assertTrue(player.hasStatusEffect(StatusEffects.POISON), "Lily of the valley poisons the grazing player");
         c.assertTrue(cooldown.getRemainingTicks() == 20 && !bite.isActive(), "Block grazing has a one-second cooldown");
         cooldown.modify(-10);
         player.removeStatusEffect(StatusEffects.POISON);
-        net.onixary.shapeShifterCurseFabric.util.CustomEdibleUtils.ReloadPlayerCustomEdible(player);
         var pink = new ItemStack(Items.CHERRY_LEAVES);
         player.setStackInHand(Hand.MAIN_HAND, pink);
         c.assertTrue(holder.getPowers(io.github.apace100.apoli.power.PreventItemUsePower.class).stream().noneMatch(p -> p.doesPrevent(pink)),
@@ -937,14 +1106,19 @@ public class SikaDeerCheck {
         player.discard(); c.complete();
     }
 
+    private static ServerPlayerEntity createAmbushPlayer(TestContext c, String name) {
+        var world = c.getWorld();
+        var player = new ServerPlayerEntity(world.getServer(), world,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), name));
+        world.getServer().getPlayerManager().onPlayerConnect(new ClientConnection(NetworkSide.SERVERBOUND), player);
+        player.changeGameMode(GameMode.SURVIVAL);
+        return player;
+    }
+
     @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
     public void predatorAmbushResetsAndWaitsForClearArea(TestContext c) throws Exception {
         var world = c.getWorld();
-        var player = new ServerPlayerEntity(world.getServer(), world,
-                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "ambush-test"));
-        world.getServer().getPlayerManager().onPlayerConnect(
-                new net.minecraft.network.ClientConnection(net.minecraft.network.NetworkSide.SERVERBOUND), player);
-        player.changeGameMode(GameMode.SURVIVAL);
+        var player = createAmbushPlayer(c, "ambush-test");
         // Keep the 32-block scan clear of the other tests' animals.
         var center = c.getAbsolutePos(new BlockPos(4, 48, 4));
         player.setPosition(Vec3d.ofBottomCenter(center));
@@ -981,8 +1155,12 @@ public class SikaDeerCheck {
                 // Force a full pack on a small platform; keep the real action and its timer binding.
                 try (var reader = world.getServer().getResourceManager().getResourceOrThrow(
                         identifier("powers/" + id + ".json")).getReader()) {
-                    var action = JsonParser.parseReader(reader).getAsJsonObject()
-                            .getAsJsonObject("ambush").getAsJsonObject("entity_action");
+                    var ambush = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonObject("ambush");
+                    var action = ambush.getAsJsonObject("entity_action");
+                    int step = action.get("step_ticks").getAsInt();
+                    c.assertTrue(step == (stage == 2 ? 100 : 135) && ambush.get("interval").getAsInt() == step
+                                    && timer.maxTime == (stage == 2 ? 200 : 160) * step,
+                            "Stage " + stage + " must keep its roll schedule and maximum number of chance steps");
                     action.addProperty("chance_per_step", 1.0);
                     action.addProperty("min_distance", 1.5);
                     action.addProperty("max_distance", 3.5);
@@ -990,14 +1168,14 @@ public class SikaDeerCheck {
                     var types = action.getAsJsonArray("entity_types");
                     types.remove(stage == 2 ? 1 : 0);
                     var spawn = ApoliDataTypes.ENTITY_ACTION.read(action);
-                    timer.setTime(100);
+                    timer.setTime(step);
                     player.getRandom().setSeed(42);
                     spawn.accept(player);
-                    c.assertTrue(timer.getTime() == 100, "No ground: retain the accumulated chance");
+                    c.assertTrue(timer.getTime() == step, "No ground: retain the accumulated chance");
                     floor.forEach(pos -> world.setBlockState(pos, Blocks.STONE.getDefaultState()));
                     walls.forEach(pos -> world.setBlockState(pos, Blocks.STONE.getDefaultState()));
                     spawn.accept(player);
-                    c.assertTrue(timer.getTime() == 100, "No line of sight: retain the accumulated chance");
+                    c.assertTrue(timer.getTime() == step, "No line of sight: retain the accumulated chance");
                     walls.forEach(pos -> world.setBlockState(pos, Blocks.AIR.getDefaultState()));
                     spawn.accept(player);
                     var wolves = world.getEntitiesByClass(WolfEntity.class, area, wolf -> true);
@@ -1015,14 +1193,30 @@ public class SikaDeerCheck {
                             "Pack members must have independent effect instances");
                     c.assertTrue(!player.hasStatusEffect(StatusEffects.ABSORPTION) && !player.hasStatusEffect(StatusEffects.STRENGTH),
                             "Spawn effects belong to the predators, not the player");
-                    timer.setTime(100);
+                    timer.setTime(step);
                     spawn.accept(player);
                     c.assertTrue(timer.getTime() == 0 && world.getEntitiesByClass(WolfEntity.class, area, wolf -> true).size() == 2,
                             "An existing pack must block another roll even before the next timer tick");
 
+                    var first = wolves.get(0);
+                    var saved = first.writeNbt(new NbtCompound());
                     wolves.forEach(WolfEntity::discard);
+                    var restored = (WolfEntity) first.getType().create(world);
+                    restored.readNbt(saved);
+                    restored.stopAnger();
+                    var bones = new ItemStack(Items.BONE, 2);
+                    player.setStackInHand(Hand.MAIN_HAND, bones);
+                    restored.interactMob(player, Hand.MAIN_HAND);
+                    c.assertTrue(!restored.isTamed() && bones.getCount() == 2,
+                            "Even a calm, reloaded ambusher must reject bones");
+                    restored.checkDespawn();
+                    c.assertTrue(!restored.isRemoved(), "Nearby ambushers stay");
+                    restored.setPosition(player.getPos().add(0, 500, 0));
+                    restored.checkDespawn();
+                    c.assertTrue(restored.isRemoved(), "Distant ambushers despawn after reload");
+
                     action.remove("status_effects");
-                    timer.setTime(100);
+                    timer.setTime(step);
                     ApoliDataTypes.ENTITY_ACTION.read(action).accept(player);
                     var unbuffed = world.getEntitiesByClass(WolfEntity.class, area, wolf -> true);
                     c.assertTrue(unbuffed.size() == 2 && unbuffed.stream().noneMatch(wolf ->
@@ -1036,6 +1230,69 @@ public class SikaDeerCheck {
             }
         } finally {
             spawning.set(previous, world.getServer());
+            player.discard();
+        }
+        c.complete();
+    }
+
+    @GameTest(templateName = FabricGameTest.EMPTY_STRUCTURE)
+    public void petsIgnoreWildPackAggroButStillDefend(TestContext c) {
+        var player = createAmbushPlayer(c, "deer-pet-test");
+        var wild = c.spawnEntity(EntityType.WOLF, 2, 96, 2);
+        var packmate = c.spawnEntity(EntityType.WOLF, 3, 96, 2);
+        var pet = c.spawnEntity(EntityType.WOLF, 4, 96, 2);
+        var otherPet = c.spawnEntity(EntityType.WOLF, 5, 96, 2);
+        try {
+            player.setPosition(wild.getPos().add(0, 0, 2));
+            PowerHolderComponent.KEY.get(player).addPower(
+                    PowerTypeRegistry.get(identifier("form_sika_deer_predator_hostile")), identifier("deer_test"));
+            pet.setOwner(player);
+            otherPet.setTamed(true);
+            otherPet.setOwnerUuid(java.util.UUID.randomUUID()); // Offline owner.
+            wild.setTarget(player);
+            pet.tickMovement();
+            c.assertTrue(pet.getTarget() == null && !pet.hasAngerTime(), "Being hunted does not anger the owner's pet");
+
+            wild.setAttacker(player);
+            new RevengeGoal(wild).setGroupRevenge().start();
+            c.assertTrue(packmate.getTarget() == player && pet.getTarget() == null && otherPet.getTarget() == null,
+                    "Only wild wolves answer the wild pack's revenge call");
+            pet.setTarget(player);
+            pet.setAngryAt(player.getUuid());
+            pet.chooseRandomAngerTime();
+            pet.tickMovement();
+            c.assertTrue(pet.getTarget() == null && pet.getAngryAt() == null && !pet.hasAngerTime(),
+                    "A stale target cannot lock the dog in anger at its owner");
+
+            player.age++;
+            player.setAttacker(wild);
+            var defend = new TrackOwnerAttackerGoal(pet);
+            c.assertTrue(defend.canStart(), "A dog can defend its deer owner");
+            defend.start();
+            pet.tickMovement();
+            c.assertTrue(pet.getTarget() == wild && pet.hasAngerTime(), "The dog fights the attacking wolf");
+            wild.kill();
+            wild.discard();
+            pet.tickMovement();
+            c.assertTrue(pet.getTarget() == null && !pet.hasAngerTime(), "Anger ends once the attacker is gone");
+
+            otherPet.damage(otherPet.getDamageSources().playerAttack(player), 1);
+            new RevengeGoal(otherPet).start();
+            otherPet.tickMovement();
+            c.assertTrue(otherPet.getTarget() == player && otherPet.hasAngerTime(), "The victim can still retaliate");
+
+            var ordinary = EntityType.WOLF.create(c.getWorld());
+            ordinary.setPosition(player.getPos().add(0, 500, 0));
+            ordinary.checkDespawn();
+            var bone = new ItemStack(Items.BONE);
+            player.setStackInHand(Hand.MAIN_HAND, bone);
+            ordinary.interactMob(player, Hand.MAIN_HAND);
+            c.assertTrue(!ordinary.isRemoved() && bone.isEmpty(), "Ordinary wild wolves remain and accept bones");
+        } finally {
+            wild.discard();
+            packmate.discard();
+            pet.discard();
+            otherPet.discard();
             player.discard();
         }
         c.complete();

@@ -173,7 +173,7 @@ public class ShapeShifterCurseFabric implements ModInitializer {
             Registries.ENTITY_TYPE,
             new Identifier(ShapeShifterCurseFabric.MOD_ID, "t_deer"),
             FabricEntityTypeBuilder.create(SpawnGroup.CREATURE, TransformativeDeerEntity::new)
-                    .dimensions(EntityDimensions.fixed(0.7f, 1.4f))
+                    .dimensions(EntityDimensions.fixed(RegPlayerForms.SIKA_DEER_3_HITBOX_WIDTH, RegPlayerForms.SIKA_DEER_3_HITBOX_HEIGHT))
                     .build()
     );
 
@@ -398,9 +398,6 @@ public class ShapeShifterCurseFabric implements ModInitializer {
         for(ServerPlayerEntity player : players) {
             // handle instinct tick
             TickManager.tickServerAll();
-
-            // CustomEdiblePower Tick
-            CustomEdiblePower.OnServerTick(player);
 
             // Mana System
             ManaUtils.manaTick(player);

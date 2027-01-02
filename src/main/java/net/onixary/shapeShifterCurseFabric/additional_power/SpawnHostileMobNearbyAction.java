@@ -14,6 +14,7 @@ import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.mob.Angerable;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.passive.TameableEntity;
+import net.minecraft.entity.passive.WolfEntity;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -32,6 +33,7 @@ import java.util.function.Consumer;
 import static net.onixary.shapeShifterCurseFabric.ShapeShifterCurseFabric.identifier;
 
 public final class SpawnHostileMobNearbyAction {
+    public static final String AMBUSH_WOLF_TAG = "ssc_ambush_wolf";
     private static final TypeFilter<Entity, MobEntity> MOBS = TypeFilter.instanceOf(MobEntity.class);
 
     // Used as TimerPower.tick_condition: a failed check resets elapsed time, not just the next roll.
@@ -129,6 +131,8 @@ public final class SpawnHostileMobNearbyAction {
                         || !world.getOtherEntities(mob, mob.getBoundingBox(), Entity::isAlive).isEmpty()) continue;
 
                 mob.initialize(world, world.getLocalDifficulty(pos), SpawnReason.EVENT, null, null);
+                // Vanilla saves command tags even after the target and the initial anger are gone.
+                if (mob instanceof WolfEntity) mob.addCommandTag(AMBUSH_WOLF_TAG);
                 for (StatusEffectInstance effect : effects) {
                     mob.addStatusEffect(new StatusEffectInstance(effect));
                 }

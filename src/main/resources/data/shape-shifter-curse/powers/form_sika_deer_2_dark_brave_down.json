@@ -26,6 +26,17 @@
         "dimension": "minecraft:overworld"
       },
       {
+        "type": "apoli:status_effect",
+        "effect": "minecraft:night_vision",
+        "min_duration": -1,
+        "inverted": true
+      },
+      {
+        "type": "apoli:power_active",
+        "power": "shape-shifter-curse:form_sika_deer_night_vision",
+        "inverted": true
+      },
+      {
         "type": "apoli:in_block",
         "block_condition": {
           "type": "apoli:light_level",

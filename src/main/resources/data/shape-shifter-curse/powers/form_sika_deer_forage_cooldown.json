@@ -1,5 +1,12 @@
 {
   "type": "apoli:cooldown",
   "cooldown": 20,
+  "condition": {
+    "type": "apoli:or",
+    "conditions": [
+      { "type": "apoli:gamemode", "gamemode": "survival" },
+      { "type": "apoli:gamemode", "gamemode": "creative" }
+    ]
+  },
   "hidden": true
 }
